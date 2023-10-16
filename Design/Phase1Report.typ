@@ -76,15 +76,15 @@ Enemies spawn on the map and chase you, if you get caught buy the enemies your t
   *Use Case:* #e Initiate Next Level
 \ *Primary Actor:* #e Player
 \ *Goal in Context:* #e Player is trying to progress to next level
-\ *Preconditions:* Having collected all pieces of coal in the level
+\ *Preconditions:* #e Having collected all pieces of coal in the level and is alive
 \ *Trigger:* #e Stepping on the door activation tile
-\ *Scenario:*
-\ *Exceptions:*
-\ *Priority:*
-\ *When available:*
-\ *Frequency of Use:*
-\ *Channel to Actor:*
-\ *Secondary Actors:*
+\ *Scenario:* #e 
+\ *Exceptions:* #e None
+\ *Priority:* #e Essential, needed for progression
+\ *When available:* #e Every level until completion
+\ *Frequency of Use:* #e Once per level
+\ *Channel to Actor:* #e Door activation tile
+\ *Secondary Actors:* 
 \ *Open issues:*
 ],
 
@@ -93,7 +93,7 @@ Enemies spawn on the map and chase you, if you get caught buy the enemies your t
 #line()
 \
   *Use Case:* #e Burn enemies
-\ *Primary Actor:* Player
+\ *Primary Actor:* #e Player
 \ *Goal in Context:*
 \ *Preconditions:*
 \ *Trigger:*
