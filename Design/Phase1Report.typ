@@ -47,59 +47,64 @@ Enemies spawn on the map and chase you, if you get caught buy the enemies your t
 = Uses Cases
 #line(length: 40%)
 #set text(size: 10pt,fill: luma(2))
+
+#let e = $space space$
+
 #table(columns: (auto), stroke: none,
 [\
 #line()
 \
-Use Case:
-\ Primary Actor:
-\ Goal in Context:
-\ Preconditions:
-\ Trigger:
-\ Scenario:
-\ Exceptions:
-\ Priority:
-\ When available:
-\ Frequency of Use:
-\ Channel to Actor:
-\ Secondary Actors:
-\ Open issues:
+  *Use Case:* #e Pick up coal
+\ *Primary Actor:* #e Player
+\ *Goal in Context:* #e Item for increasing the player's  fire trail and opening the door to next level
+\ *Preconditions:* #e Player must be alive
+\ *Trigger:* #e Player steps on tile with coal
+\ *Scenario:* #e Player sees coal, steps on it. Finds next piece of coal (till collecting them all), then goes to door, proceeds to next level
+\ *Exceptions:* #e None
+\ *Priority:* #e Essential, needed for progression
+\ *When available:* #e On instances that haven't been stepped on
+\ *Frequency of Use:* Might depend on level, maybe 4-10 tiles per level 
+\ *Channel to Actor:* #e Game's grid
+\ *Secondary Actors:* #e Next level entrance
+\ *Open issues:* #e Can enemies step on a tile with coal?
 
 ],
 
 [\
 #line()
-\ Use Case:
-\ Primary Actor:
-\ Goal in Context:
-\ Preconditions:
-\ Trigger:
-\ Scenario:
-\ Exceptions:
-\ Priority:
-\ When available:
-\ Frequency of Use:
-\ Channel to Actor:
-\ Secondary Actors:
-\ Open issues:
+\
+  *Use Case:* #e Initiate Next Level
+\ *Primary Actor:* #e Player
+\ *Goal in Context:* #e Player is trying to progress to next level
+\ *Preconditions:* Having collected all pieces of coal in the level
+\ *Trigger:* #e Stepping on the door activation tile
+\ *Scenario:*
+\ *Exceptions:*
+\ *Priority:*
+\ *When available:*
+\ *Frequency of Use:*
+\ *Channel to Actor:*
+\ *Secondary Actors:*
+\ *Open issues:*
 ],
 
 [
 \
 #line()
-\ Use Case:
-\ Primary Actor:
-\ Goal in Context:
-\ Preconditions:
-\ Trigger:
-\ Scenario:
-\ Exceptions:
-\ Priority:
-\ When available:
-\ Frequency of Use:
-\ Channel to Actor:
-\ Secondary Actors:
-\ Open issues:
+\
+  *Use Case:* #e Burn enemies
+\ *Primary Actor:* Player
+\ *Goal in Context:*
+\ *Preconditions:*
+\ *Trigger:*
+\ *Scenario:*
+\ *Exceptions:*
+\ *Priority:*
+\ *When available:*
+\ *Frequency of Use:*
+\ *Channel to Actor:*
+\ *Secondary Actors:*
+\ *Open issues:*
 ]
 )
 
