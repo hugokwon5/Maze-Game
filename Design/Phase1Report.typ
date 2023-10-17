@@ -5,7 +5,7 @@
 #set text(size: 12pt, fill: luma(122))
 Hugo Kwon, Shervin Khamooshian \
 Chris Gutwin, Sam Nygard
-#set text(size: 12pt,fill: luma(2))
+#set text(size: 14pt,fill: luma(2))
 
 = Overall Plan
 #line(length: 40%)
@@ -21,12 +21,12 @@ While staying in communication with eachother in order to stay on track.
 
 The overall plan, requirements giving by the different phases aside, would have these basic steps 
 
--First we’ll create a Java framework for making the game
--Prototype game using simple colors
--Polish / create assets
+- First we’ll create a Java framework for making the game \
+- Prototype game using simple colors \
+- Polish / create assets \
 
 
-Our game is a 2D maze game on a gird system with multiple levels.
+Our game is a 2D maze game on a grid system with multiple levels.
 You will control a character that lights the tile on fire behind them for a set amount of ticks.
 To complete the level you must collect enough coal to burn down a door.
 Collecting the coal also incease the amount of ticks the trail of fire stays.
@@ -39,14 +39,13 @@ Enemies spawn on the map and chase you, if you get caught buy the enemies your t
 
 
 
-
 #pagebreak()
 
 
 
 = Uses Cases
 #line(length: 40%)
-#set text(size: 10pt,fill: luma(2))
+#set text(size: 9pt,fill: luma(2))
 
 #let e = $space space$
 
@@ -78,14 +77,14 @@ Enemies spawn on the map and chase you, if you get caught buy the enemies your t
 \ *Goal in Context:* #e Player is trying to progress to next level
 \ *Preconditions:* #e Having collected all pieces of coal in the level and is alive
 \ *Trigger:* #e Stepping on the door activation tile
-\ *Scenario:* #e 
+\ *Scenario:* #e Player finishes main goal and steps on the door activation tile to go to next level
 \ *Exceptions:* #e None
 \ *Priority:* #e Essential, needed for progression
 \ *When available:* #e Every level until completion
 \ *Frequency of Use:* #e Once per level
 \ *Channel to Actor:* #e Door activation tile
-\ *Secondary Actors:* 
-\ *Open issues:*
+\ *Secondary Actors:* #e All level entities in memory
+\ *Open issues:* #e None that we are currently aware of
 ],
 
 [
@@ -94,17 +93,17 @@ Enemies spawn on the map and chase you, if you get caught buy the enemies your t
 \
   *Use Case:* #e Burn enemies
 \ *Primary Actor:* #e Player
-\ *Goal in Context:*
-\ *Preconditions:*
-\ *Trigger:*
-\ *Scenario:*
-\ *Exceptions:*
-\ *Priority:*
-\ *When available:*
-\ *Frequency of Use:*
-\ *Channel to Actor:*
-\ *Secondary Actors:*
-\ *Open issues:*
+\ *Goal in Context:* #e Player is trying to fight back against the enemies chasing 
+\ *Preconditions:* #e Player has moved (therefore placing a burn tile)
+\ *Trigger:* #e Enemy steps on burn tile
+\ *Scenario:* #e Enemy is chasing the player, and the player moves in such a way to deal damage to protect itself 
+\ *Exceptions:* #e None
+\ *Priority:* #e Non-essential, just meant to make the game more fun
+\ *When available:* #e Every time player moves
+\ *Frequency of Use:* #e One tile per move
+\ *Channel to Actor:* #e Game's grid
+\ *Secondary Actors:* #e Enemies
+\ *Open issues:* #e Should it instakill enemies or would that make it too over powered?
 ]
 )
 
@@ -117,8 +116,12 @@ Enemies spawn on the map and chase you, if you get caught buy the enemies your t
 
 = Mockups
 #line(length: 40%)
+#set align(center) 
 
-
+#image("Main Menu.png",width: 70%)
+#image("Example Level.png",width: 70%)
+#image("Pause Menu.png",width: 70%)
+#set align(left) 
 
 
 
@@ -129,5 +132,5 @@ Enemies spawn on the map and chase you, if you get caught buy the enemies your t
 
 = UML
 #line(length: 40%)
-
+#image("Phase1UML-1.png")
 
