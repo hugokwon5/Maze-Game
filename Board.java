@@ -1,7 +1,7 @@
 public class Board {
-    public Map<Location, Cell>;
-    public Walls walls;
-    public Barrie barries;
+    public Map<Location, Cell> cells;
+    public Wall walls;
+    public Barrier barries;
 
     public void createBoard(){
 

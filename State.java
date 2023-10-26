@@ -2,7 +2,7 @@ public class State{
     public int points;
     public Reward rewards;
     public punshiment punshiments;
-    public float timer;
+    public long timer;
 
     public State(){
 
