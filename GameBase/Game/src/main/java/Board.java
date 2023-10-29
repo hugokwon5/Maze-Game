@@ -1,5 +1,8 @@
+import java.util.Map;
+
+
 public class Board {
-    public Map<Location, Cell> cells;
+    public Map<Position, Cell> cells;
     public Wall walls;
     public Barrier barries;
 

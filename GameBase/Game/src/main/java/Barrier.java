@@ -12,6 +12,6 @@ public class Barrier {
     }
 
     public Position getPosition(){
-
+        return position;
     }
 }

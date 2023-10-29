@@ -1,6 +1,9 @@
 public class BonusReward extends Reward {
-    public long expitatioTime; 
+    public long expitationTime; 
     
+    public BonusReward(Cell location){
+        super(location);
+    }
     public void collect(){
 
     }

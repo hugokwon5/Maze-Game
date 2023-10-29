@@ -1,6 +1,11 @@
 public class Reward {
     public int rewardAmount;
     public boolean collected;
+    public Cell location;
+
+    public Reward(Cell location){
+        
+    }
 
     public int getRewardAmount(){
 

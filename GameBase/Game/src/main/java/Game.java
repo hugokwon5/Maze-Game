@@ -1,8 +1,10 @@
+import java.util.List;
+
 public class Game {
     public Board board;
     public State GameState;
     public Character character;
-    public List[Enemy] enemies;
+    public List<Enemy> enemies;
 
     public Game(){
 
