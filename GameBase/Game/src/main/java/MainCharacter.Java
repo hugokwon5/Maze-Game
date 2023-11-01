@@ -1,6 +1,6 @@
 import board.Cell;
 
-class MainCharacter{
+public class MainCharacter{
     public Cell location;
 
     public MainCharacter(){

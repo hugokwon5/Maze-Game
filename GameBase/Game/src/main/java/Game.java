@@ -1,6 +1,7 @@
 import board.Board;
 import enemy.Enemy;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Game {
@@ -10,13 +11,15 @@ public class Game {
     public List<Enemy> enemies;
 
     public Game(){
-
     }
 
     public void startGame(){
         board = new Board();
+        
         GameState = new State();
-        character = new MainCharacter(); 
+        character = new MainCharacter();
+        enemies = new ArrayList<>();
+
     }
 
     public void endGame(){

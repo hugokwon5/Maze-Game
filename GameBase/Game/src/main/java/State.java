@@ -8,7 +8,8 @@ public class State{
     public long timer;
 
     public State(){
-
+        points = 0;
+        timer = 0;
     }
 
     public void setReward(Reward r){
