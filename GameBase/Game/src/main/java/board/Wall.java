@@ -7,10 +7,16 @@ import boardElements.BoardElement;
  * that restrict movement or access to certain areas.
  */
 public class Wall implements BoardElement{
+    
+    /**
+     * Where the wall is
+     */
+    public Cell location;
     /**
      * Constructs a new Wall object.
      */
-    public Wall() {
-
+    public Wall(Cell c) {
+        location = c;
+        System.out.println("made new wall at position" + location.print());
     }
 }

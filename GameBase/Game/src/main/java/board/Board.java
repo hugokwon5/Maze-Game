@@ -22,21 +22,33 @@ public class Board {
      * The barriers placed on the game board to create obstacles for the player.
      */
     public Barrier barriers;
-
+    /**
+     * size of all sides of the board
+     */
+    public int length;
     /**
      * Constructs a new game board with default values for cells, walls, and barriers.
      */
     public Board() {
-        for (int i = 0; i < 8; i++){
-            for (int j = 0; j < 8; j++){
+        length = 8;
+        for (int i = 0; i < length; i++){
+            for (int j = 0; j < length; j++){
                 Position p = new Position(i, j);
-                Cell c = new Cell();
+                Cell c = new Cell(p);
                 cells.put(p, c);
             }
             System.out.println("Made 8 cells in the " + i + " rows");
         }
 
-        
+        for (int i = 0; i < length; i++){
+            Position p = new Position(0, i);
+            Wall w1 = new Wall(cells.get(p));
+            cells.get(p).elements.add(w1);
+
+            Position p2 = new Position(length-1, i);
+            Wall w2 = new Wall(cells.get(p2));
+            cells.get(p2).elements.add(w2);
+        }
     }
 
     /**

@@ -1,13 +1,14 @@
 package enemy;
 
 import board.Cell;
+import boardElements.BoardElement;
 
 /**
  * The Enemy class represents hostile entities in the game that the player must
  * avoid. Enemies have a location on the game board and may impose penalties on
  * the player upon interaction.
  */
-public class Enemy {
+public class Enemy implements BoardElement {
     /**
      * The current location of the enemy on the game board.
      */

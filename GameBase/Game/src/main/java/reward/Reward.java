@@ -1,8 +1,10 @@
 package reward;
 
-import board.Cell;
 
-public class Reward {
+import board.Cell;
+import boardElements.BoardElement;
+
+public class Reward implements BoardElement{
     public int rewardAmount;
     public boolean collected;
     public Cell location;

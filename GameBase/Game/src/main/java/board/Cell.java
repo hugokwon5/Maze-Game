@@ -1,5 +1,7 @@
 package board;
 
+import java.util.List;
+import boardElements.BoardElement;
 import reward.Punishment;
 import reward.Reward;
 
@@ -25,10 +27,27 @@ public class Cell {
     public CellTypeEnum type;
 
     /**
+     * List of all elements that are on the cell.
+     */
+    public List<BoardElement> elements;
+
+    /**
+     * Cells need to know where they are
+     */
+    public Position position;
+    /**
      * Checks if the cell is empty, meaning it doesn't contain a reward or punishment.
      *
      * @return true if the cell is empty, false otherwise.
      */
+
+    /**
+     * contsruct a cell and set it's position to p
+     * @param P
+     */
+    public Cell(Position p){
+        position = p;
+    }
     public boolean isEmpty() {
         return true;
     }
@@ -39,5 +58,13 @@ public class Cell {
      */
     public void interact() {
 
+    }
+    /**
+     * temp function to print it's position
+     * @return
+     */
+    public String print(){
+        String s = "" + position.x_value + position.y_value;
+        return s;
     }
 }
