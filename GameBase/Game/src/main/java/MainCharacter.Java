@@ -1,6 +1,7 @@
 import board.Cell;
+import boardElements.BoardElement;
 
-public class MainCharacter{
+public class MainCharacter implements BoardElement{
     public Cell location;
 
     public MainCharacter(){

@@ -35,6 +35,8 @@ public class Board {
             }
             System.out.println("Made 8 cells in the " + i + " rows");
         }
+
+        
     }
 
     /**

@@ -15,7 +15,7 @@ public class Game {
 
     public void startGame(){
         board = new Board();
-        
+
         GameState = new State();
         character = new MainCharacter();
         enemies = new ArrayList<>();
