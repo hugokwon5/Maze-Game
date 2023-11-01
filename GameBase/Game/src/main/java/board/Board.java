@@ -27,14 +27,20 @@ public class Board {
      * Constructs a new game board with default values for cells, walls, and barriers.
      */
     public Board() {
-
+        for (int i = 0; i < 8; i++){
+            for (int j = 0; j < 8; j++){
+                Position p = new Position(i, j);
+                Cell c = new Cell();
+                cells.put(p, c);
+            }
+            System.out.println("Made 8 cells in the " + i + " rows");
+        }
     }
 
     /**
      * Creates the initial game board, setting up cells, walls, and barriers.
      */
     public void createBoard() {
-
     }
 
     /**
