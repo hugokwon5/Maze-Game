@@ -1,3 +1,5 @@
+package enemy;
+
 public class MovingEnemyFactory {
 
     public MovingEnemy createMovingEnemy(){

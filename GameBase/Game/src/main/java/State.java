@@ -1,3 +1,6 @@
+import reward.Punishment;
+import reward.Reward;
+
 public class State{
     public int points;
     public Reward rewards;

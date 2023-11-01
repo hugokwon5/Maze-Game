@@ -1,6 +1,9 @@
-public class GeneralRewardFactory extends RewardFactory{
+package reward;
+
+import board.Cell;
+
+public class BonusRewardFactory extends RewardFactory{
     public Reward createReward(Cell location){
         return new Reward(location);
     }
-    
 }

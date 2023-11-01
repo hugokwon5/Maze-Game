@@ -1,3 +1,5 @@
+package board;
+
 public class Barrier {
     public int length;
     public int width;

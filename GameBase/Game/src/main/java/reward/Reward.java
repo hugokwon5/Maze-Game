@@ -1,3 +1,7 @@
+package reward;
+
+import board.Cell;
+
 public class Reward {
     public int rewardAmount;
     public boolean collected;

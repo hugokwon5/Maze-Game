@@ -1,4 +1,7 @@
-// import java.util.List;
+package board;// import java.util.List;
+
+import reward.Punishment;
+import reward.Reward;
 
 public class Cell {
     public Reward reward;

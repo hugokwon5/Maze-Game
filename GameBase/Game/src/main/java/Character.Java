@@ -1,3 +1,5 @@
+import board.Cell;
+
 class Character{
     public Cell location;
 

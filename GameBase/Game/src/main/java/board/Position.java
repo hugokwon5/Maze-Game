@@ -1,3 +1,5 @@
+package board;
+
 public class Position {
     public int x_value;
     public int y_value;

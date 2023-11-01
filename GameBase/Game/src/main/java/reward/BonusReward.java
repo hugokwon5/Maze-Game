@@ -1,3 +1,7 @@
+package reward;
+
+import board.Cell;
+
 public class BonusReward extends Reward {
     public long expitationTime; 
     
