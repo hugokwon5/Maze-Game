@@ -1,4 +1,4 @@
-public class Character{
+class Character{
     public Cell location;
 
     public void move(Direction direction){
