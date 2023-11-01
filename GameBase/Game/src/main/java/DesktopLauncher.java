@@ -7,7 +7,8 @@ public class DesktopLauncher {
         config.setIdleFPS(60);
         config.useVsync(true);
         config.setTitle("276 Game");
-        config.setWindowedMode(1000,1000);
+        // config.setWindowedMode(1000,1000);
+        config.setFullscreenMode(Lwjgl3ApplicationConfiguration.getDisplayMode());
         new Lwjgl3Application(new Boot(), config);
 
     }
