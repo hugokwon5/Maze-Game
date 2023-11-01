@@ -1,7 +1,11 @@
 import board.Cell;
 
-class Character{
+class MainCharacter{
     public Cell location;
+
+    public MainCharacter(){
+
+    }
 
     public void move(Direction direction){
 
