@@ -9,20 +9,38 @@ public class Reward implements BoardElement{
     public boolean collected;
     public Cell location;
 
+    /**
+     * Constructs a new Reward object at the specified location.
+     *
+     * @param location The cell where the reward is located.
+     */
     public Reward(Cell location){
         
     }
 
+    /**
+     * Gets the reward amount.
+     *
+     * @return The reward amount.
+     */
     public int getRewardAmount(){
 
         return 0;
     }
 
+    /**
+     * Checks whether the reward has been collected.
+     *
+     * @return true if the reward has been collected, false otherwise.
+     */
     public boolean isCollected(){
         return true;
     }
 
-    public void Collect(){
+    /**
+     * Collects the reward and updates its collected status.
+     */
+    public void collect() {
 
     }
     
