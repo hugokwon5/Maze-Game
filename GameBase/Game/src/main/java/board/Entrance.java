@@ -1,0 +1,11 @@
+package board;
+
+import boardElements.BoardElement;
+
+public class Entrance implements BoardElement  {
+    public Cell location;
+
+    public Entrance(Cell l){
+        location = l;
+    }
+}

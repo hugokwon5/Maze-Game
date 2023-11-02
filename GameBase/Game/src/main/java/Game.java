@@ -3,6 +3,7 @@ import enemy.Enemy;
 import MainCharacter.MainCharacter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class Game {
     public Board board;
@@ -20,17 +21,21 @@ public class Game {
     public List<Enemy> enemies;
 
     public Game(){
+        board = new Board();
+
+        GameState = new State();
+        character = new MainCharacter();
+        enemies = new ArrayList<>();
     }
 
     /**
      * Starts the game, initializing game elements, character, and beginning gameplay.
      */
     public void startGame(){
-        board = new Board();
+        Random generator = new Random();
+        int i1 = generator.nextInt(board.length-1);
+        int i2 = generator.nextInt(board.length-1);
 
-        GameState = new State();
-        character = new MainCharacter();
-        enemies = new ArrayList<>();
 
     }
 

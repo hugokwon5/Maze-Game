@@ -1,6 +1,8 @@
 package board;
 
 import java.util.Map;
+import java.util.Random;
+
 
 /**
  * The Board class represents the game board for the 2D maze game.
@@ -49,6 +51,30 @@ public class Board {
             Wall w2 = new Wall(cells.get(p2));
             cells.get(p2).elements.add(w2);
         }
+
+        for(int i =0; i < length -2; i++){
+
+        }
+
+        Random generator = new Random();
+        int i1 = generator.nextInt(length-1);
+        int i2 = generator.nextInt(3);
+        int i3 = generator.nextInt(length-1);
+        int i4 = generator.nextInt(3);
+        while(i2 == i4){
+            i4 = generator.nextInt(3); 
+        }
+
+        Position p1 = new Position(i3, i4);
+        cells.get(p1).elements.removeFirst();
+        Entrance entrance = new Entrance(cells.get(p1));
+        cells.get(p1).elements.add(entrance);
+
+        Position p2 = new Position(i1, i2);
+        cells.get(p2).elements.removeFirst();
+        Exit exit = new Exit(cells.get(p2));
+        cells.get(p2).elements.add(exit);
+
     }
 
     /**
