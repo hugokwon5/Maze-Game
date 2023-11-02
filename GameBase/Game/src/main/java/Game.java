@@ -3,7 +3,7 @@ import enemy.Enemy;
 import MainCharacter.MainCharacter;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
+
 
 public class Game {
     public Board board;
@@ -32,9 +32,9 @@ public class Game {
      * Starts the game, initializing game elements, character, and beginning gameplay.
      */
     public void startGame(){
-        Random generator = new Random();
-        int i1 = generator.nextInt(board.length-1);
-        int i2 = generator.nextInt(board.length-1);
+        
+
+
 
 
     }
