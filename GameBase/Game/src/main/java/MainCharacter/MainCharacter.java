@@ -10,7 +10,13 @@ public class MainCharacter implements BoardElement{
     }
 
     public void move(Direction direction){
-
+        switch(direction){
+            case EAST:
+                
+            case WEST:
+            case NORTH:
+            case SOUTH:
+        }
     }
 
     public void interactWithCell(){
