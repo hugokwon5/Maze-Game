@@ -44,4 +44,10 @@ public class Reward implements BoardElement{
 
     }
     
+    /**
+     * print function to show in terminal
+     */
+    public String printme(){
+        return "R";
+    }
 }

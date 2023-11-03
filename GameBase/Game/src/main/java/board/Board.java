@@ -32,7 +32,9 @@ public class Board {
      * Constructs a new game board with default values for cells, walls, and barriers.
      */
     public Board() {
-        length = 8;
+        length = 8; // set length of side of board
+
+        // create all cells in board
         for (int i = 0; i < length; i++){
             for (int j = 0; j < length; j++){
                 Position p = new Position(i, j);
@@ -42,6 +44,7 @@ public class Board {
             System.out.println("Made 8 cells in the " + i + " rows");
         }
 
+        // create top and bottum walls
         for (int i = 0; i < length; i++){
             Position p = new Position(0, i);
             Wall w1 = new Wall(cells.get(p));
@@ -51,11 +54,18 @@ public class Board {
             Wall w2 = new Wall(cells.get(p2));
             cells.get(p2).elements.add(w2);
         }
+        // create side walls
+        for(int i =1; i < length -1; i++){
+            Position p = new Position(i, 0);
+            Wall w1 = new Wall(cells.get(p));
+            cells.get(p).elements.add(w1);
 
-        for(int i =0; i < length -2; i++){
-
+            Position p2 = new Position(i, length-1);
+            Wall w2 = new Wall(cells.get(p2));
+            cells.get(p2).elements.add(w2);
         }
 
+        //generate random number to put entrance and exit
         Random generator = new Random();
         int i1 = generator.nextInt(length-1);
         int i2 = generator.nextInt(3);
@@ -65,11 +75,14 @@ public class Board {
             i4 = generator.nextInt(3); 
         }
 
+        // replace wall with entrance
         Position p1 = new Position(i3, i4);
         cells.get(p1).elements.removeFirst();
         Entrance entrance = new Entrance(cells.get(p1));
         cells.get(p1).elements.add(entrance);
 
+
+        // replace wall with exit
         Position p2 = new Position(i1, i2);
         cells.get(p2).elements.removeFirst();
         Exit exit = new Exit(cells.get(p2));

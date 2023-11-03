@@ -19,4 +19,11 @@ public class Wall implements BoardElement{
         location = c;
         System.out.println("made new wall at position" + location.print());
     }
+
+    /**
+     * print function to show in terminal
+     */
+    public String printme(){
+        return "W";
+    }
 }

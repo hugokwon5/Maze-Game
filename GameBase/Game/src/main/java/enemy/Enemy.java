@@ -37,4 +37,11 @@ public class Enemy implements BoardElement {
     public int getPenaltyAmount() {
         return penaltyAmount;
     }
+
+    /**
+     * print function to show in terminal
+     */
+    public String printme(){
+        return "A";
+    }
 }

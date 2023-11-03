@@ -21,4 +21,10 @@ public class MainCharacter implements BoardElement{
         return location;
     }
     
+    /**
+     * print function to show in terminal
+     */
+    public String printme(){
+        return "M";
+    }
 }
