@@ -21,6 +21,11 @@ public class Cell {
      */
     public Punishment punishment;
 
+    public Cell north;
+    public Cell south;
+    public Cell east;
+    public Cell west;
+
     /**
      * The type of the cell, indicating its characteristics on the game board.
      */
@@ -58,6 +63,9 @@ public class Cell {
      */
     public void interact() {
 
+    }
+    public boolean IsThereAWall(){
+        return true;
     }
     /**
      * temp function to print it's position

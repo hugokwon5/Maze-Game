@@ -3,6 +3,8 @@ package board;
 import java.util.Map;
 import java.util.Random;
 
+import com.badlogic.gdx.utils.Null;
+
 
 /**
  * The Board class represents the game board for the 2D maze game.
@@ -42,6 +44,41 @@ public class Board {
                 cells.put(p, c);
             }
             System.out.println("Made 8 cells in the " + i + " rows");
+        }
+        
+        //set cell ajacent cells
+        for (int i = 0; i < length; i++){
+            for (int j = 0; j < length; j++){
+                Position current = new Position(i, j);
+                Position up = new Position(i, j-1);
+                Position down = new Position(i, j+1);
+                Position left = new Position(i+1, j);
+                Position right = new Position(i-1, j);
+                if(i == 0){
+                    cells.get(current).north = null;
+                }
+                else{
+                cells.get(current).north = cells.get(up);
+                }
+                if(i == length -1){
+                    cells.get(current).south = null;
+                }
+                else{
+                cells.get(current).south = cells.get(down);
+                }
+                if(j == length -1){
+                    cells.get(current).east = null;
+                }
+                else{
+                cells.get(current).east = cells.get(left);
+                }
+                if(i == 0){
+                    cells.get(current).west = null;
+                }
+                else{
+                cells.get(current).west = cells.get(right);
+                }
+            }
         }
 
         // create top and bottum walls
