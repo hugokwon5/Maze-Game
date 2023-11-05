@@ -25,7 +25,7 @@ public class Reward implements BoardElement{
      */
     public int getRewardAmount(){
 
-        return 0;
+        return rewardAmount;
     }
 
     /**

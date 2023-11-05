@@ -4,6 +4,7 @@ import boardElements.BoardElement;
 
 public class MainCharacter implements BoardElement{
     public Cell location;
+    public int score;
 
     public MainCharacter(){
 
@@ -28,7 +29,9 @@ public class MainCharacter implements BoardElement{
     }
 
     public void interactWithCell(Cell l){
-
+        if(!l.IsThereAWall()){
+            score += l.interact();
+        }
     }
     
     public Cell getLocation(){

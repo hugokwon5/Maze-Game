@@ -2,8 +2,10 @@ package board;
 
 import java.util.List;
 import boardElements.BoardElement;
+import reward.GeneralReward;
 import reward.Punishment;
 import reward.Reward;
+import reward.BonusReward;
 
 /**
  * The Cell class represents a cell on the game board. Cells can contain rewards,
@@ -61,11 +63,29 @@ public class Cell {
      * Allows the player to interact with the cell, which may involve collecting
      * a reward or experiencing a punishment.
      */
-    public void interact() {
-
+    public int interact() {
+        int r = 0;
+        for (int i = 0; i < elements.size();i++){
+            if(elements.get(i) instanceof GeneralReward){
+                elements.get(i)
+            }
+             if(elements.get(i) instanceof BonusReward){
+                
+            }
+             if(elements.get(i) instanceof Punishment){
+                
+            }
+        }
+        return r;
     }
     public boolean IsThereAWall(){
-        return true;
+        boolean flag = false;
+        for (int i = 0; i < elements.size();i++){
+            if(elements.get(i) instanceof Wall){
+                flag = true;
+            }
+        }
+        return flag;
     }
     /**
      * temp function to print it's position
