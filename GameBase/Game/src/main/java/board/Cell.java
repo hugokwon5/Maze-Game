@@ -67,7 +67,7 @@ public class Cell {
         int r = 0;
         for (int i = 0; i < elements.size();i++){
             if(elements.get(i) instanceof GeneralReward){
-                elements.get(i)
+                //(GeneralReward) elements.get(i). 
             }
              if(elements.get(i) instanceof BonusReward){
                 
