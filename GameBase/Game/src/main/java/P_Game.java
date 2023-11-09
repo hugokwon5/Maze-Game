@@ -3,6 +3,7 @@ import processing.pdf.*;
 
 import java.util.Random;
 import java.util.random.*;
+
 public class P_Game extends PApplet {
     public char[][] makeGrid(){
         grid = new char[mapsize][mapsize];
