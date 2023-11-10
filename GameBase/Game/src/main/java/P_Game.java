@@ -115,9 +115,12 @@ public class P_Game extends PApplet {
                     text("S --> MOVE DOWN", 80, (float) (9.65 * (width / mapsize)));
                     text("A --> MOVE LEFT", 80, (float) (10.65 * (width / mapsize)));
                     text("D --> MOVE RIGHT", 80, (float) (11.65 * (width / mapsize)));
+                    text("2 --> TO EXIT PROGRAM", 80, (float) (12.65 * (width / mapsize)));
                 }
                 if(key == 'r')
                     gamePaused=0;
+                if(key == '2')
+                    exit();
             }
     }
 
