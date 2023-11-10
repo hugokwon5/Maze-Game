@@ -2,43 +2,21 @@ import processing.core.*;
 import processing.pdf.*;
 
 import java.util.Random;
+import java.util.concurrent.TimeUnit;
 import java.util.random.*;
 
 public class P_Game extends PApplet {
-    public char[][] makeGrid(){
-        grid = new char[mapsize][mapsize];
-        for (int i = 0; i < mapsize; i++) {
-            for (int j = 0; j < mapsize; j++) {
-                if ((rn.nextInt(10 - 1 + 1) + 1 % 5 > 7)
-                        || (i==0)
-                        || (i==mapsize-1)
-                        || (j==1)
-                        || (j>mapsize-2)
-                        && !(i == 1 && j == 2) //MAKE INITIAL POSITION CLEAR
-                )
-                    grid[i][j] = 'w';
-                else
-                    grid[i][j] = 'p';
-                if(j == 0)
-                    grid[i][j] = 'm';
-            }
-        }
-        return grid;
-    }
+
 
     public void settings(){size(800,800);}
 
-    char[][] grid;
     P_Grid grid2 = new P_Grid();
+    P_Player player = new P_Player();
     public void setup(){
 
         PFont myFont;
         myFont = createFont("Helvetica", 32);
         textFont(myFont);
-
-
-
-        grid = makeGrid();
         background(0);
 
     }
@@ -80,29 +58,25 @@ public class P_Game extends PApplet {
                 }
 
                 //PLAYER___________________________________
-                fill(241, 156, 64);
-                rect(xpos * width / mapsize, ypos * width / mapsize, width / mapsize, width / mapsize);
 
-                if (keyPressed && (released == 1)) {
-                    released = 0;
-                    if (key == 'd' && (xpos < mapsize - 1) && grid2.grid[xpos + 1][ypos] != 'w')
-                        xpos += 1;
-                    if (key == 'a' && (xpos > 0) && grid2.grid[xpos - 1][ypos] != 'w')
-                        xpos -= 1;
-                    if (key == 's' && (ypos < mapsize - 1) && grid2.grid[xpos][ypos + 1] != 'w')
-                        ypos += 1;
-                    if (key == 'w' && (ypos > 0) && grid2.grid[xpos][ypos - 1] != 'w')
-                        ypos -= 1;
+                for (int i = 1; i < 8; i++) {
+                    fill(255-i*8, 126-i*8, 34);
+                    rect(player.xpos[i] * width / mapsize, player.ypos[i] * width / mapsize, width / mapsize, width / mapsize);
                 }
+                fill(255, 186, 64);
+                rect(player.xpos[0] * width / mapsize, player.ypos[0] * width / mapsize, width / mapsize, width / mapsize);
+
+                player.movePlayer(keyPressed, key, grid2);
+
                 textSize(20);
                 fill(255);
                 text("LVL", 40, (float) (0.65 * (width / mapsize)));
                 text("TIME", 200, (float) (0.65 * (width / mapsize)));
                 text("PRESS P TO VIEW CONTROLS", 400, (float) (0.65 * (width / mapsize)));
 
-                PImage photo;
-                photo = loadImage("Phase1UML-1.png");
-                image(photo, 0, 0);
+//                PImage photo;
+//                photo = loadImage("Phase1UML-1.png");
+//                image(photo, 0, 0);
                 }
                 if(key == 'p') {
                     gamePaused++;
@@ -127,10 +101,11 @@ public class P_Game extends PApplet {
     @Override
     public void keyReleased() {
         super.keyReleased();
-        if (released == 0) {
-            released = 1;
+        if (player.keyRel == 0) {
+            player.keyRel = 1;
+
         } else {
-            released = 0;
+            player.keyRel = 0;
         }
     }
 
