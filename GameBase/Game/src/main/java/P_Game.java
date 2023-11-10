@@ -98,6 +98,7 @@ public class P_Game extends PApplet {
                 fill(255);
                 text("LVL", 40, (float) (0.65 * (width / mapsize)));
                 text("TIME", 200, (float) (0.65 * (width / mapsize)));
+                text("PRESS P TO VIEW CONTROLS", 400, (float) (0.65 * (width / mapsize)));
 
                 PImage photo;
                 photo = loadImage("Phase1UML-1.png");
@@ -109,6 +110,11 @@ public class P_Game extends PApplet {
                     rect(0, 0, width, height);
                     fill(255);
                     text("PRESS R TO RESUME GAME", 40, (float) (6.65 * (width / mapsize)));
+                    text("CONTROLS:", 40, (float) (7.65 * (width / mapsize)));
+                    text("W --> MOVE UP", 80, (float) (8.65 * (width / mapsize)));
+                    text("S --> MOVE DOWN", 80, (float) (9.65 * (width / mapsize)));
+                    text("A --> MOVE LEFT", 80, (float) (10.65 * (width / mapsize)));
+                    text("D --> MOVE RIGHT", 80, (float) (11.65 * (width / mapsize)));
                 }
                 if(key == 'r')
                     gamePaused=0;
