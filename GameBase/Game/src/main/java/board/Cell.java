@@ -52,15 +52,10 @@ public class Cell {
     /**
      * contsruct a cell and set it's position to p
      *
-     * @param P
+     * @param p position of the cell.
      */
     public Cell(Position p) {
         position = p;
-    }
-
-    public Cell(Position p, Reward reward) {
-        position = p;
-        this.reward = reward;
     }
 
     public boolean isEmpty() {
