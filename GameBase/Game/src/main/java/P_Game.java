@@ -1,25 +1,11 @@
-import processing.core.*;
-import processing.pdf.*;
+import processing.core.PApplet;
+import processing.core.PFont;
 
 import java.util.Random;
-import java.util.concurrent.TimeUnit;
-import java.util.random.*;
 
 public class P_Game extends PApplet {
-
-
-    public void settings(){size(800,800);}
-
     P_Grid grid2 = new P_Grid();
     P_Player player = new P_Player();
-    public void setup(){
-
-        PFont myFont;
-        myFont = createFont("Helvetica", 32);
-        textFont(myFont);
-        background(0);
-
-    }
     int mapsize = 20;
     int xpos = 1;
     int ypos = 2;
@@ -28,22 +14,36 @@ public class P_Game extends PApplet {
     int gamePaused = 0;
     Random rn = new Random();
 
+    public static void main(String[] args) {
+        PApplet.main("P_Game");
+    }
 
+    public void settings() {
+        size(800, 800);
+    }
 
-    public void draw(){
+    public void setup() {
+
+        PFont myFont;
+        myFont = createFont("Helvetica", 32);
+        textFont(myFont);
+        background(0);
+
+    }
+
+    public void draw() {
         background(0);
         noStroke();
 
-        if(gameStarted == 0){
-            text("PRESS 1 TO START GAME", 40, (float)(6.65*(width / mapsize)));
+        if (gameStarted == 0) {
+            text("PRESS 1 TO START GAME", 40, (float) (6.65 * (width / mapsize)));
             if (key == '1')
                 gameStarted++;
-            text("PRESS 2 TO EXIT PROGRAM", 40, (float)(8.65*(width / mapsize)));
+            text("PRESS 2 TO EXIT PROGRAM", 40, (float) (8.65 * (width / mapsize)));
             if (key == '2')
                 exit();
-        }
-        else {
-            if (gamePaused == 0){
+        } else {
+            if (gamePaused == 0) {
                 //MAP___________________________________
                 for (int i = 0; i < mapsize; i++) {
                     for (int j = 0; j < mapsize; j++) {
@@ -54,13 +54,21 @@ public class P_Game extends PApplet {
                         if (grid2.grid[i][j] == 'm')
                             fill(163 - 100, 124 - 100, 110 - 100);
                         rect(i * width / mapsize, j * width / mapsize, width / mapsize, width / mapsize);
+
+                        if (grid2.grid[i][j] == 'r') {
+                            fill(0, 255, 0); // Green color for regular rewards
+                        }
+
+                        if (grid2.grid[i][j] == 'b') {
+                            fill(255, 215, 0); // Gold color for bonus rewards
+                        }
                     }
                 }
 
                 //PLAYER___________________________________
 
                 for (int i = 1; i < 8; i++) {
-                    fill(255-i*8, 126-i*8, 34);
+                    fill(255 - i * 8, 126 - i * 8, 34);
                     rect(player.xpos[i] * width / mapsize, player.ypos[i] * width / mapsize, width / mapsize, width / mapsize);
                 }
                 fill(255, 186, 64);
@@ -77,25 +85,25 @@ public class P_Game extends PApplet {
 //                PImage photo;
 //                photo = loadImage("Phase1UML-1.png");
 //                image(photo, 0, 0);
-                }
-                if(key == 'p') {
-                    gamePaused++;
-                    fill(0);
-                    rect(0, 0, width, height);
-                    fill(255);
-                    text("PRESS R TO RESUME GAME", 40, (float) (6.65 * (width / mapsize)));
-                    text("CONTROLS:", 40, (float) (7.65 * (width / mapsize)));
-                    text("W --> MOVE UP", 80, (float) (8.65 * (width / mapsize)));
-                    text("S --> MOVE DOWN", 80, (float) (9.65 * (width / mapsize)));
-                    text("A --> MOVE LEFT", 80, (float) (10.65 * (width / mapsize)));
-                    text("D --> MOVE RIGHT", 80, (float) (11.65 * (width / mapsize)));
-                    text("2 --> TO EXIT PROGRAM", 80, (float) (12.65 * (width / mapsize)));
-                }
-                if(key == 'r')
-                    gamePaused=0;
-                if(key == '2')
-                    exit();
             }
+            if (key == 'p') {
+                gamePaused++;
+                fill(0);
+                rect(0, 0, width, height);
+                fill(255);
+                text("PRESS R TO RESUME GAME", 40, (float) (6.65 * (width / mapsize)));
+                text("CONTROLS:", 40, (float) (7.65 * (width / mapsize)));
+                text("W --> MOVE UP", 80, (float) (8.65 * (width / mapsize)));
+                text("S --> MOVE DOWN", 80, (float) (9.65 * (width / mapsize)));
+                text("A --> MOVE LEFT", 80, (float) (10.65 * (width / mapsize)));
+                text("D --> MOVE RIGHT", 80, (float) (11.65 * (width / mapsize)));
+                text("2 --> TO EXIT PROGRAM", 80, (float) (12.65 * (width / mapsize)));
+            }
+            if (key == 'r')
+                gamePaused = 0;
+            if (key == '2')
+                exit();
+        }
     }
 
     @Override
@@ -107,10 +115,5 @@ public class P_Game extends PApplet {
         } else {
             player.keyRel = 0;
         }
-    }
-
-
-    public static void main(String[] args) {
-        PApplet.main("P_Game");
     }
 }
