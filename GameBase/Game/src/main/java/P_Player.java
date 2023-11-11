@@ -7,7 +7,7 @@ public class P_Player {
 
 
     P_Player() {
-        xpos = new int[]{2, -1, -1, -1, -1, -1, -1, -1};
+        xpos = new int[]{1, -1, -1, -1, -1, -1, -1, -1};
         ypos = new int[]{2, -1, -1, -1, -1, -1, -1, -1};
         int trailLength = 0;
     }
