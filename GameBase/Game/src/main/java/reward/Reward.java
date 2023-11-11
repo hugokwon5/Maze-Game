@@ -1,53 +1,21 @@
 package reward;
 
+public abstract class Reward {
+    protected int scoreValue;
+    protected boolean isCollected;
 
-import board.Cell;
-import boardElements.BoardElement;
-
-public class Reward implements BoardElement{
-    public int rewardAmount;
-    public boolean collected;
-    public Cell location;
-
-    /**
-     * Constructs a new Reward object at the specified location.
-     *
-     * @param location The cell where the reward is located.
-     */
-    public Reward(Cell location){
-        
+    public Reward(int scoreValue) {
+        this.scoreValue = scoreValue;
+        this.isCollected = false;
     }
 
-    /**
-     * Gets the reward amount.
-     *
-     * @return The reward amount.
-     */
-    public int getRewardAmount(){
+    public abstract void collect();
 
-        return rewardAmount;
+    public int getScoreValue() {
+        return scoreValue;
     }
 
-    /**
-     * Checks whether the reward has been collected.
-     *
-     * @return true if the reward has been collected, false otherwise.
-     */
-    public boolean isCollected(){
-        return true;
-    }
-
-    /**
-     * Collects the reward and updates its collected status.
-     */
-    public void collect() {
-
-    }
-    
-    /**
-     * print function to show in terminal
-     */
-    public String printme(){
-        return "R";
+    public boolean isCollected() {
+        return isCollected;
     }
 }

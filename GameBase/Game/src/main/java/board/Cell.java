@@ -1,11 +1,12 @@
 package board;
 
-import java.util.List;
 import boardElements.BoardElement;
+import reward.BonusReward;
 import reward.GeneralReward;
 import reward.Punishment;
 import reward.Reward;
-import reward.BonusReward;
+
+import java.util.List;
 
 /**
  * The Cell class represents a cell on the game board. Cells can contain rewards,
@@ -50,11 +51,13 @@ public class Cell {
 
     /**
      * contsruct a cell and set it's position to p
-     * @param P
+     *
+     * @param p position of the cell.
      */
-    public Cell(Position p){
+    public Cell(Position p) {
         position = p;
     }
+
     public boolean isEmpty() {
         return true;
     }
@@ -65,33 +68,43 @@ public class Cell {
      */
     public int interact() {
         int r = 0;
-        for (int i = 0; i < elements.size();i++){
-            if(elements.get(i) instanceof GeneralReward){
+
+        if (reward != null && !reward.isCollected()) {
+            reward.collect();
+            r = reward.getScoreValue();
+        }
+
+        for (int i = 0; i < elements.size(); i++) {
+            if (elements.get(i) instanceof GeneralReward) {
                 //(GeneralReward) elements.get(i). 
             }
-             if(elements.get(i) instanceof BonusReward){
-                
+            if (elements.get(i) instanceof BonusReward) {
+
             }
-             if(elements.get(i) instanceof Punishment){
-                
+            if (elements.get(i) instanceof Punishment) {
+
             }
         }
+
         return r;
     }
-    public boolean IsThereAWall(){
+
+    public boolean IsThereAWall() {
         boolean flag = false;
-        for (int i = 0; i < elements.size();i++){
-            if(elements.get(i) instanceof Wall){
+        for (int i = 0; i < elements.size(); i++) {
+            if (elements.get(i) instanceof Wall) {
                 flag = true;
             }
         }
         return flag;
     }
+
     /**
      * temp function to print it's position
+     *
      * @return
      */
-    public String print(){
+    public String print() {
         String s = "" + position.x_value + position.y_value;
         return s;
     }

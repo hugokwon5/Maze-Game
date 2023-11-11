@@ -3,13 +3,15 @@ package reward;
 import board.Cell;
 
 public class RewardFactory {
-  /**
-   * Creates a reward at the specified location.
-   *
-   * @param location The cell where the reward should be created.
-   * @return A new Reward object at the specified location.
-   */
-  public Reward createReward(Cell location) {
-    return new Reward(location);
+
+  public static Reward createReward(String type, int scoreValue) {
+    switch (type) {
+      case "Regular":
+        return new GeneralReward(scoreValue);
+      case "Bonus":
+        return new BonusReward(scoreValue);
+      default:
+        throw new IllegalArgumentException("Unknown reward type: " + type);
+    }
   }
 }
