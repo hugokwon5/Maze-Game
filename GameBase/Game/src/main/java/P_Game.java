@@ -14,7 +14,7 @@ public class P_Game extends PApplet {
     int gameStarted = 0;
     int gamePaused = 0;
     Random rn = new Random();
-    int number_of_enemies = 1;
+    int number_of_enemies = 4;
     ArrayList<P_Enemies> enemies = new ArrayList<P_Enemies>();
 
     public static void main(String[] args) {
@@ -32,8 +32,7 @@ public class P_Game extends PApplet {
         textFont(myFont);
         background(0);
         for (int i = 0; i < number_of_enemies; i++) {
-            enemies.add(new P_Enemies(1,1+i*2,2));
-
+            enemies.add(new P_Enemies(1, grid2));
         }
 
     }

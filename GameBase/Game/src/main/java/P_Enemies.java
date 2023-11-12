@@ -6,17 +6,16 @@ public class P_Enemies {
     public int health;
     public int xpos;
     public int ypos;
-    Random rn = new Random();
+    private Random rn = new Random();
     public P_Enemies(){
         health = 1;
         xpos = 2;
         ypos = 2;
     }
 
-    public P_Enemies(int hp, int x, int y){
+    public P_Enemies(int hp, P_Grid grid2){
         health = hp;
-        xpos = x;
-        ypos = y;
+        this.spawn(grid2);
     }
 
 
@@ -24,7 +23,7 @@ public class P_Enemies {
     long time2 = System.currentTimeMillis();
     void enemiesMove(P_Player player, P_Grid grid2){
 
-        if (System.currentTimeMillis()-time >= 400 )
+        if (System.currentTimeMillis()-time >= 600 )
         {
             time = System.currentTimeMillis();
             if (player.xpos[0] - xpos > 0 && grid2.grid[xpos + 1][ypos] != 'w')
@@ -36,7 +35,7 @@ public class P_Enemies {
             if (player.ypos[0] - ypos < 0 && grid2.grid[xpos][ypos - 1] != 'w')
                 ypos -= 1;
         }
-        if (System.currentTimeMillis()-time2 >= 500 )
+        if (System.currentTimeMillis()-time2 >= 600 )
         {
             time2 = System.currentTimeMillis();
             if (grid2.grid[xpos + 1][ypos] != 'w' && rn.nextInt(9) > 4)
@@ -48,6 +47,18 @@ public class P_Enemies {
             if (grid2.grid[xpos][ypos - 1] != 'w' && rn.nextInt(9) > 4)
                 ypos -= 1;
         }
+    }
+
+    void spawn(P_Grid grid2){
+
+        xpos = rn.nextInt(15)+5;
+        ypos = rn.nextInt(15)+5;
+        if (grid2.grid[xpos][ypos] == 'w')
+            spawn(grid2);
+
+
+
+
     }
 
 
