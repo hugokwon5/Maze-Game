@@ -1,6 +1,6 @@
 package board;
 
-import boardElements.BoardElement;
+//import boardElements.BoardElement;
 import reward.BonusReward;
 import reward.GeneralReward;
 import reward.Punishment;
@@ -32,17 +32,17 @@ public class Cell {
     /**
      * The type of the cell, indicating its characteristics on the game board.
      */
-    public CellTypeEnum type;
+   // public CellTypeEnum type;
 
     /**
      * List of all elements that are on the cell.
      */
-    public List<BoardElement> elements;
+    //public List<BoardElement> elements;
 
     /**
      * Cells need to know where they are
      */
-    public Position position;
+   // public Position position;
     /**
      * Checks if the cell is empty, meaning it doesn't contain a reward or punishment.
      *
@@ -54,9 +54,9 @@ public class Cell {
      *
      * @param p position of the cell.
      */
-    public Cell(Position p) {
+    /*public Cell(Position p) {
         position = p;
-    }
+    }*/
 
     public boolean isEmpty() {
         return true;
@@ -66,7 +66,7 @@ public class Cell {
      * Allows the player to interact with the cell, which may involve collecting
      * a reward or experiencing a punishment.
      */
-    public int interact() {
+   /* public int interact() {
         int r = 0;
 
         if (reward != null && !reward.isCollected()) {
@@ -87,9 +87,9 @@ public class Cell {
         }
 
         return r;
-    }
+    }*/
 
-    public boolean IsThereAWall() {
+/*     public boolean IsThereAWall() {
         boolean flag = false;
         for (int i = 0; i < elements.size(); i++) {
             if (elements.get(i) instanceof Wall) {
@@ -97,15 +97,15 @@ public class Cell {
             }
         }
         return flag;
-    }
+    }*/
 
     /**
      * temp function to print it's position
      *
      * @return
      */
-    public String print() {
+    /*public String print() {
         String s = "" + position.x_value + position.y_value;
         return s;
-    }
+    }*/
 }
