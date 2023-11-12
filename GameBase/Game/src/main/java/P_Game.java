@@ -7,12 +7,14 @@ public class P_Game extends PApplet {
     P_Grid grid2 = new P_Grid();
     P_Player player = new P_Player();
     int mapsize = 20;
-    int xpos = 1;
-    int ypos = 2;
+    int xpos = 1; // do we need this now?
+    int ypos = 2; // or this since player class tracks it own position?
     int released = 1;
     int gameStarted = 0;
     int gamePaused = 0;
     Random rn = new Random();
+    P_Enemies[] enemies; 
+    int number_of_enemies;
 
     public static void main(String[] args) {
         PApplet.main("P_Game");
@@ -81,6 +83,14 @@ public class P_Game extends PApplet {
                 text("LVL", 40, (float) (0.65 * (width / mapsize)));
                 text("TIME", 200, (float) (0.65 * (width / mapsize)));
                 text("PRESS P TO VIEW CONTROLS", 400, (float) (0.65 * (width / mapsize)));
+
+                // ENEMIES__________________________________
+                for(int i = 0; i <number_of_enemies; i++){
+                    fill(0,0,255);
+                    rect(enemies[i].xpos * width / mapsize, enemies[i].ypos * width / mapsize, width / mapsize, width / mapsize);
+                    
+                    enemies[i].enemiesMove(grid2, player);
+                }
 
 //                PImage photo;
 //                photo = loadImage("Phase1UML-1.png");

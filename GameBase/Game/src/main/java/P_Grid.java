@@ -6,6 +6,7 @@ public class P_Grid {
     int mapsize = 20;
     float bonusRewardChance = 0.1f;
     float rewardChance = 0.33f;
+    boolean[][] graph;
 
     P_Grid() {
 
@@ -49,6 +50,8 @@ public class P_Grid {
             }
         }
 
+        createGraph();
+        
         /*for (int i = 1; i < mapsize; i++) {
             for (int j = 2; j < mapsize; j++) {
                 // place rewards
@@ -66,5 +69,7 @@ public class P_Grid {
         }*/
         return grid;
     }
+    private void createGraph(){
 
+    }
 }
