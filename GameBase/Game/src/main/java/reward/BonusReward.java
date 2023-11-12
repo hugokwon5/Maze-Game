@@ -1,7 +1,5 @@
 package reward;
 
-import board.Cell;
-
 public class BonusReward extends Reward {
 
     public BonusReward(int scoreValue) {
@@ -11,5 +9,10 @@ public class BonusReward extends Reward {
     @Override
     public void collect() {
         this.isCollected = true;
+    }
+
+    @Override
+    public void generate(char[][] grid) {
+
     }
 }

@@ -1,7 +1,5 @@
 package reward;
 
-import board.Cell;
-
 public class GeneralReward extends Reward {
 
     public GeneralReward(int scoreValue) {
@@ -11,6 +9,13 @@ public class GeneralReward extends Reward {
     @Override
     public void collect() {
         this.isCollected = true;
-        // Additional logic for regular reward
+    }
+
+    @Override
+    public void generate(char[][] grid) {
+            int x = random.nextInt(15)+5;
+            int y = random.nextInt(15)+5;
+            if (grid[x][y] == 'w')
+                generate(grid);
     }
 }

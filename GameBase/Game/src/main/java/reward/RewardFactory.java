@@ -3,7 +3,6 @@ package reward;
 import board.Cell;
 
 public class RewardFactory {
-
   public static Reward createReward(String type, int scoreValue) {
     switch (type) {
       case "Regular":

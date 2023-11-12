@@ -1,8 +1,11 @@
 package reward;
 
+import java.util.Random;
+
 public abstract class Reward {
     protected int scoreValue;
     protected boolean isCollected;
+    protected Random random = new Random();
 
     public Reward(int scoreValue) {
         this.scoreValue = scoreValue;
@@ -18,4 +21,6 @@ public abstract class Reward {
     public boolean isCollected() {
         return isCollected;
     }
+
+    public abstract void generate(char[][] grid);
 }
