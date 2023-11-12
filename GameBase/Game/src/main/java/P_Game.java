@@ -32,7 +32,7 @@ public class P_Game extends PApplet {
         textFont(myFont);
         background(0);
         for (int i = 0; i < number_of_enemies; i++) {
-            enemies.add(new P_Enemies(1,1+i*2,2));
+            enemies.add(new P_Enemies(1,4+i*2,2));
 
         }
 
