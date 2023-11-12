@@ -1,6 +1,7 @@
 import processing.core.PApplet;
 import processing.core.PFont;
 
+import java.util.ArrayList;
 import java.util.Random;
 
 public class P_Game extends PApplet {
@@ -13,8 +14,8 @@ public class P_Game extends PApplet {
     int gameStarted = 0;
     int gamePaused = 0;
     Random rn = new Random();
-    P_Enemies[] enemies; 
-    int number_of_enemies;
+    int number_of_enemies = 4;
+    ArrayList<P_Enemies> enemies = new ArrayList<P_Enemies>();
 
     public static void main(String[] args) {
         PApplet.main("P_Game");
@@ -30,6 +31,10 @@ public class P_Game extends PApplet {
         myFont = createFont("Helvetica", 32);
         textFont(myFont);
         background(0);
+        for (int i = 0; i < number_of_enemies; i++) {
+            enemies.add(new P_Enemies(1,1+i*2,2));
+
+        }
 
     }
 
@@ -87,9 +92,8 @@ public class P_Game extends PApplet {
                 // ENEMIES__________________________________
                 for(int i = 0; i <number_of_enemies; i++){
                     fill(0,0,255);
-                    rect(enemies[i].xpos * width / mapsize, enemies[i].ypos * width / mapsize, width / mapsize, width / mapsize);
-                    
-                    enemies[i].enemiesMove(grid2, player);
+                    rect(enemies.get(i).xpos * width / mapsize, enemies.get(i).ypos * width / mapsize, width / mapsize, width / mapsize);
+                    enemies.get(i).enemiesMove(grid2, player);
                 }
 
 //                PImage photo;

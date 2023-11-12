@@ -6,6 +6,12 @@ public class P_Enemies {
     public int xpos;
     public int ypos;
 
+    public P_Enemies(){
+        health = 1;
+        xpos = 2;
+        ypos = 2;
+    }
+
     public P_Enemies(int hp, int x, int y){
         health = hp;
         xpos = x;
