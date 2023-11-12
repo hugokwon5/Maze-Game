@@ -33,11 +33,11 @@ public class P_Grid {
                     grid[i][j] = 'm';
             }
         }
-        // grid[mapsize-1][mapsize-1] = 'e';
+        grid[mapsize-2][mapsize-1] = 'e';
         // Need to create exit/end
 
         //set up random walls and rewards
-        for (int i = 1; i < mapsize-1; i++) {
+        for (int i = 1; i < mapsize-2; i++) {
             for (int j = 2; j < mapsize-1; j++) {
                 if(!(i == 1 && j == 2)){ //MAKE INITIAL POSITION CLEAR
                     if(grid[i-1][j] == 'w'){ // one above is a wall
@@ -74,7 +74,8 @@ public class P_Grid {
         }*/
         return grid;
     }
-    private void createGraph(){
+
+    public void createGraph(){
         graph = new ArrayList<ArrayList<Integer>>(number_of_vertices);
 
         for(int i = 0; i < number_of_vertices; i++){

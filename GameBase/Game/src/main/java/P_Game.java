@@ -6,6 +6,7 @@ import java.util.Random;
 
 public class P_Game extends PApplet {
     P_Grid grid2 = new P_Grid();
+    // P_Grid grid2 = new level1();
     P_Player player = new P_Player();
     int mapsize = 20;
     int xpos = 1; // do we need this now?
@@ -19,9 +20,9 @@ public class P_Game extends PApplet {
     ArrayList<P_Enemies> enemies = new ArrayList<P_Enemies>();
 
     public static void main(String[] args) {
-        for(int i = 0; i < 490; i++) {
-            System.out.println(PFont.list()[i]);
-        }
+        // for(int i = 0; i < 490; i++) {
+        //     System.out.println(PFont.list()[i]);
+        // }
         PApplet.main("P_Game");
     }
 
@@ -64,7 +65,7 @@ public class P_Game extends PApplet {
             if (key == '2')
                 exit();
         } else {
-            if (gamePaused == 0) {
+            if (gamePaused == 0 && levelOver == 0) {
                 //MAP___________________________________
                 for (int i = 0; i < mapsize; i++) {
                     for (int j = 0; j < mapsize; j++) {
@@ -74,6 +75,8 @@ public class P_Game extends PApplet {
                             fill(212, 194, 193);
                         if (grid2.grid[i][j] == 'm')
                             fill(163 - 100, 124 - 100, 110 - 100);
+                        if (grid2.grid[i][j] == 'e')
+                            fill(0, 0, 0); // Blue color for exit
                         rect(i * width / mapsize, j * width / mapsize, width / mapsize, width / mapsize);
 
                         if (grid2.grid[i][j] == 'r') {
@@ -84,9 +87,7 @@ public class P_Game extends PApplet {
                             fill(255, 215, 0); // Gold color for bonus rewards
                         }
 
-                        if (grid2.grid[i][j] == 'e') {
-                            fill(255, 255, 255); // White color for exit
-                        }
+
                         
                     }
                 }
@@ -119,6 +120,21 @@ public class P_Game extends PApplet {
 //                photo = loadImage("Phase1UML-1.png");
 //                image(photo, 0, 0);
             }
+            if (levelOver == 1) {
+                fill(0);
+                rect(0, 0, width, height);
+                fill(255);
+                resetPlayer();
+                text("SCORE: " + player.score, 40, (float) (3.65 * (width / mapsize)));
+                text("PRESS 1 TO START NEW LEVEL", 40, (float) (6.65 * (width / mapsize)));
+                if (key == '1') {
+                    grid2 = new P_Grid();
+                    levelOver = 0;
+                }
+                text("PRESS 2 TO EXIT PROGRAM", 40, (float) (8.65 * (width / mapsize)));
+                if (key == '2')
+                exit();
+            }
             if (key == 'p') {
                 gamePaused++;
                 fill(0);
@@ -134,9 +150,19 @@ public class P_Game extends PApplet {
             }
             if (key == 'r')
                 gamePaused = 0;
+            if (grid2.grid[player.xpos[0]][player.ypos[0]] == 'e')
+                levelOver = 1;
             if (key == '2')
                 exit();
         }
+    }
+
+    public void resetPlayer() {
+        int temp = player.score;
+        player = new P_Player();
+        // player.xpos[0] = 1;
+        // player.ypos[0] = 2;
+        player.score = temp;
     }
 
     @Override
