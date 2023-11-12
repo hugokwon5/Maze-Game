@@ -1,8 +1,7 @@
 package reward;
 
-import enemy.EnemyFactory;
 
-public class PunishmentFactory extends EnemyFactory {
+public class PunishmentFactory {
     /**
      * Creates a punishment.
      *
