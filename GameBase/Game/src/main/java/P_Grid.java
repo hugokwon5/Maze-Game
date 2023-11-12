@@ -1,4 +1,5 @@
 import java.util.Random;
+import java.util.ArrayList;
 
 public class P_Grid {
     public char[][] grid;
@@ -6,7 +7,8 @@ public class P_Grid {
     int mapsize = 20;
     float bonusRewardChance = 0.1f;
     float rewardChance = 0.33f;
-    boolean[][] graph;
+    ArrayList<ArrayList<Integer>> graph;
+    int number_of_verties = 20*20;
 
     P_Grid() {
 
@@ -22,7 +24,7 @@ public class P_Grid {
                 if (        (i == 0)
                         ||  (i == mapsize - 1)
                         ||  (j == 1)
-                        ||  (j > mapsize - 2)
+                        ||  (j == mapsize - 1)
                 )
                     grid[i][j] = 'w';
                 else
@@ -32,8 +34,8 @@ public class P_Grid {
             }
         }
         //set up random walls and rewards
-        for (int i = 1; i < mapsize; i++) {
-            for (int j = 2; j < mapsize; j++) {
+        for (int i = 1; i < mapsize-1; i++) {
+            for (int j = 2; j < mapsize-1; j++) {
                 if(!(i == 1 && j == 2)){ //MAKE INITIAL POSITION CLEAR
                     if(grid[i-1][j] == 'w'){ // one above is a wall
                         if(rn.nextInt(9)+1<=5){
@@ -51,9 +53,9 @@ public class P_Grid {
         }
 
         createGraph();
-        
-        /*for (int i = 1; i < mapsize; i++) {
-            for (int j = 2; j < mapsize; j++) {
+
+        /*for (int i = 1; i < mapsize-1; i++) {
+            for (int j = 2; j < mapsize-1; j++) {
                 // place rewards
                 if ((grid[i][j] == 'p')) { // Check if the cell is a path
                     if (rn.nextFloat() < rewardChance) {
@@ -70,6 +72,32 @@ public class P_Grid {
         return grid;
     }
     private void createGraph(){
+        graph = new ArrayList<ArrayList<Integer>>(number_of_verties);
 
+        for(int i = 0; i < number_of_verties; i++){
+            graph.add(new ArrayList<Integer>());
+        }
+
+        for (int i = 0; i < mapsize; i++) {
+            for (int j = 0; j < mapsize; j++) {
+                int count = 0;
+                if(grid[i][j] == 'p'){  // if it is a path check if it is adjacent
+
+                    if(grid[i+1][j] == 'p'){ // if there is a path to the right
+                        graph.get(count).add(count + 1);
+                    }
+                    if(grid[i-1][j]=='p'){  // if there is a path to the left
+                        graph.get(count).add(count - 1);
+                    }
+                    if(grid[i][j+1] == 'p'){    // if there is a path to the below
+                        graph.get(count).add(count + mapsize);
+                    }
+                    if(grid[i][j-1] == 'p'){    // if there is a path to the above
+                        graph.get(count).add(count - mapsize);
+                    }
+                }
+                count++;
+            }
+        }
     }
 }
