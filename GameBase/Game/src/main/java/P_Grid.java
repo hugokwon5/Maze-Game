@@ -8,7 +8,7 @@ public class P_Grid {
     float bonusRewardChance = 0.1f;
     float rewardChance = 0.33f;
     ArrayList<ArrayList<Integer>> graph;
-    int number_of_verties = 20*20;
+    int number_of_vertices = 20*20; // Could do mapsize*mapsize?
 
     P_Grid() {
 
@@ -33,6 +33,9 @@ public class P_Grid {
                     grid[i][j] = 'm';
             }
         }
+        // grid[mapsize-1][mapsize-1] = 'e';
+        // Need to create exit/end
+
         //set up random walls and rewards
         for (int i = 1; i < mapsize-1; i++) {
             for (int j = 2; j < mapsize-1; j++) {
@@ -72,9 +75,9 @@ public class P_Grid {
         return grid;
     }
     private void createGraph(){
-        graph = new ArrayList<ArrayList<Integer>>(number_of_verties);
+        graph = new ArrayList<ArrayList<Integer>>(number_of_vertices);
 
-        for(int i = 0; i < number_of_verties; i++){
+        for(int i = 0; i < number_of_vertices; i++){
             graph.add(new ArrayList<Integer>());
         }
 

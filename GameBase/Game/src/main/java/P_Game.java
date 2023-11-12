@@ -13,11 +13,15 @@ public class P_Game extends PApplet {
     int released = 1;
     int gameStarted = 0;
     int gamePaused = 0;
+    int levelOver = 0;
     Random rn = new Random();
     int number_of_enemies = 4;
     ArrayList<P_Enemies> enemies = new ArrayList<P_Enemies>();
 
     public static void main(String[] args) {
+        for(int i = 0; i < 490; i++) {
+            System.out.println(PFont.list()[i]);
+        }
         PApplet.main("P_Game");
     }
 
@@ -42,6 +46,17 @@ public class P_Game extends PApplet {
         noStroke();
 
         if (gameStarted == 0) {
+            // Messed around with title page
+            PFont titleFont;
+            titleFont = createFont("Comic Sans MS", 80);
+            textFont(titleFont);
+            text("GAME TITLE", 40, (float) (3.65 * (width / mapsize)));
+
+            // Used to format non-title text
+            PFont myFont;
+            myFont = createFont("Arial Black", 32);
+            textFont(myFont);
+            
             text("PRESS 1 TO START GAME", 40, (float) (6.65 * (width / mapsize)));
             if (key == '1')
                 gameStarted++;
@@ -68,6 +83,11 @@ public class P_Game extends PApplet {
                         if (grid2.grid[i][j] == 'b') {
                             fill(255, 215, 0); // Gold color for bonus rewards
                         }
+
+                        if (grid2.grid[i][j] == 'e') {
+                            fill(255, 255, 255); // White color for exit
+                        }
+                        
                     }
                 }
 
@@ -84,8 +104,8 @@ public class P_Game extends PApplet {
 
                 textSize(20);
                 fill(255);
-                text("LVL", 40, (float) (0.65 * (width / mapsize)));
-                text("TIME", 200, (float) (0.65 * (width / mapsize)));
+                text("POINTS: " + player.score, 40, (float) (0.65 * (width / mapsize)));
+                text("TIME: ", 200, (float) (0.65 * (width / mapsize)));
                 text("PRESS P TO VIEW CONTROLS", 400, (float) (0.65 * (width / mapsize)));
 
                 // ENEMIES__________________________________
