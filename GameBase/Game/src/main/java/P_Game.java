@@ -93,7 +93,7 @@ public class P_Game extends PApplet {
                 for(int i = 0; i <number_of_enemies; i++){
                     fill(0,0,255);
                     rect(enemies.get(i).xpos * width / mapsize, enemies.get(i).ypos * width / mapsize, width / mapsize, width / mapsize);
-                    enemies.get(i).enemiesMove(grid2, player);
+                    enemies.get(i).enemiesMove(player, grid2);
                 }
 
 //                PImage photo;
