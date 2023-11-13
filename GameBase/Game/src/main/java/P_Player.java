@@ -1,3 +1,5 @@
+import reward.RewardClient;
+
 public class P_Player {
     public int keyRel = 0;
     int trailLength;
@@ -12,59 +14,34 @@ public class P_Player {
         int trailLength = 0;
     }
 
-    public int interactWithCell(char cellType) {
-        int score = 0;
-
-        // Check if the cell has a regular reward
-        if (cellType == 'r') {
-            score = 10; // Regular reward points
-        }
-        // Check if the cell has a bonus reward
-        else if (cellType == 'b') {
-            score = 50; // Bonus reward points
-        }
-
-
-        return score;
-    }
-
     void movePlayer(boolean keyPressed, char key, P_Grid grid2) {
         if (keyPressed && (keyRel == 1)) {
             keyRel = 0;
-            boolean moved = false;
 
             if (key == 'd' && grid2.grid[xpos[0] + 1][ypos[0]] != 'w') {
                 storePrev();
                 xpos[0] += 1;
-                moved = true;
             } else if (key == 'a' && grid2.grid[xpos[0] - 1][ypos[0]] != 'w') {
                 storePrev();
                 xpos[0] -= 1;
-                moved = true;
             } else if (key == 's' && grid2.grid[xpos[0]][ypos[0] + 1] != 'w') {
                 storePrev();
                 ypos[0] += 1;
-                moved = true;
             } else if (key == 'w' && grid2.grid[xpos[0]][ypos[0] - 1] != 'w') {
                 storePrev();
                 ypos[0] -= 1;
-                moved = true;
             }
 
-            if (moved) {
-                char cellType = grid2.grid[xpos[0]][ypos[0]];
-
-
-                score += interactWithCell(cellType);
-
-                if (cellType == 'b' || cellType == 'r') {
-                    grid2.grid[xpos[0]][ypos[0]] = 'p';
-                }
-
-                System.out.println(score);
+            char cellType = grid2.grid[xpos[0]][ypos[0]];
+            if (cellType == 'b' || cellType == 'r') {
+                RewardClient rewardClient = RewardClient.getInstance(grid2.mapsize);
+                score += rewardClient.collectReward(xpos[0], ypos[0]);
+                // Reset the cell to a path cell.
+                grid2.grid[xpos[0]][ypos[0]] = 'p';
             }
         }
     }
+
 
     void storePrev() {
         int tempx[] = new int[8];

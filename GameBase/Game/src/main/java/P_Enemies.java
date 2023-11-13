@@ -1,24 +1,25 @@
 import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.Random;
 
 public class P_Enemies {
     public int health;
     public int xpos;
     public int ypos;
-
+    private Random rn = new Random();
     public P_Enemies(){
         health = 1;
         xpos = 2;
         ypos = 2;
     }
 
-    public P_Enemies(int hp, int x, int y){
+    public P_Enemies(int hp, P_Grid grid2){
         health = hp;
         xpos = x;
         ypos = y;
     }
     void enemiesMove(P_Grid grid, P_Player player){
-        /*int current_Position = ypos*grid.mapsize + xpos;
+        int current_Position = ypos*grid.mapsize + xpos;
         int player_Position = player.ypos[0]*grid.mapsize + player.xpos[0]; 
         int nextposition = BFS(grid.graph, grid.number_of_verties, current_Position, player_Position); // should return the next move
 
@@ -27,7 +28,7 @@ public class P_Enemies {
         
         // set ypos to new
         ypos = nextposition / grid.mapsize;
-*/
+        
         // check to see if player is there or if flames are there.
 
         // if player is there end the game.
@@ -45,32 +46,33 @@ public class P_Enemies {
         for(int i = 0; i < number_of_verties; i++){
             visited[i] = false;
         }
-        visited[source]= true;
-
-        while(!queue.isEmpty()){
-            int u = queue.remove();
-            ArrayList<Integer> neighbours = graph.get(u);
-
-            for(int i = 0; i <graph.get(u).size(); i++){
-                if(visited[neighbours.get(i)] == false){
-                    queue.add(neighbours.get(i));
-                    visited[neighbours.get(i)] = true;
-                    prev[neighbours.get(i)] = u;
-                }
-
-                if(graph.get(u).get(i)==destination){
-                    int look = prev[neighbours.get(i)];
-                    int result = 0;
-                    while(!(prev[look] == source)){
-                        result = look;
-                        look = prev[look];
-                    }
-                    return result;
-                }
-            }
-            
+        if (System.currentTimeMillis()-time2 >= 600 )
+        {
+            time2 = System.currentTimeMillis();
+            if (grid2.grid[xpos + 1][ypos] != 'w' && rn.nextInt(9) > 4)
+                xpos += 1;
+            if (grid2.grid[xpos - 1][ypos] != 'w' && rn.nextInt(9) < 4)
+                xpos -= 1;
+            if (grid2.grid[xpos][ypos + 1] != 'w' && rn.nextInt(9) < 4)
+                ypos += 1;
+            if (grid2.grid[xpos][ypos - 1] != 'w' && rn.nextInt(9) > 4)
+                ypos -= 1;
         }
-        return 0;
     }
+
+    void spawn(P_Grid grid2){
+
+        xpos = rn.nextInt(15)+5;
+        ypos = rn.nextInt(15)+5;
+        if (grid2.grid[xpos][ypos] == 'w')
+            spawn(grid2);
+
+
+
+
+    }
+
+
+
 }
     
