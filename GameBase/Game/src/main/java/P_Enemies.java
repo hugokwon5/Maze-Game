@@ -18,7 +18,7 @@ public class P_Enemies {
         ypos = y;
     }
     void enemiesMove(P_Grid grid, P_Player player){
-        int current_Position = ypos*grid.mapsize + xpos;
+        /*int current_Position = ypos*grid.mapsize + xpos;
         int player_Position = player.ypos[0]*grid.mapsize + player.xpos[0]; 
         int nextposition = BFS(grid.graph, grid.number_of_verties, current_Position, player_Position); // should return the next move
 
@@ -27,7 +27,7 @@ public class P_Enemies {
         
         // set ypos to new
         ypos = nextposition / grid.mapsize;
-        
+*/
         // check to see if player is there or if flames are there.
 
         // if player is there end the game.
