@@ -13,6 +13,9 @@ public class BonusReward extends Reward {
 
     @Override
     public void generate(char[][] grid) {
-
+        int x = random.nextInt(15)+5;
+        int y = random.nextInt(15)+5;
+        if (grid[x][y] == 'w')
+            generate(grid);
     }
 }
