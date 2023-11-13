@@ -28,11 +28,12 @@ public class P_Enemies {
             time = System.currentTimeMillis();
             if (player.xpos[0] - xpos > 0 && grid2.grid[xpos + 1][ypos] != 'w')
                 xpos += 1;
-            if (player.xpos[0] - xpos < 0 && grid2.grid[xpos - 1][ypos] != 'w')
+            else if (player.xpos[0] - xpos < 0 && grid2.grid[xpos - 1][ypos] != 'w')
                 xpos -= 1;
-            if (player.ypos[0] - ypos > 0 && grid2.grid[xpos][ypos + 1] != 'w')
+            else if (player.ypos[0] - ypos > 0 && grid2.grid[xpos][ypos + 1] != 'w')
                 ypos += 1;
-            if (player.ypos[0] - ypos < 0 && grid2.grid[xpos][ypos - 1] != 'w')
+            //if (player.ypos[0] - ypos < 0 && grid2.grid[xpos][ypos - 1] != 'w')
+            else    
                 ypos -= 1;
         }
         if (System.currentTimeMillis()-time2 >= 1200 )
