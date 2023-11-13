@@ -11,8 +11,8 @@ public class RewardClient {
     Random random;
 
     float bonusRewardChance = 0.1f;
-    float rewardChance = 0.7f;
-    float punishmentChance = 0.5f;
+    float rewardChance = 0.95f;
+    float punishmentChance = 0.4f;
 
     private RewardClient(int mapSize) {
         this.mapSize = mapSize;
@@ -37,13 +37,22 @@ public class RewardClient {
         for (int i = 0; i < 10; i++) {
             int x = random.nextInt(mapSize);
             int y = random.nextInt(mapSize);
-
-            if (random.nextFloat() < rewardChance) {
-                String type = random.nextFloat() < bonusRewardChance ? "Bonus" : "Regular";
-                int scoreValue = type.equals("Regular") ? 10 : 50;
-
-                rewards.add(RewardFactory.createReward(type, scoreValue, x, y));
+            String type = "";
+            int scoreValue = 0;
+            float percent = random.nextFloat();
+            if (percent < bonusRewardChance) {
+                type =  "Bonus";
+                scoreValue = 50;     
             }
+            else if(percent < punishmentChance){
+                type = "Punishment";
+                scoreValue = -5;
+            }
+            else{
+                type = "Regular";
+                scoreValue = 10;
+            }
+            rewards.add(RewardFactory.createReward(type, scoreValue, x, y));
         }
     }
 
