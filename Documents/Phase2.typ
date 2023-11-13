@@ -9,10 +9,13 @@ Chris Gutwin, Sam Nygard
 #set text(size: 12pt)
 = Approach
 #line(length: 40%,stroke: luma(122))
+The way the game works \
+-1. 
 
 = Adjustments
 #line(length: 40%,stroke: luma(122))
-
+The core idea of the game hasn't changed but the vast majority of UML had to scrapped as it was too complicated
+and somewhat incompatible with our current grid class. The only remaining classes are the ones without the $"P_"$ appended to their name.
 
 = Management
 #line(length: 40%,stroke: luma(122))
@@ -25,10 +28,17 @@ We used a discord group chat to communicate
 
 = Libraries
 #line(length: 40%,stroke: luma(122))
+We use the Processing library for rendering 
+- Game objects (currently colored rectangles, will switch to textured assets)
+- Implicit game loop managed through draw(){}
+- Key presses
+- Backgrounds
+- Text
 
 
 = Code Quality
 #line(length: 40%,stroke: luma(122))
+In its current state the code is a bit messy as it has gone through several overlapping refactors. However these refactorings have increased the modularity of code which is of higher priority in this stage of process.
 
 = Challenges
 #line(length: 40%,stroke: luma(122))
