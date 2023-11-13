@@ -1,9 +1,11 @@
 package reward;
 
+import processing.core.PApplet;
+
 public class GeneralReward extends Reward {
 
-    public GeneralReward(int scoreValue) {
-        super(scoreValue);
+    public GeneralReward(int scoreValue, int x, int y) {
+        super(scoreValue, x, y);
     }
 
     @Override

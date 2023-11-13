@@ -1,11 +1,13 @@
 package reward;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 public class RewardClient {
     private static RewardClient instance = null;
     private final int mapSize;
-    Reward[][] rewards;
+    private final List<Reward> rewards;
     Random random;
 
     float bonusRewardChance = 0.1f;
@@ -13,7 +15,7 @@ public class RewardClient {
 
     private RewardClient(int mapSize) {
         this.mapSize = mapSize;
-        rewards = new Reward[mapSize][mapSize];
+        this.rewards = new ArrayList<>();
         random = new Random();
     }
 
@@ -24,16 +26,22 @@ public class RewardClient {
         return instance;
     }
 
-    // Method to spawn rewards on the board
-    public void spawnRewards() {
-        int x = random.nextInt(mapSize);
-        int y = random.nextInt(mapSize);
+    public List<Reward> getRewards() {
+        return rewards;
+    }
 
-        // Choose reward type randomly or based on some criteria
-        String type = random.nextBoolean() ? "Regular" : "Bonus";
-        int scoreValue = type.equals("Regular") ? 10 : 50; // TODO: Change Values
+    // Method to generate rewards to a shadow-board.
+    public void generateRewards() {
+        for (int i = 0; i < 10; i++) {
+            int x = random.nextInt(mapSize);
+            int y = random.nextInt(mapSize);
 
-        rewards[x][y] = RewardFactory.createReward(type, scoreValue);
+            // Choose reward type randomly or based on some criteria
+            String type = random.nextBoolean() ? "Regular" : "Bonus";
+            int scoreValue = type.equals("Regular") ? 10 : 50; // TODO: Change Values
+
+            rewards.add(RewardFactory.createReward(type, scoreValue, x, y));
+        }
     }
 
     public int collectReward(int x, int y) {
@@ -41,18 +49,21 @@ public class RewardClient {
             return 0;
         }
 
-        if (rewards[x][y] != null) {
-            rewards[x][y].collect();
+        Reward rewardAtPosition = getRewardAt(x, y);
+
+        if (rewardAtPosition != null) {
+            rewardAtPosition.collect();
         }
 
         return 0;
     }
 
-    public boolean hasReward(int x, int y) {
-        return rewards[x][y] != null;
-    }
-
-    public Reward getReward(int x, int y) {
-        return rewards[x][y];
+    public Reward getRewardAt(int x, int y) {
+        for (Reward reward : rewards) {
+            if (reward.getX() == x && reward.getY() == y) {
+                return reward;
+            }
+        }
+        return null;
     }
 }

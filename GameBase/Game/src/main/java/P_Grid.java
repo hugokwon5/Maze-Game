@@ -14,9 +14,23 @@ public class P_Grid {
     int number_of_vertices = 20 * 20; // Could do mapsize*mapsize?
 
     P_Grid() {
-        grid = makeGrid();
         rewardClient = RewardClient.getInstance(mapsize);
-        rewardClient.spawnRewards();
+        rewardClient.generateRewards();
+        grid = makeGrid();
+    }
+
+    private void spawnRewards() {
+        for (int i = 0; i < mapsize; i++) {
+            for (int j = 0; j < mapsize; j++) {
+                if (grid[i][j] == 'p') {
+                    Reward reward = rewardClient.getRewardAt(i, j);
+                    if (reward != null) {
+                        System.out.println("reward generated");
+                        grid[i][j] = (reward instanceof BonusReward) ? 'b' : 'r';
+                    }
+                }
+            }
+        }
     }
 
     public char[][] makeGrid() {
@@ -58,6 +72,7 @@ public class P_Grid {
         }
 
         createGraph();
+        spawnRewards();
 
         return grid;
     }

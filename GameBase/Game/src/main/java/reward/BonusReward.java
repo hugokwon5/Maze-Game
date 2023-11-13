@@ -2,8 +2,8 @@ package reward;
 
 public class BonusReward extends Reward {
 
-    public BonusReward(int scoreValue) {
-        super(scoreValue);
+    public BonusReward(int scoreValue, int x, int y) {
+        super(scoreValue, x, y);
     }
 
     @Override

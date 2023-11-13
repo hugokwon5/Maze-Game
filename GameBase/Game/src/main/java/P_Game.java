@@ -1,6 +1,5 @@
 import processing.core.PApplet;
 import processing.core.PFont;
-import reward.Reward;
 import reward.RewardClient;
 
 import java.util.ArrayList;
@@ -81,17 +80,13 @@ public class P_Game extends PApplet {
                             fill(163 - 100, 124 - 100, 110 - 100);
                         if (grid2.grid[i][j] == 'e')
                             fill(0, 0, 0); // Blue color for exit
-                        rect(i * width / mapsize, j * width / mapsize, width / mapsize, width / mapsize);
-
                         if (grid2.grid[i][j] == 'r') {
                             fill(0, 255, 0); // Green color for regular rewards
                         }
-
                         if (grid2.grid[i][j] == 'b') {
                             fill(255, 215, 0); // Gold color for bonus rewards
                         }
-
-
+                        rect(i * width / mapsize, j * width / mapsize, width / mapsize, width / mapsize);
                     }
                 }
 
