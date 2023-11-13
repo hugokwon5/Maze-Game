@@ -23,12 +23,7 @@ public class P_Game extends PApplet {
     int number_of_enemies = 4;
     ArrayList<P_Enemies> enemies = new ArrayList<P_Enemies>();
 
-    public static void main(String[] args) {
-        // for(int i = 0; i < 490; i++) {
-        //     System.out.println(PFont.list()[i]);
-        // }
-        PApplet.main("P_Game");
-    }
+    
 
     public void settings() {
         size(800, 800);
