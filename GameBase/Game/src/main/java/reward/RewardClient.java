@@ -12,6 +12,7 @@ public class RewardClient {
 
     float bonusRewardChance = 0.1f;
     float rewardChance = 0.7f;
+    float punishmentChance = 0.5f;
 
     private RewardClient(int mapSize) {
         this.mapSize = mapSize;

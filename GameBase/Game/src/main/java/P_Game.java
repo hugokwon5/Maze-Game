@@ -31,9 +31,9 @@ public class P_Game extends PApplet {
 
     public void setup() {
 
-        // PFont myFont;
-        // myFont = createFont("Helvetica", 32);
-        // textFont(myFont);
+        PFont myFont;
+        myFont = createFont("Helvetica", 32);
+        textFont(myFont);
         background(0);
         for (int i = 0; i < number_of_enemies; i++) {
             enemies.add(new P_Enemies(1, grid2));
@@ -81,6 +81,9 @@ public class P_Game extends PApplet {
                         }
                         if (grid2.grid[i][j] == 'b') {
                             fill(255, 215, 0); // Gold color for bonus rewards
+                        }
+                        if (grid2.grid[i][j] == 'u') {
+                            fill(255, 0, 255); // Gold color for punishment
                         }
                         rect(i * width / mapsize, j * width / mapsize, width / mapsize, width / mapsize);
                     }
@@ -161,22 +164,14 @@ public class P_Game extends PApplet {
                 text("D --> MOVE RIGHT", 80, (float) (11.65 * (width / mapsize)));
                 text("2 --> TO EXIT PROGRAM", 80, (float) (12.65 * (width / mapsize)));
             }
-            for (int i = 0; i < number_of_enemies; i++) {
-                if ((player.xpos[0] == enemies.get(i).xpos) && (player.ypos[0] == enemies.get(i).ypos))
-                    gameOver = 1;
-            }
-            if (player.rewards < grid2.number_of_rewards) {
-                grid2.grid[mapsize-2][mapsize-1] = 'w';
-            }
-            else {
-                grid2.grid[mapsize-2][mapsize-1] = 'e';
-            }
-            if (player.score < 0)
-                gameOver = 1;
             if (key == 'r')
                 gamePaused = 0;
             if (grid2.grid[player.xpos[0]][player.ypos[0]] == 'e')
                 levelOver = 1;
+            for (int i = 0; i < number_of_enemies; i++) {
+                if ((player.xpos[0] == enemies.get(i).xpos) && (player.ypos[0] == enemies.get(i).ypos))
+                    gameOver = 1;
+                }
             if (key == '2')
                 exit();
         }
@@ -185,8 +180,9 @@ public class P_Game extends PApplet {
     public void resetPlayer() {
         int temp = player.score;
         player = new P_Player();
+        // player.xpos[0] = 1;
+        // player.ypos[0] = 2;
         player.score = temp;
-        player.rewards = 0;
     }
 
     public void resetEnemies() {
