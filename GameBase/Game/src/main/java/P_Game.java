@@ -5,34 +5,46 @@ import reward.RewardClient;
 import java.util.ArrayList;
 import java.util.Random;
 
+/**
+ * The P_Game class represents the game and its functionalities.
+ */
 public class P_Game extends PApplet {
     int mapsize = 20;
     RewardClient rewardClient = RewardClient.getInstance(mapsize);
     P_Grid grid2 = new P_Grid();
     P_Player player = new P_Player();
 
-    int released = 1;
-    int gameStarted = 0;
-    int gamePaused = 0;
-    int levelOver = 0;
-    int gameOver = 0;
+    int released = 1; // Used as a boolean to control key releases
+    int gameStarted = 0; // Used as a boolean variable to determine whether the game has started
+    int gamePaused = 0; // Used as a boolean to determine if the game is paused
+    int levelOver = 0; // Used as a boolean to see if the level is completed
+    int gameOver = 0; // Used as a boolean to see if the game is over
     Random rn = new Random();
-    int number_of_enemies = 4;
-    ArrayList<P_Enemies> enemies = new ArrayList<P_Enemies>();
+    int number_of_enemies = 4; // The default number of enemies
+    ArrayList<P_Enemies> enemies = new ArrayList<P_Enemies>(); // Stores all the enemies in one data structure
 
     
-
+    /**
+     * Sets the size of the game window.
+     */
     public void settings() {
         size(800, 800);
     }
 
+    /**
+     * Sets up the enemies for the game at the start.
+     */
     public void setup() {
         for (int i = 0; i < number_of_enemies; i++) {
             enemies.add(new P_Enemies(1, grid2));
         }
 
     }
-
+    
+    /**
+     * Renders the game elements on the screen.
+     * Loops the game until it is finished
+     */
     public void draw() {
         background(0);
         noStroke();
@@ -109,6 +121,7 @@ public class P_Game extends PApplet {
 //                photo = loadImage("Phase1UML-1.png");
 //                image(photo, 0, 0);
             }
+            // Called if the level is completed 
             if (levelOver == 1) {
                 fill(0);
                 rect(0, 0, width, height);
@@ -125,6 +138,7 @@ public class P_Game extends PApplet {
                 if (key == '2')
                     exit();
             }
+            // Called if the player loses the game
             if (gameOver == 1) {
                 fill(0);
                 rect(0, 0, width, height);
@@ -143,6 +157,7 @@ public class P_Game extends PApplet {
                 if (key == '2')
                     exit();
             }
+            // Called if the player pauses the game
             if (key == 'p') {
                 gamePaused++;
                 fill(0);
@@ -156,33 +171,43 @@ public class P_Game extends PApplet {
                 text("D --> MOVE RIGHT", 80, (float) (11.65 * (width / mapsize)));
                 text("2 --> TO EXIT PROGRAM", 80, (float) (12.65 * (width / mapsize)));
             }
+            // Checks if the player picked up all the rewards
             if (player.getRewards() < grid2.getNumRewards())
                 grid2.setGrid(mapsize-2, mapsize-1, 'w');
             else
                 grid2.setGrid(mapsize-2, mapsize-1, 'e');
+            // Resumes from being paused
             if (key == 'r')
                 gamePaused = 0;
+            // Ends the level if the player reaches the exit
             if (grid2.getGrid()[player.getXPos()[0]][player.getYPos()[0]] == 'e')
                 levelOver = 1;
+            // Loses the game if the player's score is less than zero
             if (player.getScore() < 0) 
                 gameOver = 1;
+            // Loses the game if the player's caught by an enemy
             for (int i = 0; i < number_of_enemies; i++) {
                 if ((player.getXPos()[0] == enemies.get(i).xpos) && (player.getYPos()[0] == enemies.get(i).ypos))
                     gameOver = 1;
                 }
+            // Exits the game
             if (key == '2')
                 exit();
         }
     }
 
+    /**
+     * Resets the player's position and score.
+     */
     public void resetPlayer() {
         int temp = player.getScore();
         player = new P_Player();
-        // player.xpos[0] = 1;
-        // player.ypos[0] = 2;
         player.setScore(temp);
     }
 
+    /**
+     * Resets the enemies in the game.
+     */
     public void resetEnemies() {
         enemies.clear();
         for (int i = 0; i < number_of_enemies; i++) {
@@ -190,6 +215,9 @@ public class P_Game extends PApplet {
         }
     }
 
+    /**
+     * Overridden keyPressed method to handle key releases.
+     */
     @Override
     public void keyPressed() {
         super.keyReleased();
