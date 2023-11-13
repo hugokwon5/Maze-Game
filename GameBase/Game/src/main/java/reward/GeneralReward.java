@@ -1,6 +1,6 @@
 package reward;
 
-import processing.core.PApplet;
+//import processing.core.PApplet;
 
 public class GeneralReward extends Reward {
 

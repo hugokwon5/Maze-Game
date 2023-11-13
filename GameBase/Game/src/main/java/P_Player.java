@@ -34,7 +34,7 @@ public class P_Player {
             }
 
             char cellType = grid2.grid[xpos[0]][ypos[0]];
-            if (cellType == 'b' || cellType == 'r') {
+            if (cellType == 'b' || cellType == 'r' || cellType == 'u') {
                 if(cellType == 'r')
                     rewards++;
                 RewardClient rewardClient = RewardClient.getInstance(grid2.mapsize);

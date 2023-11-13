@@ -140,7 +140,7 @@ public class P_Game extends PApplet {
                 text("GAME OVER!", 40, (float) (3.65 * (width / mapsize)));
                 text("SCORE: " + player.score, 40, (float) (4.65 * (width / mapsize)));
                 text("PRESS 1 TO PLAY AGAIN", 40, (float) (6.65 * (width / mapsize)));
-                player.score = 0;
+                player.score = 1;
                 resetPlayer();
                 resetEnemies();
                 if (key == '1') {
