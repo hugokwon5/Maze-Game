@@ -31,7 +31,7 @@ We used a discord group chat to communicate
 - merge conflicts
 - refactoring/planning
 - pushes
-Although we all contributed to different parts of the code, our roles could roughly divided into: \ \ 
+Although we all contributed to different parts of the code, our roles could roughly be divided into: \ \ 
 $"Chris" &->"rewards classes" \
 "Sam" &->"grid classes" \
 "Hugo" &-> "game state" \ 
