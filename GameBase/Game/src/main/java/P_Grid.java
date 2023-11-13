@@ -9,7 +9,7 @@ import java.util.Random;
 
 public class P_Grid {
     private final RewardClient rewardClient;
-    public char[][] grid;
+    private char[][] grid;
     private Random rn = new Random();
     private int mapsize = 20;
     private ArrayList<ArrayList<Integer>> graph;
@@ -133,5 +133,13 @@ public class P_Grid {
 
     void setMapSize(int value) {
         mapsize = value;
+    }
+
+    char[][] getGrid() {
+        return grid;
+    }
+
+    void setGrid(int xpos, int ypos, char value) {
+        grid[xpos][ypos] = value;
     }
 }
