@@ -200,7 +200,7 @@ public class P_Game extends PApplet {
 
     @Override
     public void keyPressed() {
-        super.keyPressed();
+        super.keyReleased();
         if (player.keyRel == 0) {
             player.keyRel = 1;
 
