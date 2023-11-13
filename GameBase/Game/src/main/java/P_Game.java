@@ -18,6 +18,7 @@ public class P_Game extends PApplet {
     int gameStarted = 0;
     int gamePaused = 0;
     int levelOver = 0;
+    int gameOver = 0;
     Random rn = new Random();
     int number_of_enemies = 4;
     ArrayList<P_Enemies> enemies = new ArrayList<P_Enemies>();
@@ -68,7 +69,7 @@ public class P_Game extends PApplet {
             if (key == '2')
                 exit();
         } else {
-            if (gamePaused == 0 && levelOver == 0) {
+            if (gamePaused == 0 && levelOver == 0 && gameOver == 0) {
                 //MAP___________________________________
                 for (int i = 0; i < mapsize; i++) {
                     for (int j = 0; j < mapsize; j++) {
@@ -123,11 +124,30 @@ public class P_Game extends PApplet {
                 rect(0, 0, width, height);
                 fill(255);
                 resetPlayer();
+                resetEnemies();
                 text("SCORE: " + player.score, 40, (float) (3.65 * (width / mapsize)));
                 text("PRESS 1 TO START NEW LEVEL", 40, (float) (6.65 * (width / mapsize)));
                 if (key == '1') {
                     grid2 = new P_Grid();
                     levelOver = 0;
+                }
+                text("PRESS 2 TO EXIT PROGRAM", 40, (float) (8.65 * (width / mapsize)));
+                if (key == '2')
+                    exit();
+            }
+            if (gameOver == 1) {
+                fill(0);
+                rect(0, 0, width, height);
+                fill(255);
+                text("GAME OVER!", 40, (float) (3.65 * (width / mapsize)));
+                text("SCORE: " + player.score, 40, (float) (4.65 * (width / mapsize)));
+                text("PRESS 1 TO PLAY AGAIN", 40, (float) (6.65 * (width / mapsize)));
+                player.score = 0;
+                resetPlayer();
+                resetEnemies();
+                if (key == '1') {
+                    grid2 = new P_Grid();
+                    gameOver = 0;
                 }
                 text("PRESS 2 TO EXIT PROGRAM", 40, (float) (8.65 * (width / mapsize)));
                 if (key == '2')
@@ -150,6 +170,10 @@ public class P_Game extends PApplet {
                 gamePaused = 0;
             if (grid2.grid[player.xpos[0]][player.ypos[0]] == 'e')
                 levelOver = 1;
+            for (int i = 0; i < number_of_enemies; i++) {
+                if ((player.xpos[0] == enemies.get(i).xpos) && (player.ypos[0] == enemies.get(i).ypos))
+                    gameOver = 1;
+                }
             if (key == '2')
                 exit();
         }
@@ -161,6 +185,13 @@ public class P_Game extends PApplet {
         // player.xpos[0] = 1;
         // player.ypos[0] = 2;
         player.score = temp;
+    }
+
+    public void resetEnemies() {
+        enemies.clear();
+        for (int i = 0; i < number_of_enemies; i++) {
+            enemies.add(new P_Enemies(1, grid2));
+        }
     }
 
     @Override
