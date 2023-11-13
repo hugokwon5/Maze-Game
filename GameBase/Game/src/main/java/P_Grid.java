@@ -7,28 +7,37 @@ import reward.RewardClient;
 import java.util.ArrayList;
 import java.util.Random;
 
+/**
+ * The P_Grid class represents the game grid and manages grid-related functionalities.
+ */
 public class P_Grid {
-    private final RewardClient rewardClient;
-    private char[][] grid;
-    private Random rn = new Random();
-    private int mapsize = 20;
-    private ArrayList<ArrayList<Integer>> graph;
-    private int number_of_vertices = 20 * 20; // Could do mapsize*mapsize?
-    private int number_of_rewards = 0;
+    private final RewardClient rewardClient; // Manages rewards in the grid.
+    private char[][] grid; // The 2D grid representing the game map.
+    private Random rn = new Random(); // Random number generator for grid setup.
+    private int mapsize = 20; // The size of the map.
+    private ArrayList<ArrayList<Integer>> graph; // Represents the graph structure of the grid.
+    private int number_of_vertices = 20 * 20; // Total number of vertices in the grid.
+    private int number_of_rewards = 0; // Number of rewards in the grid.
 
+    /**
+     * Default constructor for P_Grid class.
+     * Initializes the grid, creates rewards, and sets up the map.
+     */
     P_Grid() {
-        rewardClient = RewardClient.getInstance(mapsize);
-        rewardClient.generateRewards();
-        grid = makeGrid();
+        rewardClient = RewardClient.getInstance(mapsize); // Initialize the reward client.
+        rewardClient.generateRewards(); // Generate rewards for the grid.
+        grid = makeGrid(); // Create the game grid.
     }
 
+    /**
+     * Spawns rewards on the grid based on reward locations and types.
+     */
     private void spawnRewards() {
         for (int i = 0; i < mapsize; i++) {
             for (int j = 0; j < mapsize; j++) {
                 if (grid[i][j] == 'p') {
                     Reward reward = rewardClient.getRewardAt(i, j);
                     if (reward != null) {
-                        //grid[i][j] = (reward instanceof BonusReward) ? 'b' : 'r';
                         if(reward instanceof BonusReward){
                             grid[i][j] = 'b';
                         }
@@ -45,6 +54,11 @@ public class P_Grid {
         }
     }
 
+    /**
+     * Generates the initial game grid based on specified criteria.
+     *
+     * @return The 2D character array representing the game map.
+     */
     public char[][] makeGrid() {
         grid = new char[mapsize][mapsize];
         //set up boarder
@@ -62,8 +76,6 @@ public class P_Grid {
                     grid[i][j] = 'm';
             }
         }
-        grid[mapsize - 2][mapsize - 1] = 'e';
-        // Need to create exit/end
 
         //set up random walls and rewards
         for (int i = 1; i < mapsize - 2; i++) {
@@ -89,6 +101,9 @@ public class P_Grid {
         return grid;
     }
 
+    /**
+     * Creates a graph structure for path navigation in the grid.
+     */
     public void createGraph() {
         graph = new ArrayList<ArrayList<Integer>>(number_of_vertices);
 
@@ -119,26 +134,58 @@ public class P_Grid {
         }
     }
 
+    /**
+     * Retrieves the number of rewards present in the grid.
+     *
+     * @return The number of rewards on the grid.
+     */
     int getNumRewards() {
         return number_of_rewards;
     }
 
+    /**
+     * Sets the number of rewards in the grid.
+     *
+     * @param value The value to set for the number of rewards.
+     */
     void setNumRewards(int value) {
         number_of_rewards = value;
     }
 
+    /**
+     * Retrieves the size of the game map.
+     *
+     * @return The size of the map.
+     */
     int getMapSize() {
         return mapsize;
     }
 
+    /**
+     * Sets the size of the game map.
+     *
+     * @param value The size of the map to set.
+     */
     void setMapSize(int value) {
         mapsize = value;
     }
 
+    /**
+     * Retrieves the 2D grid representing the game map.
+     *
+     * @return The 2D grid representing the game map.
+     */
     char[][] getGrid() {
         return grid;
     }
 
+    /**
+     * Sets a specific cell in the grid to the given value.
+     *
+     * @param xpos  The x-coordinate of the cell.
+     * @param ypos  The y-coordinate of the cell.
+     * @param value The value to set in the cell.
+     */
     void setGrid(int xpos, int ypos, char value) {
         grid[xpos][ypos] = value;
     }
