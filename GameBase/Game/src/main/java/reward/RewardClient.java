@@ -11,7 +11,7 @@ public class RewardClient {
     Random random;
 
     float bonusRewardChance = 0.1f;
-    float rewardChance = 0.2f;
+    float rewardChance = 0.7f;
 
     private RewardClient(int mapSize) {
         this.mapSize = mapSize;
@@ -32,13 +32,14 @@ public class RewardClient {
 
     // Method to generate rewards to a shadow-board.
     public void generateRewards() {
+        // 10 chances to spawn a reward.
         for (int i = 0; i < 10; i++) {
             int x = random.nextInt(mapSize);
             int y = random.nextInt(mapSize);
 
             if (random.nextFloat() < rewardChance) {
                 String type = random.nextFloat() < bonusRewardChance ? "Bonus" : "Regular";
-                int scoreValue = type.equals("Regular") ? 10 : 50; // TODO: Change Values
+                int scoreValue = type.equals("Regular") ? 10 : 50;
 
                 rewards.add(RewardFactory.createReward(type, scoreValue, x, y));
             }
