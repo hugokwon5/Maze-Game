@@ -4,22 +4,37 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * The RewardClient class manages rewards and their distribution on the game board.
+ */
 public class RewardClient {
     private static RewardClient instance = null;
     private final int mapSize;
     private final List<Reward> rewards;
     Random random;
 
+    // Used to randomly generate rewards and punishments
     float bonusRewardChance = 0.1f;
     float rewardChance = 0.95f;
     float punishmentChance = 0.4f;
 
+    /**
+     * Constructor for the RewardClient class.
+     *
+     * @param mapSize The size of the game board.
+     */
     private RewardClient(int mapSize) {
         this.mapSize = mapSize;
         this.rewards = new ArrayList<>();
         random = new Random();
     }
 
+    /**
+     * Retrieves the instance of the RewardClient, creating it if it doesn't exist.
+     *
+     * @param mapSize The size of the game board.
+     * @return The instance of RewardClient.
+     */
     public static RewardClient getInstance(int mapSize) {
         if (instance == null) {
             instance = new RewardClient(mapSize);
@@ -27,11 +42,18 @@ public class RewardClient {
         return instance;
     }
 
+    /**
+     * Retrieves the list of objects on the board.
+     *
+     * @return The list of objects.
+     */
     public List<Reward> getRewards() {
         return rewards;
     }
 
-    // Method to generate rewards to a shadow-board.
+    /**
+     * Generates objects and places them on the game board.
+     */
     public void generateRewards() {
         // 10 chances to spawn a reward.
         for (int i = 0; i < 10; i++) {
@@ -56,6 +78,14 @@ public class RewardClient {
         }
     }
 
+    /**
+     * Collects the object at a specific position.
+     * Awards the player points based on the reward/punishment
+     *
+     * @param x The x-coordinate of the position.
+     * @param y The y-coordinate of the position.
+     * @return The score value of the collected reward.
+     */
     public int collectReward(int x, int y) {
         if (x < 0 || y < 0 || x >= mapSize || y >= mapSize) {
             return 0; // Invalid coordinates
@@ -72,6 +102,13 @@ public class RewardClient {
         return 0;
     }
 
+    /**
+     * Retrieves the object at a specific position.
+     *
+     * @param x The x-coordinate of the position.
+     * @param y The y-coordinate of the position.
+     * @return The reward at the given position or null if no reward is present.
+     */
     public Reward getRewardAt(int x, int y) {
         for (Reward reward : rewards) {
             if (reward.getX() == x && reward.getY() == y) {
@@ -81,6 +118,12 @@ public class RewardClient {
         return null;
     }
 
+    /**
+     * Removes the object at a specific position from the board.
+     *
+     * @param x The x-coordinate of the position.
+     * @param y The y-coordinate of the position.
+     */
     private void removeRewardAt(int x, int y) {
         Reward rewardAt = getRewardAt(x, y);
         rewards.remove(rewardAt);
