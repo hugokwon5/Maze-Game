@@ -9,8 +9,14 @@ Chris Gutwin, Sam Nygard
 #set text(size: 12pt)
 = Approach
 #line(length: 40%,stroke: luma(122))
-The way the game works \
--1. 
+Broadly, the way currently game works is:
+ - 1 $" "" " $ We make a 2D array of chars for all the static grid elements (wall, path, game exit)
+ - 2 $" "" " $ On top of it we sprinkle reward objects whereever there isn't a wall
+- 3 $" "" " $ Then we randomly place moving enemies wherever there isn't wall
+  - 3.1 $" "" " $  Pathfinding works by checking the enemy's postion from the player's and moving in that direction
+  - 3.2 $" "" " $  To avoid the enemies getting stuck, every second they move in a random direction
+- 4 $" "" " $ Place player
+We have all these objects in a render loop in P_Game which records key presses, manages menus, and changes object's state.
 
 = Adjustments
 #line(length: 40%,stroke: luma(122))
