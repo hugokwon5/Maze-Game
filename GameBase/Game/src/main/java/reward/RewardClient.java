@@ -11,7 +11,7 @@ public class RewardClient {
     Random random;
 
     float bonusRewardChance = 0.1f;
-    float rewardChance = 0.33f;
+    float rewardChance = 0.2f;
 
     private RewardClient(int mapSize) {
         this.mapSize = mapSize;
@@ -36,11 +36,12 @@ public class RewardClient {
             int x = random.nextInt(mapSize);
             int y = random.nextInt(mapSize);
 
-            // Choose reward type randomly or based on some criteria
-            String type = random.nextBoolean() ? "Regular" : "Bonus";
-            int scoreValue = type.equals("Regular") ? 10 : 50; // TODO: Change Values
+            if (random.nextFloat() < rewardChance) {
+                String type = random.nextFloat() < bonusRewardChance ? "Bonus" : "Regular";
+                int scoreValue = type.equals("Regular") ? 10 : 50; // TODO: Change Values
 
-            rewards.add(RewardFactory.createReward(type, scoreValue, x, y));
+                rewards.add(RewardFactory.createReward(type, scoreValue, x, y));
+            }
         }
     }
 
@@ -72,6 +73,5 @@ public class RewardClient {
     private void removeRewardAt(int x, int y) {
         Reward rewardAt = getRewardAt(x, y);
         rewards.remove(rewardAt);
-        System.out.println("removed");
     }
 }

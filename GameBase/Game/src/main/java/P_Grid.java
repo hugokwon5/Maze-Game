@@ -25,7 +25,6 @@ public class P_Grid {
                 if (grid[i][j] == 'p') {
                     Reward reward = rewardClient.getRewardAt(i, j);
                     if (reward != null) {
-                        System.out.println("reward generated");
                         grid[i][j] = (reward instanceof BonusReward) ? 'b' : 'r';
                     }
                 }

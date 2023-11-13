@@ -44,6 +44,8 @@ public class P_Player {
 
                 if (cellType == 'b' || cellType == 'r') {
                     score += rewardClient.collectReward(xpos[0], ypos[0]);
+                    // Reset the cell to a path cell.
+                    grid2.grid[xpos[0]][ypos[0]] = 'p';
                 }
             }
         }
