@@ -15,7 +15,7 @@ Broadly, the way currently game works is:
 - 3 $" "" " $ Then we randomly place moving enemies wherever there isn't wall
   - 3.1 $" "" " $  Pathfinding works by checking the enemy's postion from the player's and moving in that direction
   - 3.2 $" "" " $  To avoid the enemies getting stuck, every second they move in a random direction
-- 4 $" "" " $ Place player
+- 4 $" "" " $ Initialize player
 - 5 $" "" " $ Once the player collects all the rewards, the next level tile appears
 We have all these objects in a render loop in P_Game which records key presses, manages menus, and changes object's state.
 
@@ -51,7 +51,7 @@ We use the Processing library for:
 \
 = Code Quality
 #line(length: 60%,stroke: luma(22))
-In its current state the code is a bit messy as it has gone through several overlapping refactors. However these refactorings have increased the modularity of the code which is of higher priority in this stage of the process. We've also used Javadocs to improve the readability of our code.
+In its current state the code is a bit messy as it has gone through several overlapping refactors and the rendering is simpler to handle when it is all contained in a single function call [draw()]. However these refactorings have increased the modularity of the code which is of higher priority in this stage of the process. We've also used Javadocs to improve the readability of our code. 
 
 \ 
 = Challenges
