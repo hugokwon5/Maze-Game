@@ -1,4 +1,6 @@
 import reward.BonusReward;
+import reward.GeneralReward;
+import reward.Punishment;
 import reward.Reward;
 import reward.RewardClient;
 
@@ -26,9 +28,17 @@ public class P_Grid {
                 if (grid[i][j] == 'p') {
                     Reward reward = rewardClient.getRewardAt(i, j);
                     if (reward != null) {
-                        grid[i][j] = (reward instanceof BonusReward) ? 'b' : 'r';
-                        if (grid[i][j] == 'r')
+                        //grid[i][j] = (reward instanceof BonusReward) ? 'b' : 'r';
+                        if(reward instanceof BonusReward){
+                            grid[i][j] = 'b';
+                        }
+                        if(reward instanceof Punishment){
+                            grid[i][j] = 'u';
+                        }
+                        if (reward instanceof GeneralReward){
+                            grid[i][j] = 'r';
                             number_of_rewards++;
+                        }
                     }
                 }
             }
