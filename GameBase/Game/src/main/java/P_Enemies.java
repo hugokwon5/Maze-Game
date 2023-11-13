@@ -15,36 +15,25 @@ public class P_Enemies {
 
     public P_Enemies(int hp, P_Grid grid2){
         health = hp;
-        xpos = x;
-        ypos = y;
+        this.spawn(grid2);
     }
-    void enemiesMove(P_Grid grid, P_Player player){
-        int current_Position = ypos*grid.mapsize + xpos;
-        int player_Position = player.ypos[0]*grid.mapsize + player.xpos[0]; 
-        int nextposition = BFS(grid.graph, grid.number_of_verties, current_Position, player_Position); // should return the next move
 
-        // set xpos to new
-        xpos = nextposition % grid.mapsize;
-        
-        // set ypos to new
-        ypos = nextposition / grid.mapsize;
-        
-        // check to see if player is there or if flames are there.
 
-        // if player is there end the game.
+    long time = System.currentTimeMillis();
+    long time2 = System.currentTimeMillis();
+    void enemiesMove(P_Player player, P_Grid grid2){
 
-        // if flames are there take damage.
-    }
-    int BFS(ArrayList<ArrayList<Integer>> graph, int number_of_verties, int source, int destination){
-
-        int prev[] = new int[number_of_verties];
-
-        LinkedList<Integer> queue = new LinkedList<>();
-        queue.add(source);
-        
-        boolean visited[] = new boolean[number_of_verties];
-        for(int i = 0; i < number_of_verties; i++){
-            visited[i] = false;
+        if (System.currentTimeMillis()-time >= 600 )
+        {
+            time = System.currentTimeMillis();
+            if (player.xpos[0] - xpos > 0 && grid2.grid[xpos + 1][ypos] != 'w')
+                xpos += 1;
+            if (player.xpos[0] - xpos < 0 && grid2.grid[xpos - 1][ypos] != 'w')
+                xpos -= 1;
+            if (player.ypos[0] - ypos > 0 && grid2.grid[xpos][ypos + 1] != 'w')
+                ypos += 1;
+            if (player.ypos[0] - ypos < 0 && grid2.grid[xpos][ypos - 1] != 'w')
+                ypos -= 1;
         }
         if (System.currentTimeMillis()-time2 >= 600 )
         {

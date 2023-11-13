@@ -100,7 +100,7 @@ public class P_Game extends PApplet {
                 textSize(20);
                 fill(255);
                 text("POINTS: " + player.score, 40, (float) (0.65 * (width / mapsize)));
-                text("TIME: ", 200, (float) (0.65 * (width / mapsize)));
+                text("TIME: " + millis(), 200, (float) (0.65 * (width / mapsize)));
                 text("PRESS P TO VIEW CONTROLS", 400, (float) (0.65 * (width / mapsize)));
 
                 // ENEMIES__________________________________
