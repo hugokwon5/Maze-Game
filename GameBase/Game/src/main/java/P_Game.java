@@ -9,11 +9,8 @@ public class P_Game extends PApplet {
     int mapsize = 20;
     RewardClient rewardClient = RewardClient.getInstance(mapsize);
     P_Grid grid2 = new P_Grid();
-    // P_Grid grid2 = new level1();
     P_Player player = new P_Player();
 
-    int xpos = 1; // do we need this now?
-    int ypos = 2; // or this since player class tracks it own position?
     int released = 1;
     int gameStarted = 0;
     int gamePaused = 0;
@@ -30,11 +27,6 @@ public class P_Game extends PApplet {
     }
 
     public void setup() {
-
-        PFont myFont;
-        myFont = createFont("Helvetica", 32);
-        textFont(myFont);
-        background(0);
         for (int i = 0; i < number_of_enemies; i++) {
             enemies.add(new P_Enemies(1, grid2));
         }
@@ -46,7 +38,7 @@ public class P_Game extends PApplet {
         noStroke();
 
         if (gameStarted == 0) {
-            // Messed around with title page
+            // Used for title text
             PFont titleFont;
             titleFont = createFont("Comic Sans MS", 80);
             textFont(titleFont);
@@ -68,21 +60,21 @@ public class P_Game extends PApplet {
                 //MAP___________________________________
                 for (int i = 0; i < mapsize; i++) {
                     for (int j = 0; j < mapsize; j++) {
-                        if (grid2.grid[i][j] == 'w')
+                        if (grid2.getGrid()[i][j] == 'w')
                             fill(89, 51, 37);
-                        if (grid2.grid[i][j] == 'p')
+                        if (grid2.getGrid()[i][j] == 'p')
                             fill(212, 194, 193);
-                        if (grid2.grid[i][j] == 'm')
+                        if (grid2.getGrid()[i][j] == 'm')
                             fill(163 - 100, 124 - 100, 110 - 100);
-                        if (grid2.grid[i][j] == 'e')
+                        if (grid2.getGrid()[i][j] == 'e')
                             fill(0, 0, 0); // Blue color for exit
-                        if (grid2.grid[i][j] == 'r') {
+                        if (grid2.getGrid()[i][j] == 'r') {
                             fill(0, 255, 0); // Green color for regular rewards
                         }
-                        if (grid2.grid[i][j] == 'b') {
+                        if (grid2.getGrid()[i][j] == 'b') {
                             fill(255, 215, 0); // Gold color for bonus rewards
                         }
-                        if (grid2.grid[i][j] == 'u') {
+                        if (grid2.getGrid()[i][j] == 'u') {
                             fill(255, 0, 255); // Gold color for punishment
                         }
                         rect(i * width / mapsize, j * width / mapsize, width / mapsize, width / mapsize);
@@ -165,12 +157,12 @@ public class P_Game extends PApplet {
                 text("2 --> TO EXIT PROGRAM", 80, (float) (12.65 * (width / mapsize)));
             }
             if (player.getRewards() < grid2.getNumRewards())
-                grid2.grid[mapsize-2][mapsize-1] = 'w';
+                grid2.setGrid(mapsize-2, mapsize-1, 'w');
             else
-                grid2.grid[mapsize-2][mapsize-1] = 'e';
+                grid2.setGrid(mapsize-2, mapsize-1, 'e');
             if (key == 'r')
                 gamePaused = 0;
-            if (grid2.grid[player.getXPos()[0]][player.getYPos()[0]] == 'e')
+            if (grid2.getGrid()[player.getXPos()[0]][player.getYPos()[0]] == 'e')
                 levelOver = 1;
             if (player.getScore() < 0) 
                 gameOver = 1;

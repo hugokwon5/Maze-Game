@@ -19,28 +19,28 @@ public class P_Player {
         if (keyPressed && (keyRel == 1)) {
             keyRel = 0;
 
-            if (key == 'd' && grid2.grid[xpos[0] + 1][ypos[0]] != 'w') {
+            if (key == 'd' && grid2.getGrid()[xpos[0] + 1][ypos[0]] != 'w') {
                 storePrev();
                 xpos[0] += 1;
-            } else if (key == 'a' && grid2.grid[xpos[0] - 1][ypos[0]] != 'w') {
+            } else if (key == 'a' && grid2.getGrid()[xpos[0] - 1][ypos[0]] != 'w') {
                 storePrev();
                 xpos[0] -= 1;
-            } else if (key == 's' && grid2.grid[xpos[0]][ypos[0] + 1] != 'w') {
+            } else if (key == 's' && grid2.getGrid()[xpos[0]][ypos[0] + 1] != 'w') {
                 storePrev();
                 ypos[0] += 1;
-            } else if (key == 'w' && grid2.grid[xpos[0]][ypos[0] - 1] != 'w') {
+            } else if (key == 'w' && grid2.getGrid()[xpos[0]][ypos[0] - 1] != 'w') {
                 storePrev();
                 ypos[0] -= 1;
             }
 
-            char cellType = grid2.grid[xpos[0]][ypos[0]];
+            char cellType = grid2.getGrid()[xpos[0]][ypos[0]];
             if (cellType == 'b' || cellType == 'r' || cellType == 'u') {
                 if(cellType == 'r')
                     rewards++;
                 RewardClient rewardClient = RewardClient.getInstance(grid2.getMapSize());
                 score += rewardClient.collectReward(xpos[0], ypos[0]);
                 // Reset the cell to a path cell.
-                grid2.grid[xpos[0]][ypos[0]] = 'p';
+                grid2.setGrid(xpos[0], ypos[0], 'p');
             }
         }
     }
