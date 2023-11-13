@@ -172,6 +172,8 @@ public class P_Game extends PApplet {
                 gamePaused = 0;
             if (grid2.grid[player.xpos[0]][player.ypos[0]] == 'e')
                 levelOver = 1;
+            if (player.score < 1) 
+                gameOver = 1;
             for (int i = 0; i < number_of_enemies; i++) {
                 if ((player.xpos[0] == enemies.get(i).xpos) && (player.ypos[0] == enemies.get(i).ypos))
                     gameOver = 1;
