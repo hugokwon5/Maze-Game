@@ -164,7 +164,7 @@ public class P_Game extends PApplet {
                 text("D --> MOVE RIGHT", 80, (float) (11.65 * (width / mapsize)));
                 text("2 --> TO EXIT PROGRAM", 80, (float) (12.65 * (width / mapsize)));
             }
-            if (player.getRewards() < grid2.number_of_rewards)
+            if (player.getRewards() < grid2.getNumRewards())
                 grid2.grid[mapsize-2][mapsize-1] = 'w';
             else
                 grid2.grid[mapsize-2][mapsize-1] = 'e';

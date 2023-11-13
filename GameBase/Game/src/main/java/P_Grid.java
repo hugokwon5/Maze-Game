@@ -10,11 +10,11 @@ import java.util.Random;
 public class P_Grid {
     private final RewardClient rewardClient;
     public char[][] grid;
-    Random rn = new Random();
-    int mapsize = 20;
-    ArrayList<ArrayList<Integer>> graph;
-    int number_of_vertices = 20 * 20; // Could do mapsize*mapsize?
-    int number_of_rewards = 0;
+    private Random rn = new Random();
+    private int mapsize = 20;
+    private ArrayList<ArrayList<Integer>> graph;
+    private int number_of_vertices = 20 * 20; // Could do mapsize*mapsize?
+    private int number_of_rewards = 0;
 
     P_Grid() {
         rewardClient = RewardClient.getInstance(mapsize);
@@ -117,5 +117,21 @@ public class P_Grid {
                 count++;
             }
         }
+    }
+
+    int getNumRewards() {
+        return number_of_rewards;
+    }
+
+    void setNumRewards(int value) {
+        number_of_rewards = value;
+    }
+
+    int getMapSize() {
+        return mapsize;
+    }
+
+    void setMapSize(int value) {
+        mapsize = value;
     }
 }

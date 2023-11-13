@@ -2,7 +2,7 @@ import reward.RewardClient;
 
 public class P_Player {
     public int keyRel = 0;
-    int trailLength;
+    private int trailLength;
     private int xpos[];
     private int ypos[];
     private int score = 0;
@@ -37,7 +37,7 @@ public class P_Player {
             if (cellType == 'b' || cellType == 'r' || cellType == 'u') {
                 if(cellType == 'r')
                     rewards++;
-                RewardClient rewardClient = RewardClient.getInstance(grid2.mapsize);
+                RewardClient rewardClient = RewardClient.getInstance(grid2.getMapSize());
                 score += rewardClient.collectReward(xpos[0], ypos[0]);
                 // Reset the cell to a path cell.
                 grid2.grid[xpos[0]][ypos[0]] = 'p';
