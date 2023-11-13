@@ -46,13 +46,15 @@ public class RewardClient {
 
     public int collectReward(int x, int y) {
         if (x < 0 || y < 0 || x >= mapSize || y >= mapSize) {
-            return 0;
+            return 0; // Invalid coordinates
         }
 
         Reward rewardAtPosition = getRewardAt(x, y);
 
         if (rewardAtPosition != null) {
-            rewardAtPosition.collect();
+            int score = rewardAtPosition.getScoreValue();
+            removeRewardAt(x, y); // Remove the reward from the board
+            return score;
         }
 
         return 0;
@@ -65,5 +67,11 @@ public class RewardClient {
             }
         }
         return null;
+    }
+
+    private void removeRewardAt(int x, int y) {
+        Reward rewardAt = getRewardAt(x, y);
+        rewards.remove(rewardAt);
+        System.out.println("removed");
     }
 }

@@ -1,3 +1,5 @@
+import reward.RewardClient;
+
 public class P_Player {
     public int keyRel = 0;
     int trailLength;
@@ -10,22 +12,6 @@ public class P_Player {
         xpos = new int[]{1, -1, -1, -1, -1, -1, -1, -1};
         ypos = new int[]{2, -1, -1, -1, -1, -1, -1, -1};
         int trailLength = 0;
-    }
-
-    public int interactWithCell(char cellType) {
-        int score = 0;
-
-        // Check if the cell has a regular reward
-        if (cellType == 'r') {
-            score = 10; // Regular reward points
-        }
-        // Check if the cell has a bonus reward
-        else if (cellType == 'b') {
-            score = 50; // Bonus reward points
-        }
-
-
-        return score;
     }
 
     void movePlayer(boolean keyPressed, char key, P_Grid grid2) {
@@ -54,14 +40,11 @@ public class P_Player {
             if (moved) {
                 char cellType = grid2.grid[xpos[0]][ypos[0]];
 
-
-                score += interactWithCell(cellType);
+                RewardClient rewardClient = RewardClient.getInstance(grid2.mapsize);
 
                 if (cellType == 'b' || cellType == 'r') {
-                    grid2.grid[xpos[0]][ypos[0]] = 'p';
+                    score += rewardClient.collectReward(xpos[0], ypos[0]);
                 }
-
-                System.out.println(score);
             }
         }
     }
