@@ -3,10 +3,10 @@ import reward.RewardClient;
 public class P_Player {
     public int keyRel = 0;
     int trailLength;
-    int xpos[];
-    int ypos[];
-    int score = 1;
-    int rewards = 0;
+    private int xpos[];
+    private int ypos[];
+    private int score = 0;
+    private int rewards = 0;
 
 
     P_Player() {
@@ -57,5 +57,39 @@ public class P_Player {
         }
     }
 
+    int[] getXPos() {
+        return xpos;
+    }
 
+    void setXPos(int value, int index) {
+        xpos[index] = value;
+    }
+
+    int[] getYPos() {
+        return ypos;
+    }
+
+    void setYPos(int value, int index) {
+        ypos[index] = value;
+    }
+
+    int getScore() {
+        return score;
+    }
+
+    void setScore(int value) {
+        score = value;
+    }
+
+    void addScore(int value) {
+        score += value;
+    }
+
+    int getRewards() {
+        return rewards;
+    }
+
+    int getTrailLength() {
+        return trailLength;
+    }
 }

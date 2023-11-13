@@ -93,16 +93,16 @@ public class P_Game extends PApplet {
 
                 for (int i = 1; i < 8; i++) {
                     fill(255 - i * 8, 126 - i * 8, 34);
-                    rect(player.xpos[i] * width / mapsize, player.ypos[i] * width / mapsize, width / mapsize, width / mapsize);
+                    rect(player.getXPos()[i] * width / mapsize, player.getYPos()[i] * width / mapsize, width / mapsize, width / mapsize);
                 }
                 fill(255, 186, 64);
-                rect(player.xpos[0] * width / mapsize, player.ypos[0] * width / mapsize, width / mapsize, width / mapsize);
+                rect(player.getXPos()[0] * width / mapsize, player.getYPos()[0] * width / mapsize, width / mapsize, width / mapsize);
 
                 player.movePlayer(keyPressed, key, grid2);
 
                 textSize(20);
                 fill(255);
-                text("POINTS: " + player.score, 40, (float) (0.65 * (width / mapsize)));
+                text("POINTS: " + player.getScore(), 40, (float) (0.65 * (width / mapsize)));
                 text("TIME: " + millis(), 200, (float) (0.65 * (width / mapsize)));
                 text("PRESS P TO VIEW CONTROLS", 400, (float) (0.65 * (width / mapsize)));
 
@@ -123,7 +123,7 @@ public class P_Game extends PApplet {
                 fill(255);
                 resetPlayer();
                 resetEnemies();
-                text("SCORE: " + player.score, 40, (float) (3.65 * (width / mapsize)));
+                text("SCORE: " + player.getScore(), 40, (float) (3.65 * (width / mapsize)));
                 text("PRESS 1 TO START NEW LEVEL", 40, (float) (6.65 * (width / mapsize)));
                 if (key == '1') {
                     grid2 = new P_Grid();
@@ -138,12 +138,12 @@ public class P_Game extends PApplet {
                 rect(0, 0, width, height);
                 fill(255);
                 text("GAME OVER!", 40, (float) (3.65 * (width / mapsize)));
-                text("SCORE: " + player.score, 40, (float) (4.65 * (width / mapsize)));
+                text("SCORE: " + player.getScore(), 40, (float) (4.65 * (width / mapsize)));
                 text("PRESS 1 TO PLAY AGAIN", 40, (float) (6.65 * (width / mapsize)));
-                player.score = 1;
                 resetPlayer();
                 resetEnemies();
                 if (key == '1') {
+                    player.setScore(0);
                     grid2 = new P_Grid();
                     gameOver = 0;
                 }
@@ -164,18 +164,18 @@ public class P_Game extends PApplet {
                 text("D --> MOVE RIGHT", 80, (float) (11.65 * (width / mapsize)));
                 text("2 --> TO EXIT PROGRAM", 80, (float) (12.65 * (width / mapsize)));
             }
-            if (player.rewards < grid2.number_of_rewards)
+            if (player.getRewards() < grid2.number_of_rewards)
                 grid2.grid[mapsize-2][mapsize-1] = 'w';
             else
                 grid2.grid[mapsize-2][mapsize-1] = 'e';
             if (key == 'r')
                 gamePaused = 0;
-            if (grid2.grid[player.xpos[0]][player.ypos[0]] == 'e')
+            if (grid2.grid[player.getXPos()[0]][player.getYPos()[0]] == 'e')
                 levelOver = 1;
-            if (player.score < 1) 
+            if (player.getScore() < 0) 
                 gameOver = 1;
             for (int i = 0; i < number_of_enemies; i++) {
-                if ((player.xpos[0] == enemies.get(i).xpos) && (player.ypos[0] == enemies.get(i).ypos))
+                if ((player.getXPos()[0] == enemies.get(i).xpos) && (player.getYPos()[0] == enemies.get(i).ypos))
                     gameOver = 1;
                 }
             if (key == '2')
@@ -184,11 +184,11 @@ public class P_Game extends PApplet {
     }
 
     public void resetPlayer() {
-        int temp = player.score;
+        int temp = player.getScore();
         player = new P_Player();
         // player.xpos[0] = 1;
         // player.ypos[0] = 2;
-        player.score = temp;
+        player.setScore(temp);
     }
 
     public void resetEnemies() {
