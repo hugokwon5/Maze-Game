@@ -112,7 +112,7 @@ public class P_Game extends PApplet {
 
                 // ENEMIES__________________________________
                 for (int i = 0; i < number_of_enemies; i++) {
-                    fill(0, 0, 255);
+                    fill(i*10, i*20, 180+i*20);
                     rect(enemies.get(i).xpos * width / mapsize, enemies.get(i).ypos * width / mapsize, width / mapsize, width / mapsize);
                     enemies.get(i).enemiesMove(player, grid2);
                 }
