@@ -23,7 +23,7 @@ public class P_Enemies {
     long time2 = System.currentTimeMillis();
     void enemiesMove(P_Player player, P_Grid grid2){
 
-        if (System.currentTimeMillis()-time >= 600 )
+        if (System.currentTimeMillis()-time >= 1000 )
         {
             time = System.currentTimeMillis();
             if (player.xpos[0] - xpos > 0 && grid2.grid[xpos + 1][ypos] != 'w')
