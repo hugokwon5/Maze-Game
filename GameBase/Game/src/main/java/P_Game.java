@@ -1,23 +1,31 @@
 import processing.core.PApplet;
 import processing.core.PFont;
+import reward.RewardClient;
 
 import java.util.ArrayList;
 import java.util.Random;
 
 public class P_Game extends PApplet {
-    P_Grid grid2 = new P_Grid();
-    P_Player player = new P_Player();
     int mapsize = 20;
+    RewardClient rewardClient = RewardClient.getInstance(mapsize);
+    P_Grid grid2 = new P_Grid();
+    // P_Grid grid2 = new level1();
+    P_Player player = new P_Player();
+
     int xpos = 1; // do we need this now?
     int ypos = 2; // or this since player class tracks it own position?
     int released = 1;
     int gameStarted = 0;
     int gamePaused = 0;
+    int levelOver = 0;
     Random rn = new Random();
-    int number_of_enemies = 1;
+    int number_of_enemies = 4;
     ArrayList<P_Enemies> enemies = new ArrayList<P_Enemies>();
 
     public static void main(String[] args) {
+        // for(int i = 0; i < 490; i++) {
+        //     System.out.println(PFont.list()[i]);
+        // }
         PApplet.main("P_Game");
     }
 
@@ -32,8 +40,7 @@ public class P_Game extends PApplet {
         textFont(myFont);
         background(0);
         for (int i = 0; i < number_of_enemies; i++) {
-            enemies.add(new P_Enemies(1,1+i*2,2));
-
+            enemies.add(new P_Enemies(1, grid2));
         }
 
     }
@@ -43,6 +50,17 @@ public class P_Game extends PApplet {
         noStroke();
 
         if (gameStarted == 0) {
+            // Messed around with title page
+            PFont titleFont;
+            titleFont = createFont("Comic Sans MS", 80);
+            textFont(titleFont);
+            text("GAME TITLE", 40, (float) (3.65 * (width / mapsize)));
+
+            // Used to format non-title text
+            PFont myFont;
+            myFont = createFont("Arial Black", 32);
+            textFont(myFont);
+
             text("PRESS 1 TO START GAME", 40, (float) (6.65 * (width / mapsize)));
             if (key == '1')
                 gameStarted++;
@@ -50,7 +68,7 @@ public class P_Game extends PApplet {
             if (key == '2')
                 exit();
         } else {
-            if (gamePaused == 0) {
+            if (gamePaused == 0 && levelOver == 0) {
                 //MAP___________________________________
                 for (int i = 0; i < mapsize; i++) {
                     for (int j = 0; j < mapsize; j++) {
@@ -60,15 +78,15 @@ public class P_Game extends PApplet {
                             fill(212, 194, 193);
                         if (grid2.grid[i][j] == 'm')
                             fill(163 - 100, 124 - 100, 110 - 100);
-                        rect(i * width / mapsize, j * width / mapsize, width / mapsize, width / mapsize);
-
+                        if (grid2.grid[i][j] == 'e')
+                            fill(0, 0, 0); // Blue color for exit
                         if (grid2.grid[i][j] == 'r') {
                             fill(0, 255, 0); // Green color for regular rewards
                         }
-
                         if (grid2.grid[i][j] == 'b') {
                             fill(255, 215, 0); // Gold color for bonus rewards
                         }
+                        rect(i * width / mapsize, j * width / mapsize, width / mapsize, width / mapsize);
                     }
                 }
 
@@ -85,20 +103,35 @@ public class P_Game extends PApplet {
 
                 textSize(20);
                 fill(255);
-                text("LVL", 40, (float) (0.65 * (width / mapsize)));
-                text("TIME", 200, (float) (0.65 * (width / mapsize)));
+                text("POINTS: " + player.score, 40, (float) (0.65 * (width / mapsize)));
+                text("TIME: ", 200, (float) (0.65 * (width / mapsize)));
                 text("PRESS P TO VIEW CONTROLS", 400, (float) (0.65 * (width / mapsize)));
 
                 // ENEMIES__________________________________
-                for(int i = 0; i <number_of_enemies; i++){
-                    fill(0,0,255);
+                for (int i = 0; i < number_of_enemies; i++) {
+                    fill(0, 0, 255);
                     rect(enemies.get(i).xpos * width / mapsize, enemies.get(i).ypos * width / mapsize, width / mapsize, width / mapsize);
-                    enemies.get(i).enemiesMove(grid2, player);
+                    enemies.get(i).enemiesMove(player, grid2);
                 }
 
 //                PImage photo;
 //                photo = loadImage("Phase1UML-1.png");
 //                image(photo, 0, 0);
+            }
+            if (levelOver == 1) {
+                fill(0);
+                rect(0, 0, width, height);
+                fill(255);
+                resetPlayer();
+                text("SCORE: " + player.score, 40, (float) (3.65 * (width / mapsize)));
+                text("PRESS 1 TO START NEW LEVEL", 40, (float) (6.65 * (width / mapsize)));
+                if (key == '1') {
+                    grid2 = new P_Grid();
+                    levelOver = 0;
+                }
+                text("PRESS 2 TO EXIT PROGRAM", 40, (float) (8.65 * (width / mapsize)));
+                if (key == '2')
+                    exit();
             }
             if (key == 'p') {
                 gamePaused++;
@@ -115,9 +148,19 @@ public class P_Game extends PApplet {
             }
             if (key == 'r')
                 gamePaused = 0;
+            if (grid2.grid[player.xpos[0]][player.ypos[0]] == 'e')
+                levelOver = 1;
             if (key == '2')
                 exit();
         }
+    }
+
+    public void resetPlayer() {
+        int temp = player.score;
+        player = new P_Player();
+        // player.xpos[0] = 1;
+        // player.ypos[0] = 2;
+        player.score = temp;
     }
 
     @Override
