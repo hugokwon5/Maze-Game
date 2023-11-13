@@ -6,6 +6,7 @@ public class P_Player {
     int xpos[];
     int ypos[];
     int score = 1;
+    int rewards = 0;
 
 
     P_Player() {
@@ -34,6 +35,8 @@ public class P_Player {
 
             char cellType = grid2.grid[xpos[0]][ypos[0]];
             if (cellType == 'b' || cellType == 'r') {
+                if(cellType == 'r')
+                    rewards++;
                 RewardClient rewardClient = RewardClient.getInstance(grid2.mapsize);
                 score += rewardClient.collectReward(xpos[0], ypos[0]);
                 // Reset the cell to a path cell.

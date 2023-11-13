@@ -12,6 +12,7 @@ public class P_Grid {
     int mapsize = 20;
     ArrayList<ArrayList<Integer>> graph;
     int number_of_vertices = 20 * 20; // Could do mapsize*mapsize?
+    int number_of_rewards = 0;
 
     P_Grid() {
         rewardClient = RewardClient.getInstance(mapsize);
@@ -26,6 +27,8 @@ public class P_Grid {
                     Reward reward = rewardClient.getRewardAt(i, j);
                     if (reward != null) {
                         grid[i][j] = (reward instanceof BonusReward) ? 'b' : 'r';
+                        if (grid[i][j] == 'r')
+                            number_of_rewards++;
                     }
                 }
             }
