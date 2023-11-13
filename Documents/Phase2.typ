@@ -11,7 +11,7 @@ Chris Gutwin, Sam Nygard
 #line(length: 60%,stroke: luma(22))
 Broadly, the way currently game works is:
  - 1 $" "" " $ We make a 2D array of chars for all the static grid elements (wall, path)
- - 2 $" "" " $ On top of it we sprinkle reward objects and punishments whereever there isn't a wall
+ - 2 $" "" " $ On top of it we sprinkle reward objects and punishments wherever there isn't a wall
 - 3 $" "" " $ Then we randomly place moving enemies wherever there isn't wall
   - 3.1 $" "" " $  Pathfinding works by checking the enemy's postion from the player's and moving in that direction
   - 3.2 $" "" " $  To avoid the enemies getting stuck, every second they move in a random direction
@@ -22,7 +22,7 @@ We have all these objects in a render loop in P_Game which records key presses, 
 \ 
 = Adjustments
 #line(length: 60%,stroke: luma(22))
-The core idea of the game hasn't changed but the vast majority of UML had to scrapped as it was too complicated
+The core idea of the game hasn't changed but the vast majority of UML had to be scrapped as it was too complicated
 and somewhat incompatible with our current grid class. The only remaining classes are the ones without the $"P_"$ appended to their name.
 \ \ 
 = Management
@@ -42,7 +42,7 @@ $"Chris" &->"rewards classes" \
 = Libraries
 #line(length: 60%,stroke: luma(22))
 We use the Processing library for:
-- Game objects (currently colored rectangles, will switch to textured assets)
+- Rendering game objects (currently colored rectangles, will switch to textured assets)
 - Implicit game loop managed through draw(){}
 - Key presses
 - Backgrounds
@@ -51,18 +51,18 @@ We use the Processing library for:
 \
 = Code Quality
 #line(length: 60%,stroke: luma(22))
-In its current state the code is a bit messy as it has gone through several overlapping refactors. However these refactorings have increased the modularity of code which is of higher priority in this stage of process. We've also used Javadocs to improve the readability of our code.
+In its current state the code is a bit messy as it has gone through several overlapping refactors. However these refactorings have increased the modularity of the code which is of higher priority in this stage of the process. We've also used Javadocs to improve the readability of our code.
 
 \ 
 = Challenges
 #line(length: 60%,stroke: luma(22))
-The biggest challenge was choosing a rendering library as that also affected our thought process for the construction of our classes. First we chose Libgdx because it seemed well suited for making games but it was a bit complicated and could've be a major source of friction. Next we considered Jframe as that a had a lot of tutorials for it and wouldn't have required Maven resulting in less build issues. However we ended up switching to Processing due to its simplicity and having prior experience with it. Getting Processing to work with Maven without crashing proved difficult until we found a fix in this repository \
+The biggest challenge was choosing a rendering library as that also affected our thought process for the construction of our classes. First we chose Libgdx because it seemed well suited for making games but it was a bit complicated and could've been a major source of friction. Next we considered Jframe as that a had a lot of tutorials for it and wouldn't have required Maven resulting in less build issues. However we ended up switching to Processing due to its simplicity and having prior experience with it. Getting Processing to work with Maven without crashing proved difficult until we found a fix in this repository \
 #set text(luma(140))
 #link("https://github.com/micycle1/processing-core-4")
 #set text(luma(0))
-. 
+. We also still haven't figured out a clean method of preventing the enemies from overlapping.
 
 \
 = Milestones
 #line(length: 60%,stroke: luma(22))
-First major milestone was getting creating a prototype in Processing to show the library's capabilities. Then our second milestone was getting all the functions of the game working together such as the player hitting enemies and being able to reach the next level.
+First major milestone was creating a prototype in Processing to show the library's capabilities. Then our second milestone was getting all the functions of the game working together such as the player getting hit by enemies and being able to reach the next level.
