@@ -164,6 +164,10 @@ public class P_Game extends PApplet {
                 text("D --> MOVE RIGHT", 80, (float) (11.65 * (width / mapsize)));
                 text("2 --> TO EXIT PROGRAM", 80, (float) (12.65 * (width / mapsize)));
             }
+            if (player.rewards < grid2.number_of_rewards)
+                grid2.grid[mapsize-2][mapsize-1] = 'w';
+            else
+                grid2.grid[mapsize-2][mapsize-1] = 'e';
             if (key == 'r')
                 gamePaused = 0;
             if (grid2.grid[player.xpos[0]][player.ypos[0]] == 'e')
