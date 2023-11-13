@@ -35,7 +35,7 @@ public class P_Enemies {
             if (player.ypos[0] - ypos < 0 && grid2.grid[xpos][ypos - 1] != 'w')
                 ypos -= 1;
         }
-        if (System.currentTimeMillis()-time2 >= 600 )
+        if (System.currentTimeMillis()-time2 >= 1000 )
         {
             time2 = System.currentTimeMillis();
             if (grid2.grid[xpos + 1][ypos] != 'w' && rn.nextInt(9) > 4)
