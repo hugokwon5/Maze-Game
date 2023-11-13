@@ -5,7 +5,7 @@ public class P_Player {
     int trailLength;
     int xpos[];
     int ypos[];
-    int score = 0;
+    int score = 1;
 
 
     P_Player() {
