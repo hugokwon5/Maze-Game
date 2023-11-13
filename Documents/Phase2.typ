@@ -1,7 +1,7 @@
 #set text(size: 16pt)
 = Phase 2
 #set text(size: 12pt, fill: luma(122))
-Hugo Kwon, Shervin Khamooshian \
+Hugo Kwon, Shervin Khamooshian,
 Chris Gutwin, Sam Nygard
 #set text(size: 14pt,fill: luma(2))
 
@@ -10,12 +10,13 @@ Chris Gutwin, Sam Nygard
 = Approach
 #line(length: 40%,stroke: luma(122))
 Broadly, the way currently game works is:
- - 1 $" "" " $ We make a 2D array of chars for all the static grid elements (wall, path, game exit)
- - 2 $" "" " $ On top of it we sprinkle reward objects whereever there isn't a wall
+ - 1 $" "" " $ We make a 2D array of chars for all the static grid elements (wall, path)
+ - 2 $" "" " $ On top of it we sprinkle reward objects and punishments whereever there isn't a wall
 - 3 $" "" " $ Then we randomly place moving enemies wherever there isn't wall
   - 3.1 $" "" " $  Pathfinding works by checking the enemy's postion from the player's and moving in that direction
   - 3.2 $" "" " $  To avoid the enemies getting stuck, every second they move in a random direction
 - 4 $" "" " $ Place player
+- 5 $" "" " $ Once the player collects all the rewards, the next level tile appears
 We have all these objects in a render loop in P_Game which records key presses, manages menus, and changes object's state.
 
 = Adjustments
@@ -44,7 +45,7 @@ We use the Processing library for rendering
 
 = Code Quality
 #line(length: 40%,stroke: luma(122))
-In its current state the code is a bit messy as it has gone through several overlapping refactors. However these refactorings have increased the modularity of code which is of higher priority in this stage of process.
+In its current state the code is a bit messy as it has gone through several overlapping refactors. However these refactorings have increased the modularity of code which is of higher priority in this stage of process. 
 
 = Challenges
 #line(length: 40%,stroke: luma(122))
