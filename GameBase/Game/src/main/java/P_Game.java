@@ -1,14 +1,17 @@
 import processing.core.PApplet;
 import processing.core.PFont;
+import reward.RewardClient;
 
 import java.util.ArrayList;
 import java.util.Random;
 
 public class P_Game extends PApplet {
+    int mapsize = 20;
+    RewardClient rewardClient = RewardClient.getInstance(mapsize);
     P_Grid grid2 = new P_Grid();
     // P_Grid grid2 = new level1();
     P_Player player = new P_Player();
-    int mapsize = 20;
+
     int xpos = 1; // do we need this now?
     int ypos = 2; // or this since player class tracks it own position?
     int released = 1;
@@ -57,7 +60,7 @@ public class P_Game extends PApplet {
             PFont myFont;
             myFont = createFont("Arial Black", 32);
             textFont(myFont);
-            
+
             text("PRESS 1 TO START GAME", 40, (float) (6.65 * (width / mapsize)));
             if (key == '1')
                 gameStarted++;
@@ -77,18 +80,13 @@ public class P_Game extends PApplet {
                             fill(163 - 100, 124 - 100, 110 - 100);
                         if (grid2.grid[i][j] == 'e')
                             fill(0, 0, 0); // Blue color for exit
-                        rect(i * width / mapsize, j * width / mapsize, width / mapsize, width / mapsize);
-
                         if (grid2.grid[i][j] == 'r') {
                             fill(0, 255, 0); // Green color for regular rewards
                         }
-
                         if (grid2.grid[i][j] == 'b') {
                             fill(255, 215, 0); // Gold color for bonus rewards
                         }
-
-
-                        
+                        rect(i * width / mapsize, j * width / mapsize, width / mapsize, width / mapsize);
                     }
                 }
 
@@ -110,8 +108,8 @@ public class P_Game extends PApplet {
                 text("PRESS P TO VIEW CONTROLS", 400, (float) (0.65 * (width / mapsize)));
 
                 // ENEMIES__________________________________
-                for(int i = 0; i <number_of_enemies; i++){
-                    fill(0,0,255);
+                for (int i = 0; i < number_of_enemies; i++) {
+                    fill(0, 0, 255);
                     rect(enemies.get(i).xpos * width / mapsize, enemies.get(i).ypos * width / mapsize, width / mapsize, width / mapsize);
                     enemies.get(i).enemiesMove(player, grid2);
                 }
@@ -133,7 +131,7 @@ public class P_Game extends PApplet {
                 }
                 text("PRESS 2 TO EXIT PROGRAM", 40, (float) (8.65 * (width / mapsize)));
                 if (key == '2')
-                exit();
+                    exit();
             }
             if (key == 'p') {
                 gamePaused++;
