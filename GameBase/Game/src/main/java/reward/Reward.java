@@ -46,7 +46,9 @@ public abstract class Reward {
     /**
      * Defines the action of collecting the reward.
      */
-    public abstract void collect();
+    public void collect(){
+        this.isCollected = true;
+    }
 
     /**
      * Retrieves the score value of the reward.
@@ -71,5 +73,10 @@ public abstract class Reward {
      *
      * @param grid The 2D character grid representing the game map.
      */
-    public abstract void generate(char[][] grid);
+    public void generate(char[][] grid){
+        int x = random.nextInt(15)+5;
+        int y = random.nextInt(15)+5;
+        if (grid[x][y] == 'w')
+        generate(grid); // Re-generates the reward if the position is a wall ('w')
+    }
 }
