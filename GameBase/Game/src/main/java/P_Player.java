@@ -47,7 +47,7 @@ public class P_Player {
                 storePrev();
                 ypos[0] -= 1;
             }
-
+// make this \/ a function
             /**
             * Adds rewards to the score of the player accordingly
             * Sets the reward character to a path after it is collected

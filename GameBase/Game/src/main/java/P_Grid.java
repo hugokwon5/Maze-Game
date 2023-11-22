@@ -62,6 +62,22 @@ public class P_Grid {
     public char[][] makeGrid() {
         grid = new char[mapsize][mapsize];
         //set up boarder
+        SetUpBoarder();
+
+        //set up random walls and rewards
+        SetUpWalls();
+        // create a graph of the paths in the grid
+        createGraph();
+        // spawn Rewards on the paths
+        spawnRewards();
+
+        return grid;
+    }
+
+    /**
+     * Set up boarder of grid
+     */
+    private void SetUpBoarder(){
         for (int i = 0; i < mapsize; i++) {
             for (int j = 0; j < mapsize; j++) {
                 if ((i == 0)
@@ -76,8 +92,9 @@ public class P_Grid {
                     grid[i][j] = 'm';
             }
         }
+    }
 
-        //set up random walls and rewards
+    private void SetUpWalls(){
         for (int i = 1; i < mapsize - 2; i++) {
             for (int j = 2; j < mapsize - 1; j++) {
                 if (!(i == 1 && j == 2)) { //MAKE INITIAL POSITION CLEAR
@@ -94,13 +111,7 @@ public class P_Grid {
                 }
             }
         }
-
-        createGraph();
-        spawnRewards();
-
-        return grid;
     }
-
     /**
      * Creates a graph structure for path navigation in the grid.
      */
