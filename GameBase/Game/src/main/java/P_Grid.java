@@ -46,8 +46,6 @@ public class P_Grid {
         // create a graph of the paths in the grid
         createGraph();
 
-        printGraph();
-
         // spawn Rewards on the paths
         spawnRewards();
 
@@ -128,16 +126,6 @@ public class P_Grid {
                 }
                 count++;
             }
-        }
-    }
-
-    private void printGraph(){
-        for(int i = 0; i < number_of_vertices; i++){
-            System.out.print("spot number : " + i + " is adjacent to :");
-            for(int j = 0; j < graph.get(i).size(); j++){
-                System.out.print(" " + graph.get(i).get(j));
-            }
-            System.out.println("");
         }
     }
 

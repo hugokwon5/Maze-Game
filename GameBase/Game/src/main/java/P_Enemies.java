@@ -88,9 +88,10 @@ public class P_Enemies {
             spawn(grid2);
     }
     void enemiesMove(P_Player player, P_Grid grid){
+
         int current_Position = ypos*grid.getMapSize() + xpos;
-        System.out.println("x_position : " + xpos + " y_position : " + ypos + " total_position : " + current_Position);
         int player_Position = player.getYPos()[0]*grid.getMapSize() + player.getXPos()[0]; 
+
         int nextposition = BFS(grid.getGraph(), grid.getNumber_of_vertices(), current_Position, player_Position); // should return the next move
 
         //calculate nex x and y
@@ -118,40 +119,49 @@ public class P_Enemies {
 
         int prev[] = new int[number_of_verties];
 
+
         LinkedList<Integer> queue = new LinkedList<>();
         queue.add(source);
         
+
         boolean visited[] = new boolean[number_of_verties];
         for(int i = 0; i < number_of_verties; i++){
             visited[i] = false;
         }
+        // set the first visit to true
         visited[source]= true;
 
+        int result = 0;
+
         while(!queue.isEmpty()){
+            // remove the top of the queue and and look at it's neighbours
             int u = queue.remove();
+            // get the neighbours of the current node
             ArrayList<Integer> neighbours = graph.get(u);
 
+            // look at all neighbours
             for(int i = 0; i <graph.get(u).size(); i++){
+                // if you havn't visited it before don't look again
                 if(visited[neighbours.get(i)] == false){
+                    // add the neighbour to the queue
                     queue.add(neighbours.get(i));
+                    // set the node to visited
                     visited[neighbours.get(i)] = true;
+                    // the array prev stores at i index the number of the node it is connected to
                     prev[neighbours.get(i)] = u;
-                    //System.out.print(" n =" + prev[neighbours.get(i)] + " u = " + u);
                 }
-                System.out.println("" + graph.get(u).get(i));
-                if(graph.get(u).get(i)==destination){
-                    int look = prev[neighbours.get(i)];
-                    int result = 0;
-                    while(!(prev[look] == source)){
-                        result = look;
-                        look = prev[look];
-                    }
-                    return result;
-                }
-            }
-            
+            }       
         }
-        return 0;
+        
+        int find = destination;
+        result = destination;
+        while(prev[result] != source){
+            if (prev[find]==source){
+                result = find;
+            }
+            find = prev[find];
+        }
+        return result;
     }
 
 }
