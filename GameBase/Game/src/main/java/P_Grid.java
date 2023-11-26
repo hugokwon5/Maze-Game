@@ -14,44 +14,21 @@ public class P_Grid {
     private final RewardClient rewardClient; // Manages rewards in the grid.
     private char[][] grid; // The 2D grid representing the game map.
     private Random rn = new Random(); // Random number generator for grid setup.
-    private int mapsize = 20; // The size of the map.
+    private int mapsize; // The size of the map.
     private ArrayList<ArrayList<Integer>> graph; // Represents the graph structure of the grid.
-    private int number_of_vertices = 20 * 20; // Total number of vertices in the grid.
+    private int number_of_vertices; // Total number of vertices in the grid.
     private int number_of_rewards = 0; // Number of rewards in the grid.
 
     /**
      * Default constructor for P_Grid class.
      * Initializes the grid, creates rewards, and sets up the map.
      */
-    P_Grid() {
-        rewardClient = RewardClient.getInstance(mapsize); // Initialize the reward client.
+    P_Grid(int size) {
+        rewardClient = RewardClient.getInstance(size); // Initialize the reward client.
         rewardClient.generateRewards(); // Generate rewards for the grid.
+        mapsize = size;
+        number_of_vertices = size*size;
         grid = makeGrid(); // Create the game grid.
-    }
-
-    /**
-     * Spawns rewards on the grid based on reward locations and types.
-     */
-    private void spawnRewards() {
-        for (int i = 0; i < mapsize; i++) {
-            for (int j = 0; j < mapsize; j++) {
-                if (grid[i][j] == 'p') {
-                    Reward reward = rewardClient.getRewardAt(i, j);
-                    if (reward != null) {
-                        if(reward instanceof BonusReward){
-                            grid[i][j] = 'b';
-                        }
-                        if(reward instanceof Punishment){
-                            grid[i][j] = 'u';
-                        }
-                        if (reward instanceof GeneralReward){
-                            grid[i][j] = 'r';
-                            number_of_rewards++;
-                        }
-                    }
-                }
-            }
-        }
     }
 
     /**
@@ -68,6 +45,9 @@ public class P_Grid {
         SetUpWalls();
         // create a graph of the paths in the grid
         createGraph();
+
+        printGraph();
+
         // spawn Rewards on the paths
         spawnRewards();
 
@@ -118,29 +98,70 @@ public class P_Grid {
     public void createGraph() {
         graph = new ArrayList<ArrayList<Integer>>(number_of_vertices);
 
+        // add a list to track the vertices
         for (int i = 0; i < number_of_vertices; i++) {
             graph.add(new ArrayList<Integer>());
         }
-
-        for (int i = 0; i < mapsize; i++) {
-            for (int j = 0; j < mapsize; j++) {
-                int count = 0;
+        int count = 0;
+        // Step through the grid and find all paths
+        for (int j = 0; j < mapsize; j++) {
+            for (int i = 0; i < mapsize; i++) {
+                //System.out.println("i = " + i + " j = " + j + grid[i][j]);
                 if (grid[i][j] == 'p') {  // if it is a path check if it is adjacent
-
+                    
                     if (grid[i + 1][j] == 'p') { // if there is a path to the right
                         graph.get(count).add(count + 1);
+                        //printGraph();
                     }
                     if (grid[i - 1][j] == 'p') {  // if there is a path to the left
                         graph.get(count).add(count - 1);
+                        //printGraph();
                     }
                     if (grid[i][j + 1] == 'p') {    // if there is a path to the below
                         graph.get(count).add(count + mapsize);
+                        //printGraph();
                     }
                     if (grid[i][j - 1] == 'p') {    // if there is a path to the above
                         graph.get(count).add(count - mapsize);
+                        //printGraph();
                     }
                 }
                 count++;
+            }
+        }
+    }
+
+    private void printGraph(){
+        for(int i = 0; i < number_of_vertices; i++){
+            System.out.print("spot number : " + i + " is adjacent to :");
+            for(int j = 0; j < graph.get(i).size(); j++){
+                System.out.print(" " + graph.get(i).get(j));
+            }
+            System.out.println("");
+        }
+    }
+
+    /**
+     * Spawns rewards on the grid based on reward locations and types.
+     */
+    private void spawnRewards() {
+        for (int i = 0; i < mapsize; i++) {
+            for (int j = 0; j < mapsize; j++) {
+                if (grid[i][j] == 'p') {
+                    Reward reward = rewardClient.getRewardAt(i, j);
+                    if (reward != null) {
+                        if(reward instanceof BonusReward){
+                            grid[i][j] = 'b';
+                        }
+                        if(reward instanceof Punishment){
+                            grid[i][j] = 'u';
+                        }
+                        if (reward instanceof GeneralReward){
+                            grid[i][j] = 'r';
+                            number_of_rewards++;
+                        }
+                    }
+                }
             }
         }
     }
@@ -199,5 +220,13 @@ public class P_Grid {
      */
     void setGrid(int xpos, int ypos, char value) {
         grid[xpos][ypos] = value;
+    }
+
+    ArrayList<ArrayList<Integer>> getGraph(){
+        return graph;
+    }
+
+    int getNumber_of_vertices(){
+        return number_of_vertices;
     }
 }

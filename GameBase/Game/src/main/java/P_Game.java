@@ -9,9 +9,9 @@ import java.util.Random;
  * The P_Game class represents the game and its functionalities.
  */
 public class P_Game extends PApplet {
-    int mapsize = 20;
+    int mapsize = 5;
+    P_Grid grid2 = new P_Grid(mapsize);
     RewardClient rewardClient = RewardClient.getInstance(mapsize);
-    P_Grid grid2 = new P_Grid();
     P_Player player = new P_Player();
 
     int released = 1; // Used as a boolean to control key releases
@@ -20,9 +20,9 @@ public class P_Game extends PApplet {
     int levelOver = 0; // Used as a boolean to see if the level is completed
     int gameOver = 0; // Used as a boolean to see if the game is over
     Random rn = new Random();
-    int number_of_enemies = 4; // The default number of enemies
+    int number_of_enemies = 1; // The default number of enemies
     ArrayList<P_Enemies> enemies = new ArrayList<P_Enemies>(); // Stores all the enemies in one data structure
-
+    int time = millis();
     
     /**
      * Sets the size of the game window.
@@ -87,7 +87,7 @@ public class P_Game extends PApplet {
                             fill(255, 215, 0); // Gold color for bonus rewards
                         }
                         if (grid2.getGrid()[i][j] == 'u') {
-                            fill(255, 0, 255); // Gold color for punishment
+                            fill(255, 0, 255); // pink color for punishment
                         }
                         rect(i * width / mapsize, j * width / mapsize, width / mapsize, width / mapsize);
                     }
@@ -114,7 +114,10 @@ public class P_Game extends PApplet {
                 for (int i = 0; i < number_of_enemies; i++) {
                     fill(i*10, i*20, 180+i*20);
                     rect(enemies.get(i).xpos * width / mapsize, enemies.get(i).ypos * width / mapsize, width / mapsize, width / mapsize);
+                    if(millis()-time >=5000){
+                    time = millis();
                     enemies.get(i).enemiesMove(player, grid2);
+                    }
                 }
 
 //                PImage photo;
@@ -131,7 +134,7 @@ public class P_Game extends PApplet {
                 text("SCORE: " + player.getScore(), 40, (float) (3.65 * (width / mapsize)));
                 text("PRESS 1 TO START NEW LEVEL", 40, (float) (6.65 * (width / mapsize)));
                 if (key == '1') {
-                    grid2 = new P_Grid();
+                    grid2 = new P_Grid(mapsize);
                     levelOver = 0;
                 }
                 text("PRESS 2 TO EXIT PROGRAM", 40, (float) (8.65 * (width / mapsize)));
@@ -150,7 +153,7 @@ public class P_Game extends PApplet {
                 resetEnemies();
                 if (key == '1') {
                     player.setScore(0);
-                    grid2 = new P_Grid();
+                    grid2 = new P_Grid(mapsize);
                     gameOver = 0;
                 }
                 text("PRESS 2 TO EXIT PROGRAM", 40, (float) (8.65 * (width / mapsize)));

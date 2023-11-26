@@ -11,6 +11,7 @@ public class RewardClient {
     private static RewardClient instance = null;
     private final int mapSize;
     private final List<Reward> rewards;
+    //private char[][] grid;
     Random random;
 
     // Used to randomly generate rewards and punishments
@@ -57,8 +58,15 @@ public class RewardClient {
     public void generateRewards() {
         // 10 chances to spawn a reward.
         for (int i = 0; i < 10; i++) {
+            
             int x = random.nextInt(mapSize);
             int y = random.nextInt(mapSize);
+            /*int x = 1;
+            int y = 1;
+            while(grid[x][y] == 'w'){
+                x = random.nextInt(mapSize);
+                y = random.nextInt(mapSize);
+            }*/
             String type = "";
             int scoreValue = 0;
             float percent = random.nextFloat();

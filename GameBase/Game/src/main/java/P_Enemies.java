@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.Random;
 
 /**
@@ -41,7 +43,8 @@ public class P_Enemies {
      * @param player  The player object in the game.
      * @param grid2   The game grid where the enemy moves.
      */
-    void enemiesMove(P_Player player, P_Grid grid2){
+    
+    /*void enemiesMove(P_Player player, P_Grid grid2){
 
         if (System.currentTimeMillis()-time >= 800 )
         {
@@ -69,7 +72,8 @@ public class P_Enemies {
             if (grid2.getGrid()[xpos][ypos - 1] != 'w' && rn.nextInt(9) > 4)
                 ypos -= 1;
         }
-    }
+    }*/
+    
 
 
     /**
@@ -78,10 +82,77 @@ public class P_Enemies {
      * @param grid2  The game grid where the enemy is spawned.
      */
     void spawn(P_Grid grid2){
-        xpos = rn.nextInt(15)+5;
-        ypos = rn.nextInt(15)+5;
-        if (grid2.getGrid()[xpos][ypos] == 'w')
+        xpos = rn.nextInt(grid2.getMapSize());
+        ypos = rn.nextInt(grid2.getMapSize());
+        if (grid2.getGrid()[xpos][ypos] == 'w' || grid2.getGrid()[xpos][ypos] == 'm')
             spawn(grid2);
     }
+    void enemiesMove(P_Player player, P_Grid grid){
+        int current_Position = ypos*grid.getMapSize() + xpos;
+        System.out.println("x_position : " + xpos + " y_position : " + ypos + " total_position : " + current_Position);
+        int player_Position = player.getYPos()[0]*grid.getMapSize() + player.getXPos()[0]; 
+        int nextposition = BFS(grid.getGraph(), grid.getNumber_of_vertices(), current_Position, player_Position); // should return the next move
+
+        //calculate nex x and y
+        int diff = nextposition - current_Position;
+        // set new position
+        if(diff == -1){
+            xpos--;
+        }
+        else if(diff == 1){
+            xpos++;
+        }
+        else if(diff == grid.getMapSize()){
+            ypos++;
+        }
+        else{
+            ypos--;
+        }
+
+        // check to seeif flames are there.
+
+        // if flames are there take damage.
+    }
+
+    int BFS(ArrayList<ArrayList<Integer>> graph, int number_of_verties, int source, int destination){
+
+        int prev[] = new int[number_of_verties];
+
+        LinkedList<Integer> queue = new LinkedList<>();
+        queue.add(source);
+        
+        boolean visited[] = new boolean[number_of_verties];
+        for(int i = 0; i < number_of_verties; i++){
+            visited[i] = false;
+        }
+        visited[source]= true;
+
+        while(!queue.isEmpty()){
+            int u = queue.remove();
+            ArrayList<Integer> neighbours = graph.get(u);
+
+            for(int i = 0; i <graph.get(u).size(); i++){
+                if(visited[neighbours.get(i)] == false){
+                    queue.add(neighbours.get(i));
+                    visited[neighbours.get(i)] = true;
+                    prev[neighbours.get(i)] = u;
+                    //System.out.print(" n =" + prev[neighbours.get(i)] + " u = " + u);
+                }
+                System.out.println("" + graph.get(u).get(i));
+                if(graph.get(u).get(i)==destination){
+                    int look = prev[neighbours.get(i)];
+                    int result = 0;
+                    while(!(prev[look] == source)){
+                        result = look;
+                        look = prev[look];
+                    }
+                    return result;
+                }
+            }
+            
+        }
+        return 0;
+    }
+
 }
     
