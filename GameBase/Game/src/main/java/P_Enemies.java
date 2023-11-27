@@ -82,8 +82,8 @@ public class P_Enemies {
      * @param grid2  The game grid where the enemy is spawned.
      */
     void spawn(P_Grid grid2){
-        xpos = rn.nextInt(grid2.getMapSize());
-        ypos = rn.nextInt(grid2.getMapSize());
+        xpos = rn.nextInt(grid2.getMapSize()-5)+5;
+        ypos = rn.nextInt(grid2.getMapSize()-5)+5;
         if (grid2.getGrid()[xpos][ypos] == 'w' || grid2.getGrid()[xpos][ypos] == 'm')
             spawn(grid2);
     }
