@@ -20,7 +20,7 @@ public class P_Game extends PApplet {
     int levelOver = 0; // Used as a boolean to see if the level is completed
     int gameOver = 0; // Used as a boolean to see if the game is over
     Random rn = new Random();
-    int enemie_HP = 1;
+    int enemy_HP = 1;
     int initial_number_of_enemies = 4;
     int current_number_of_enemies = initial_number_of_enemies; // The default number of enemies
     ArrayList<P_Enemies> enemies = new ArrayList<P_Enemies>(); // Stores all the enemies in one data structure
@@ -42,7 +42,7 @@ public class P_Game extends PApplet {
     public void setup() {
         surface.setLocation(0, 0);
         for (int i = 0; i < initial_number_of_enemies; i++) {
-            enemies.add(new P_Enemies(enemie_HP, grid2));
+            enemies.add(new P_Enemies(enemy_HP, grid2));
         }
 
     }
@@ -126,9 +126,6 @@ public class P_Game extends PApplet {
                     if(!flag){
                         enemies.remove(i);
                         current_number_of_enemies--;
-                        for(int j = i; j < current_number_of_enemies; j++){
-                            enemies.add(j, enemies.get(j+1));
-                        }
                     }
                     
                 }
@@ -230,8 +227,9 @@ public class P_Game extends PApplet {
     private void resetEnemies() {
         enemies.clear();
         initial_number_of_enemies++;
+        current_number_of_enemies = initial_number_of_enemies;
         for (int i = 0; i < initial_number_of_enemies; i++) {
-            enemies.add(new P_Enemies(enemie_HP, grid2));
+            enemies.add(new P_Enemies(enemy_HP, grid2));
         }
     }
 
