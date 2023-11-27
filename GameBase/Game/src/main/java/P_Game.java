@@ -154,16 +154,17 @@ public class P_Game extends PApplet {
                 text("GAME OVER!", 40, (float) (3.65 * (width / mapsize)));
                 text("SCORE: " + player.getScore(), 40, (float) (4.65 * (width / mapsize)));
                 text("PRESS 1 TO PLAY AGAIN", 40, (float) (6.65 * (width / mapsize)));
-                resetPlayer();
-                resetEnemies();
+                text("PRESS 2 TO EXIT PROGRAM", 40, (float) (8.65 * (width / mapsize)));
                 if (key == '1') {
                     player.setScore(0);
                     grid2 = new P_Grid(mapsize);
+                    resetPlayer();
+                    resetEnemies();
                     gameOver = 0;
                 }
-                text("PRESS 2 TO EXIT PROGRAM", 40, (float) (8.65 * (width / mapsize)));
-                if (key == '2')
+                if (key == '2') {
                     exit();
+                }
             }
             // Called if the player pauses the game
             if (gamePaused == 1) {
@@ -209,7 +210,7 @@ public class P_Game extends PApplet {
     /**
      * Resets the player's position and score.
      */
-    public void resetPlayer() {
+    private void resetPlayer() {
         int temp = player.getScore();
         player = new P_Player();
         player.setScore(temp);
@@ -218,7 +219,7 @@ public class P_Game extends PApplet {
     /**
      * Resets the enemies in the game.
      */
-    public void resetEnemies() {
+    private void resetEnemies() {
         enemies.clear();
         for (int i = 0; i < number_of_enemies; i++) {
             enemies.add(new P_Enemies(1, grid2));
