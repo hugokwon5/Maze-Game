@@ -161,8 +161,7 @@ public class P_Game extends PApplet {
                     exit();
             }
             // Called if the player pauses the game
-            if (key == 'p') {
-                gamePaused++;
+            if (gamePaused == 1) {
                 fill(0);
                 rect(0, 0, width, height);
                 fill(255);
@@ -173,6 +172,9 @@ public class P_Game extends PApplet {
                 text("A --> MOVE LEFT", 80, (float) (10.65 * (width / mapsize)));
                 text("D --> MOVE RIGHT", 80, (float) (11.65 * (width / mapsize)));
                 text("2 --> TO EXIT PROGRAM", 80, (float) (12.65 * (width / mapsize)));
+                if (key == 'r') {
+                    gamePaused = 0;
+                }
             }
             // Checks if the player picked up all the rewards
             if (player.getRewards() < grid2.getNumRewards())
@@ -180,8 +182,8 @@ public class P_Game extends PApplet {
             else
                 grid2.setGrid(mapsize-2, mapsize-1, 'e');
             // Resumes from being paused
-            if (key == 'r')
-                gamePaused = 0;
+            if (key == 'p')
+                gamePaused = 1;
             // Ends the level if the player reaches the exit
             if (grid2.getGrid()[player.getXPos()[0]][player.getYPos()[0]] == 'e')
                 levelOver = 1;
