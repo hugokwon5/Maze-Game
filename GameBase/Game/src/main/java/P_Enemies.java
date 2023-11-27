@@ -89,27 +89,30 @@ public class P_Enemies {
     }
     void enemiesMove(P_Player player, P_Grid grid){
 
-        int current_Position = ypos*grid.getMapSize() + xpos;
-        int player_Position = player.getYPos()[0]*grid.getMapSize() + player.getXPos()[0]; 
+        if (System.currentTimeMillis()-time >= 800 ){
+            time = System.currentTimeMillis();
+            
+            int current_Position = ypos*grid.getMapSize() + xpos;
+            int player_Position = player.getYPos()[0]*grid.getMapSize() + player.getXPos()[0]; 
 
-        int nextposition = BFS(grid.getGraph(), grid.getNumber_of_vertices(), current_Position, player_Position); // should return the next move
+            int nextposition = BFS(grid.getGraph(), grid.getNumber_of_vertices(), current_Position, player_Position); // should return the next move
 
-        //calculate nex x and y
-        int diff = nextposition - current_Position;
-        // set new position
-        if(diff == -1){
-            xpos--;
+            //calculate nex x and y
+            int diff = nextposition - current_Position;
+            // set new position
+            if(diff == -1){
+                xpos--;
+            }
+            else if(diff == 1){
+                xpos++;
+            }
+            else if(diff == grid.getMapSize()){
+                ypos++;
+            }
+            else{
+                ypos--;
+            }
         }
-        else if(diff == 1){
-            xpos++;
-        }
-        else if(diff == grid.getMapSize()){
-            ypos++;
-        }
-        else{
-            ypos--;
-        }
-
         // check to seeif flames are there.
 
         // if flames are there take damage.
