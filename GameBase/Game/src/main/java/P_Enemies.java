@@ -82,12 +82,12 @@ public class P_Enemies {
      * @param grid2  The game grid where the enemy is spawned.
      */
     void spawn(P_Grid grid2){
-        xpos = rn.nextInt(grid2.getMapSize()-5)+5;
-        ypos = rn.nextInt(grid2.getMapSize()-5)+5;
+        xpos = rn.nextInt(grid2.getMapSize()-6)+4;
+        ypos = rn.nextInt(grid2.getMapSize()-6)+4;
         if (grid2.getGrid()[xpos][ypos] == 'w' || grid2.getGrid()[xpos][ypos] == 'm')
             spawn(grid2);
     }
-    void enemiesMove(P_Player player, P_Grid grid){
+    boolean enemiesMove(P_Player player, P_Grid grid){
 
         if (System.currentTimeMillis()-time >= 800 ){
             time = System.currentTimeMillis();
@@ -113,9 +113,21 @@ public class P_Enemies {
                 ypos--;
             }
         }
-        // check to seeif flames are there.
-
-        // if flames are there take damage.
+        // check to see if flames are there.
+        for(int i = 1; i< player.getTrailLength(); i++){
+            //System.out.println("Enemie position = (" + ypos + "," + xpos + ") trail position = (" +player.getXPos()[i]+ "," +player.getYPos()[i] + ")");
+            if(ypos == player.getYPos()[i] && xpos == player.getXPos()[i]){
+                // if flames are there take damage.
+                health--;
+            }
+        }
+        //System.out.println("health = " + health);
+        
+        //check if health is zero
+        if(health <= 0){
+            return false;
+        }
+        return true;
     }
 
     int BFS(ArrayList<ArrayList<Integer>> graph, int number_of_verties, int source, int destination){

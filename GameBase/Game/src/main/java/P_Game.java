@@ -20,7 +20,9 @@ public class P_Game extends PApplet {
     int levelOver = 0; // Used as a boolean to see if the level is completed
     int gameOver = 0; // Used as a boolean to see if the game is over
     Random rn = new Random();
-    int number_of_enemies = 4; // The default number of enemies
+    int enemie_HP = 1;
+    int initial_number_of_enemies = 4;
+    int current_number_of_enemies = initial_number_of_enemies; // The default number of enemies
     ArrayList<P_Enemies> enemies = new ArrayList<P_Enemies>(); // Stores all the enemies in one data structure
     int time = millis();
     
@@ -39,8 +41,8 @@ public class P_Game extends PApplet {
      */
     public void setup() {
         surface.setLocation(0, 0);
-        for (int i = 0; i < number_of_enemies; i++) {
-            enemies.add(new P_Enemies(1, grid2));
+        for (int i = 0; i < initial_number_of_enemies; i++) {
+            enemies.add(new P_Enemies(enemie_HP, grid2));
         }
 
     }
@@ -116,12 +118,18 @@ public class P_Game extends PApplet {
                 text("PRESS P TO VIEW CONTROLS", 400, (float) (0.65 * (width / mapsize)));
 
                 // ENEMIES__________________________________
-                for (int i = 0; i < number_of_enemies; i++) {
+                for (int i = 0; i < current_number_of_enemies; i++) {
                     fill(i*10, i*20, 180+i*20);
                     rect(enemies.get(i).xpos * width / mapsize, enemies.get(i).ypos * width / mapsize, width / mapsize, width / mapsize);
                     
-                    enemies.get(i).enemiesMove(player, grid2);
-                        
+                    boolean flag = enemies.get(i).enemiesMove(player, grid2);
+                    if(!flag){
+                        enemies.remove(i);
+                        current_number_of_enemies--;
+                        for(int j = i; j < current_number_of_enemies; j++){
+                            enemies.add(j, enemies.get(j+1));
+                        }
+                    }
                     
                 }
 
@@ -196,7 +204,7 @@ public class P_Game extends PApplet {
             if (player.getScore() < 0) 
                 gameOver = 1;
             // Loses the game if the player's caught by an enemy
-            for (int i = 0; i < number_of_enemies; i++) {
+            for (int i = 0; i < current_number_of_enemies; i++) {
                 if ((player.getXPos()[0] == enemies.get(i).xpos) && (player.getYPos()[0] == enemies.get(i).ypos))
                     gameOver = 1;
                 }
@@ -220,8 +228,9 @@ public class P_Game extends PApplet {
      */
     public void resetEnemies() {
         enemies.clear();
-        for (int i = 0; i < number_of_enemies; i++) {
-            enemies.add(new P_Enemies(1, grid2));
+        initial_number_of_enemies++;
+        for (int i = 0; i < initial_number_of_enemies; i++) {
+            enemies.add(new P_Enemies(enemie_HP, grid2));
         }
     }
 

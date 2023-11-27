@@ -59,8 +59,8 @@ public class RewardClient {
         // 10 chances to spawn a reward.
         for (int i = 0; i < 10; i++) {
             
-            int x = random.nextInt(mapSize);
-            int y = random.nextInt(mapSize);
+            int x = random.nextInt(mapSize-3)+1;
+            int y = random.nextInt(mapSize-4)+2;
             /*int x = 1;
             int y = 1;
             while(grid[x][y] == 'w'){
