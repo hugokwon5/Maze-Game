@@ -29,12 +29,16 @@ public class P_Game extends PApplet {
      */
     public void settings() {
         size(800, 800);
+        
+        
+        
     }
 
     /**
      * Sets up the enemies for the game at the start.
      */
     public void setup() {
+        surface.setLocation(0, 0);
         for (int i = 0; i < number_of_enemies; i++) {
             enemies.add(new P_Enemies(1, grid2));
         }
@@ -46,6 +50,7 @@ public class P_Game extends PApplet {
      * Loops the game until it is finished
      */
     public void draw() {
+        
         background(0);
         noStroke();
 
