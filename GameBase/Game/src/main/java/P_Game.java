@@ -130,11 +130,11 @@ public class P_Game extends PApplet {
                 rect(0, 0, width, height);
                 fill(255);
                 resetPlayer();
-                resetEnemies();
                 text("SCORE: " + player.getScore(), 40, (float) (3.65 * (width / mapsize)));
                 text("PRESS 1 TO START NEW LEVEL", 40, (float) (6.65 * (width / mapsize)));
                 if (key == '1') {
                     grid2 = new P_Grid(mapsize);
+                    resetEnemies();
                     levelOver = 0;
                 }
                 text("PRESS 2 TO EXIT PROGRAM", 40, (float) (8.65 * (width / mapsize)));
