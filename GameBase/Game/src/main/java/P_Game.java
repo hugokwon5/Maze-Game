@@ -102,7 +102,7 @@ public class P_Game extends PApplet {
 
                 //PLAYER___________________________________
 
-                for (int i = 1; i < 8; i++) {
+                for (int i = 1; i < player.getTrailLength(); i++) {
                     fill(255 - i * 8, 126 - i * 8, 34);
                     rect(player.getXPos()[i] * width / mapsize, player.getYPos()[i] * width / mapsize, width / mapsize, width / mapsize);
                 }

@@ -6,7 +6,7 @@ import reward.RewardClient;
  */
 public class P_Player {
     public int keyRel = 0; // Key release state for player movement.
-    private int trailLength = 8; // Length of the player's trail.
+    private int trailLength = 2; // Length of the player's trail.
     private int xpos[]; // Array holding the x-coordinates of the player's positions.
     private int ypos[]; // Array holding the y-coordinates of the player's positions.
     private int score = 0; // Player's score in the game.
@@ -17,9 +17,9 @@ public class P_Player {
      * Initializes player's initial position and other attributes.
      */
     P_Player() {
-        xpos = new int[]{1, -1, -1, -1, -1, -1, -1, -1}; // Default x-coordinates for player positions.
-        ypos = new int[]{2, -1, -1, -1, -1, -1, -1, -1}; // Default y-coordinates for player positions.
-        
+        xpos = new int[]{1, -1}; // Default x-coordinates for player positions.
+        ypos = new int[]{2, -1}; // Default y-coordinates for player positions.
+       
     }
 
     /**
@@ -47,35 +47,58 @@ public class P_Player {
                 storePrev();
                 ypos[0] -= 1;
             }
-// make this \/ a function
+
             /**
             * Adds rewards to the score of the player accordingly
             * Sets the reward character to a path after it is collected
             */ 
-            char cellType = grid2.getGrid()[xpos[0]][ypos[0]];
+            interact_with_reward(grid2);
+        }
+    }
+
+    /**
+    * Adds rewards to the score of the player accordingly
+    * Sets the reward character to a path after it is collected
+    */ 
+    private void interact_with_reward(P_Grid grid2){
+        char cellType = grid2.getGrid()[xpos[0]][ypos[0]];
             if (cellType == 'b' || cellType == 'r' || cellType == 'u') {
                 if(cellType == 'r')
                     rewards++;
+                    increasetrail();
                 RewardClient rewardClient = RewardClient.getInstance(grid2.getMapSize());
                 score += rewardClient.collectReward(xpos[0], ypos[0]);
                 // Reset the cell to a path cell.
                 grid2.setGrid(xpos[0], ypos[0], 'p');
             }
-        }
     }
+
 
     /**
      * Stores previous positions of the player.
      */
     void storePrev() {
-        int tempx[] = new int[8];
-        int tempy[] = new int[8];
+        int tempx[] = new int[trailLength];
+        int tempy[] = new int[trailLength];
         System.arraycopy(xpos, 0, tempx, 0, xpos.length);
         System.arraycopy(ypos, 0, tempy, 0, ypos.length);
-        for (int i = 0; i < 7; i++) {
+        for (int i = 0; i < trailLength-1; i++) {
             xpos[i + 1] = tempx[i];
             ypos[i + 1] = tempy[i];
         }
+    }
+
+    private void increasetrail(){
+        trailLength++;
+        int tempx[] = new int[trailLength];
+        int tempy[] = new int[trailLength];
+        System.arraycopy(xpos, 0, tempx, 0, xpos.length);
+        System.arraycopy(ypos, 0, tempy, 0, ypos.length);
+        tempx[trailLength-1] = -1;
+        tempy[trailLength-1] = -1;
+        xpos = tempx;
+        ypos = tempy;
+
     }
 
     /**
