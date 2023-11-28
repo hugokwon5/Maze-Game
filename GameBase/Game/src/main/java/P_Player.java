@@ -6,7 +6,7 @@ import reward.RewardClient;
  */
 public class P_Player {
     public int keyRel = 0; // Key release state for player movement.
-    private int trailLength = 7; // Length of the player's trail.
+    private int trailLength = 8; // Length of the player's trail.
     private int xpos[]; // Array holding the x-coordinates of the player's positions.
     private int ypos[]; // Array holding the y-coordinates of the player's positions.
     private int score = 0; // Player's score in the game.

@@ -20,7 +20,7 @@ public class P_Game extends PApplet {
     int levelOver = 0; // Used as a boolean to see if the level is completed
     int gameOver = 0; // Used as a boolean to see if the game is over
     Random rn = new Random();
-    int enemy_HP = 1;
+    int enemy_HP = 4;
     int initial_number_of_enemies = 4;
     int current_number_of_enemies = initial_number_of_enemies; // The default number of enemies
     ArrayList<P_Enemies> enemies = new ArrayList<P_Enemies>(); // Stores all the enemies in one data structure

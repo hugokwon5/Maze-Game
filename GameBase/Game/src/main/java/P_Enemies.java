@@ -112,22 +112,23 @@ public class P_Enemies {
             else{
                 ypos--;
             }
-        }
-        // check to see if flames are there.
-        for(int i = 1; i< player.getTrailLength(); i++){
-            //System.out.println("Enemie position = (" + ypos + "," + xpos + ") trail position = (" +player.getXPos()[i]+ "," +player.getYPos()[i] + ")");
-            if(ypos == player.getYPos()[i] && xpos == player.getXPos()[i]){
-                // if flames are there take damage.
-                health--;
+            // check to see if flames are there.
+            for(int i = 1; i< player.getTrailLength(); i++){
+                
+                if(ypos == player.getYPos()[i] && xpos == player.getXPos()[i]){
+                    // if flames are there take damage.
+                    health--;
+                }
+            }
+            //check if health is zero
+            if(health <= 0){
+                return false;
             }
         }
-        //System.out.println("health = " + health);
         
-        //check if health is zero
-        if(health <= 0){
-            return false;
-        }
-        return true;
+        
+        return  true;
+        
     }
 
     int BFS(ArrayList<ArrayList<Integer>> graph, int number_of_verties, int source, int destination){
