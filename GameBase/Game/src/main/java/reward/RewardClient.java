@@ -57,7 +57,7 @@ public class RewardClient {
      */
     public void generateRewards() {
         // 10 chances to spawn a reward.
-        for (int i = 0; i < 10; i++) {
+        for (int i = 0; i < 15; i++) {
             
             int x = random.nextInt(mapSize-3)+1;
             int y = random.nextInt(mapSize-4)+2;
@@ -135,5 +135,9 @@ public class RewardClient {
     private void removeRewardAt(int x, int y) {
         Reward rewardAt = getRewardAt(x, y);
         rewards.remove(rewardAt);
+    }
+
+    public void clear(){
+        rewards.clear();
     }
 }

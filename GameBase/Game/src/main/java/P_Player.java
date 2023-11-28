@@ -11,7 +11,7 @@ public class P_Player {
     private int ypos[]; // Array holding the y-coordinates of the player's positions.
     private int score = 0; // Player's score in the game.
     private int rewards = 0; // Count of rewards collected by the player.
-
+    private boolean explosion = false;
     /**
      * Default constructor for P_Player class.
      * Initializes player's initial position and other attributes.
@@ -63,9 +63,16 @@ public class P_Player {
     private void interact_with_reward(P_Grid grid2){
         char cellType = grid2.getGrid()[xpos[0]][ypos[0]];
             if (cellType == 'b' || cellType == 'r' || cellType == 'u') {
-                if(cellType == 'r')
+                if(cellType == 'r'){
                     rewards++;
                     increasetrail();
+                }
+                if(cellType == 'u'){
+                    decreasetrail();
+                }
+                if(cellType == 'b'){
+                    explosion = true;
+                }
                 RewardClient rewardClient = RewardClient.getInstance(grid2.getMapSize());
                 score += rewardClient.collectReward(xpos[0], ypos[0]);
                 // Reset the cell to a path cell.
@@ -98,8 +105,21 @@ public class P_Player {
         tempy[trailLength-1] = -1;
         xpos = tempx;
         ypos = tempy;
-
     }
+
+    private void decreasetrail(){
+        if(trailLength > 2){
+            trailLength--;
+        }
+        int tempx[] = new int[trailLength];
+        int tempy[] = new int[trailLength];
+        System.arraycopy(xpos, 0, tempx, 0, tempx.length);
+        System.arraycopy(ypos, 0, tempy, 0, tempy.length);
+        xpos = tempx;
+        ypos = tempy;
+    }
+
+
 
     /**
      * Retrieves the array of x-coordinates of the player's positions.
@@ -173,5 +193,9 @@ public class P_Player {
      */
     int getTrailLength() {
         return trailLength;
+    }
+
+    boolean getExplosion(){
+        return explosion;
     }
 }

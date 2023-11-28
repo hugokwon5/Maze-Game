@@ -100,10 +100,10 @@ public class P_Game extends PApplet {
                drawPaused();
             }
             // Checks if the player picked up all the rewards
-            if (player.getRewards() < grid2.getNumRewards())
-                grid2.setGrid(mapsize-2, mapsize-1, 'w');
-            else
+            if (player.getRewards() >= grid2.getNumRewards())
                 grid2.setGrid(mapsize-2, mapsize-1, 'e');
+            // else
+            //     grid2.setGrid(mapsize-2, mapsize-1, 'e');
             // Resumes from being paused
             if (key == 'p')
                 gamePaused = 1;
@@ -188,7 +188,9 @@ public class P_Game extends PApplet {
         text("SCORE: " + player.getScore(), 40, (float) (3.65 * (width / mapsize)));
         text("PRESS 1 TO START NEW LEVEL", 40, (float) (6.65 * (width / mapsize)));
         if (key == '1') {
+            rewardClient.clear();
             grid2 = new P_Grid(mapsize);
+            initial_number_of_enemies++;
             resetEnemies();
             levelOver = 0;
         }
@@ -207,9 +209,12 @@ public class P_Game extends PApplet {
         text("PRESS 2 TO EXIT PROGRAM", 40, (float) (8.65 * (width / mapsize)));
         if (key == '1') {
             player.setScore(0);
+            rewardClient.clear();
             grid2 = new P_Grid(mapsize);
             resetPlayer();
+            initial_number_of_enemies=4;
             resetEnemies();
+            
             gameOver = 0;
         }
         if (key == '2') {
@@ -246,7 +251,6 @@ public class P_Game extends PApplet {
      */
     private void resetEnemies() {
         enemies.clear();
-        initial_number_of_enemies++;
         current_number_of_enemies = initial_number_of_enemies;
         for (int i = 0; i < initial_number_of_enemies; i++) {
             enemies.add(new P_Enemies(enemy_HP, grid2));
