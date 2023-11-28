@@ -76,59 +76,12 @@ public class P_Game extends PApplet {
                 exit();
         } else {
             if (gamePaused == 0 && levelOver == 0 && gameOver == 0) {
-                //MAP___________________________________
-                for (int i = 0; i < mapsize; i++) {
-                    for (int j = 0; j < mapsize; j++) {
-                        if (grid2.getGrid()[i][j] == 'w')
-                            fill(89, 51, 37);
-                        if (grid2.getGrid()[i][j] == 'p')
-                            fill(212, 194, 193);
-                        if (grid2.getGrid()[i][j] == 'm')
-                            fill(163 - 100, 124 - 100, 110 - 100);
-                        if (grid2.getGrid()[i][j] == 'e')
-                            fill(0, 0, 0); // Blue color for exit
-                        if (grid2.getGrid()[i][j] == 'r') {
-                            fill(0, 255, 0); // Green color for regular rewards
-                        }
-                        if (grid2.getGrid()[i][j] == 'b') {
-                            fill(255, 215, 0); // Gold color for bonus rewards
-                        }
-                        if (grid2.getGrid()[i][j] == 'u') {
-                            fill(255, 0, 255); // pink color for punishment
-                        }
-                        rect(i * width / mapsize, j * width / mapsize, width / mapsize, width / mapsize);
-                    }
-                }
+                
+                drawMap();
 
-                //PLAYER___________________________________
-
-                for (int i = 1; i < player.getTrailLength(); i++) {
-                    fill(255 - i * 8, 126 - i * 8, 34);
-                    rect(player.getXPos()[i] * width / mapsize, player.getYPos()[i] * width / mapsize, width / mapsize, width / mapsize);
-                }
-                fill(255, 186, 64);
-                rect(player.getXPos()[0] * width / mapsize, player.getYPos()[0] * width / mapsize, width / mapsize, width / mapsize);
-
-                player.movePlayer(keyPressed, key, grid2);
-
-                textSize(20);
-                fill(255);
-                text("POINTS: " + player.getScore(), 40, (float) (0.65 * (width / mapsize)));
-                text("TIME: " + millis(), 200, (float) (0.65 * (width / mapsize)));
-                text("PRESS P TO VIEW CONTROLS", 400, (float) (0.65 * (width / mapsize)));
-
-                // ENEMIES__________________________________
-                for (int i = 0; i < current_number_of_enemies; i++) {
-                    fill(i*10, i*20, 180+i*20);
-                    rect(enemies.get(i).xpos * width / mapsize, enemies.get(i).ypos * width / mapsize, width / mapsize, width / mapsize);
-                    
-                    boolean flag = enemies.get(i).enemiesMove(player, grid2);
-                    if(!flag){
-                        enemies.remove(i);
-                        current_number_of_enemies--;
-                    }
-                    
-                }
+                drawPlayer();
+                
+                drawEnemies();
 
 //                PImage photo;
 //                photo = loadImage("Phase1UML-1.png");
@@ -136,56 +89,15 @@ public class P_Game extends PApplet {
             }
             // Called if the level is completed 
             if (levelOver == 1) {
-                fill(0);
-                rect(0, 0, width, height);
-                fill(255);
-                resetPlayer();
-                text("SCORE: " + player.getScore(), 40, (float) (3.65 * (width / mapsize)));
-                text("PRESS 1 TO START NEW LEVEL", 40, (float) (6.65 * (width / mapsize)));
-                if (key == '1') {
-                    grid2 = new P_Grid(mapsize);
-                    resetEnemies();
-                    levelOver = 0;
-                }
-                text("PRESS 2 TO EXIT PROGRAM", 40, (float) (8.65 * (width / mapsize)));
-                if (key == '2')
-                    exit();
+                drawLevelOver();
             }
             // Called if the player loses the game
             if (gameOver == 1) {
-                fill(0);
-                rect(0, 0, width, height);
-                fill(255);
-                text("GAME OVER!", 40, (float) (3.65 * (width / mapsize)));
-                text("SCORE: " + player.getScore(), 40, (float) (4.65 * (width / mapsize)));
-                text("PRESS 1 TO PLAY AGAIN", 40, (float) (6.65 * (width / mapsize)));
-                text("PRESS 2 TO EXIT PROGRAM", 40, (float) (8.65 * (width / mapsize)));
-                if (key == '1') {
-                    player.setScore(0);
-                    grid2 = new P_Grid(mapsize);
-                    resetPlayer();
-                    resetEnemies();
-                    gameOver = 0;
-                }
-                if (key == '2') {
-                    exit();
-                }
+                drawGameOver();
             }
             // Called if the player pauses the game
             if (gamePaused == 1) {
-                fill(0);
-                rect(0, 0, width, height);
-                fill(255);
-                text("PRESS R TO RESUME GAME", 40, (float) (6.65 * (width / mapsize)));
-                text("CONTROLS:", 40, (float) (7.65 * (width / mapsize)));
-                text("W --> MOVE UP", 80, (float) (8.65 * (width / mapsize)));
-                text("S --> MOVE DOWN", 80, (float) (9.65 * (width / mapsize)));
-                text("A --> MOVE LEFT", 80, (float) (10.65 * (width / mapsize)));
-                text("D --> MOVE RIGHT", 80, (float) (11.65 * (width / mapsize)));
-                text("2 --> TO EXIT PROGRAM", 80, (float) (12.65 * (width / mapsize)));
-                if (key == 'r') {
-                    gamePaused = 0;
-                }
+               drawPaused();
             }
             // Checks if the player picked up all the rewards
             if (player.getRewards() < grid2.getNumRewards())
@@ -212,6 +124,114 @@ public class P_Game extends PApplet {
         }
     }
 
+    private void drawMap(){
+        for (int i = 0; i < mapsize; i++) {
+                    for (int j = 0; j < mapsize; j++) {
+                        if (grid2.getGrid()[i][j] == 'w')
+                            fill(89, 51, 37);
+                        if (grid2.getGrid()[i][j] == 'p')
+                            fill(212, 194, 193);
+                        if (grid2.getGrid()[i][j] == 'm')
+                            fill(163 - 100, 124 - 100, 110 - 100);
+                        if (grid2.getGrid()[i][j] == 'e')
+                            fill(0, 0, 0); // Blue color for exit
+                        if (grid2.getGrid()[i][j] == 'r') {
+                            fill(0, 255, 0); // Green color for regular rewards
+                        }
+                        if (grid2.getGrid()[i][j] == 'b') {
+                            fill(255, 215, 0); // Gold color for bonus rewards
+                        }
+                        if (grid2.getGrid()[i][j] == 'u') {
+                            fill(255, 0, 255); // pink color for punishment
+                        }
+                        rect(i * width / mapsize, j * width / mapsize, width / mapsize, width / mapsize);
+                    }
+                }
+    }
+
+    private void drawPlayer(){
+        for (int i = 1; i < player.getTrailLength(); i++) {
+                    fill(255 - i * 8, 126 - i * 8, 34);
+                    rect(player.getXPos()[i] * width / mapsize, player.getYPos()[i] * width / mapsize, width / mapsize, width / mapsize);
+                }
+                fill(255, 186, 64);
+                rect(player.getXPos()[0] * width / mapsize, player.getYPos()[0] * width / mapsize, width / mapsize, width / mapsize);
+
+                player.movePlayer(keyPressed, key, grid2);
+
+                textSize(20);
+                fill(255);
+                text("POINTS: " + player.getScore(), 40, (float) (0.65 * (width / mapsize)));
+                text("TIME: " + millis(), 200, (float) (0.65 * (width / mapsize)));
+                text("PRESS P TO VIEW CONTROLS", 400, (float) (0.65 * (width / mapsize)));
+    }
+
+    private void drawEnemies(){
+        for (int i = 0; i < current_number_of_enemies; i++) {
+                    fill(i*10, i*20, 180+i*20);
+                    rect(enemies.get(i).xpos * width / mapsize, enemies.get(i).ypos * width / mapsize, width / mapsize, width / mapsize);
+                    
+                    boolean flag = enemies.get(i).enemiesMove(player, grid2);
+                    if(!flag){
+                        enemies.remove(i);
+                        current_number_of_enemies--;
+                    }
+                    
+                }
+    }
+
+    private void drawLevelOver(){
+        fill(0);
+        rect(0, 0, width, height);
+        fill(255);
+        resetPlayer();
+        text("SCORE: " + player.getScore(), 40, (float) (3.65 * (width / mapsize)));
+        text("PRESS 1 TO START NEW LEVEL", 40, (float) (6.65 * (width / mapsize)));
+        if (key == '1') {
+            grid2 = new P_Grid(mapsize);
+            resetEnemies();
+            levelOver = 0;
+        }
+        text("PRESS 2 TO EXIT PROGRAM", 40, (float) (8.65 * (width / mapsize)));
+        if (key == '2')
+            exit();
+    }
+
+    private void drawGameOver(){
+        fill(0);
+        rect(0, 0, width, height);
+        fill(255);
+        text("GAME OVER!", 40, (float) (3.65 * (width / mapsize)));
+        text("SCORE: " + player.getScore(), 40, (float) (4.65 * (width / mapsize)));
+        text("PRESS 1 TO PLAY AGAIN", 40, (float) (6.65 * (width / mapsize)));
+        text("PRESS 2 TO EXIT PROGRAM", 40, (float) (8.65 * (width / mapsize)));
+        if (key == '1') {
+            player.setScore(0);
+            grid2 = new P_Grid(mapsize);
+            resetPlayer();
+            resetEnemies();
+            gameOver = 0;
+        }
+        if (key == '2') {
+            exit();
+        }
+    }
+
+    private void drawPaused(){
+        fill(0);
+        rect(0, 0, width, height);
+        fill(255);
+        text("PRESS R TO RESUME GAME", 40, (float) (6.65 * (width / mapsize)));
+        text("CONTROLS:", 40, (float) (7.65 * (width / mapsize)));
+        text("W --> MOVE UP", 80, (float) (8.65 * (width / mapsize)));
+        text("S --> MOVE DOWN", 80, (float) (9.65 * (width / mapsize)));
+        text("A --> MOVE LEFT", 80, (float) (10.65 * (width / mapsize)));
+        text("D --> MOVE RIGHT", 80, (float) (11.65 * (width / mapsize)));
+        text("2 --> TO EXIT PROGRAM", 80, (float) (12.65 * (width / mapsize)));
+        if (key == 'r') {
+            gamePaused = 0;
+        }
+    }
     /**
      * Resets the player's position and score.
      */
