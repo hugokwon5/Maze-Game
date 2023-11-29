@@ -252,6 +252,7 @@ public class P_Game extends PApplet {
             initial_number_of_enemies=4;
             resetEnemies();
             
+            time = System.currentTimeMillis();
             gameOver = 0;
         }
         if (key == '2') {
