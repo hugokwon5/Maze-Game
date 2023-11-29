@@ -93,7 +93,7 @@ public class P_Grid {
     /**
      * Creates a graph structure for path navigation in the grid.
      */
-    public void createGraph() {
+    private void createGraph() {
         graph = new ArrayList<ArrayList<Integer>>(number_of_vertices);
 
         // add a list to track the vertices
@@ -164,30 +164,12 @@ public class P_Grid {
     }
 
     /**
-     * Sets the number of rewards in the grid.
-     *
-     * @param value The value to set for the number of rewards.
-     */
-    void setNumRewards(int value) {
-        number_of_rewards = value;
-    }
-
-    /**
      * Retrieves the size of the game map.
      *
      * @return The size of the map.
      */
     int getMapSize() {
         return mapsize;
-    }
-
-    /**
-     * Sets the size of the game map.
-     *
-     * @param value The size of the map to set.
-     */
-    void setMapSize(int value) {
-        mapsize = value;
     }
 
     /**
