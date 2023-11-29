@@ -25,7 +25,8 @@ public class P_Game extends PApplet {
     int initial_number_of_enemies = 4;
     int current_number_of_enemies = initial_number_of_enemies; // The default number of enemies
     ArrayList<P_Enemies> enemies = new ArrayList<P_Enemies>(); // Stores all the enemies in one data structure
-    int time = millis();
+    long time;
+    long time_paused;
     
     /**
      * Sets the size of the game window.
@@ -92,8 +93,10 @@ public class P_Game extends PApplet {
         if (gameStarted == 0) {
 
             image(StartImage,0,0);
-            if (key == '1')
+            if (key == '1') {
+                time = System.currentTimeMillis();
                 gameStarted++;
+            }
             if (key == '2')
                 exit();
         } else {
@@ -119,7 +122,8 @@ public class P_Game extends PApplet {
             }
             // Called if the player pauses the game
             if (gamePaused == 1) {
-               drawPaused();
+                drawPaused();
+                // System.out.println(time_paused);
             }
             // Checks if the player picked up all the rewards
             if (player.getRewards() >= grid2.getNumRewards())
@@ -127,11 +131,15 @@ public class P_Game extends PApplet {
             // else
             //     grid2.setGrid(mapsize-2, mapsize-1, 'e');
             // Resumes from being paused
-            if (key == 'p')
+            if (key == 'p' && gamePaused == 0) {
                 gamePaused = 1;
+                time_paused = System.currentTimeMillis();
+            }
             // Ends the level if the player reaches the exit
-            if (grid2.getGrid()[player.getXPos()[0]][player.getYPos()[0]] == 'e')
+            if (grid2.getGrid()[player.getXPos()[0]][player.getYPos()[0]] == 'e' && levelOver == 0) {
                 levelOver = 1;
+                time_paused = System.currentTimeMillis();
+            }
             // Loses the game if the player's score is less than zero
             if (player.getScore() < 0) 
                 gameOver = 1;
@@ -190,7 +198,7 @@ public class P_Game extends PApplet {
                 textSize(20);
                 fill(255);
                 text("POINTS: " + player.getScore(), 40, (float) (0.65 * (width / mapsize)));
-                text("TIME: " + millis(), 200, (float) (0.65 * (width / mapsize)));
+                text("TIME: " + msToS(time), 200, (float) (0.65 * (width / mapsize)));
                 text("PRESS P TO VIEW CONTROLS", 400, (float) (0.65 * (width / mapsize)));
     }
 
@@ -220,6 +228,7 @@ public class P_Game extends PApplet {
             grid2 = new P_Grid(mapsize);
             initial_number_of_enemies++;
             resetEnemies();
+            time += getTimeElapsed(time_paused);
             levelOver = 0;
         }
         text("PRESS 2 TO EXIT PROGRAM", 40, (float) (8.65 * (width / mapsize)));
@@ -264,6 +273,7 @@ public class P_Game extends PApplet {
         image(PauseImage,0,0);
         if (key == 'r') {
             gamePaused = 0;
+            time += getTimeElapsed(time_paused);
         }
     }
     /**
@@ -284,6 +294,15 @@ public class P_Game extends PApplet {
         for (int i = 0; i < initial_number_of_enemies; i++) {
             enemies.add(new P_Enemies(enemy_HP, grid2));
         }
+    }
+
+    private long getTimeElapsed(long input) {
+        return System.currentTimeMillis() - input;
+    }
+
+    private double msToS(long input) {
+        double temp = (double) System.currentTimeMillis() - input;
+        return (temp/1000);
     }
 
     /**
