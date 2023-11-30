@@ -46,4 +46,15 @@ class P_PlayerTest {
 
     }
 
+    @Test
+    void keyReleaseRemoval(){
+        //Checks if is key hold is released after being pressed
+        P_Player player = new P_Player();
+        P_Grid grid = new P_Grid(20);
+        player.keyRel =1;
+        player.movePlayer(true,'d',grid);
+        assertEquals(0,player.keyRel);
+
+    }
+
 }
