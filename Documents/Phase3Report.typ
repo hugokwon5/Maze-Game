@@ -9,11 +9,13 @@ Chris Gutwin, Sam Nygard
 #set text(size: 12pt)
 = Test Quality and Coverage
 #line(length: 60%,stroke: luma(22))
-We did not unit test the game loop class (P_Game, main) because it mostly consist of draw functions which can only be meaningfully evaluated visually. As for the classes we did tests for, here are the coverage results: 
+We did not unit test the game loop class (P_Game, main) because it mostly consist of draw functions which can only be meaningfully evaluated visually. Also our game is procedural generated so not every condition is testable. As for the classes we did tests for, here are the coverage results: 
 #image("tests.png")
 
 For P_Enemies we don't have full coverage because of small variations in ifs and the fact that our default constructor isn't meant to be used outside of testing purposes.
 #figure(image("testsenemy.png"), caption: "red indicates not covered")
+
+Many of these tests are integration tests because of their dependence on the P_Grid class.
 
 
 \
