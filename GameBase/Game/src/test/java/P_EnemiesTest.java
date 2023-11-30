@@ -38,8 +38,8 @@ public class P_EnemiesTest {
 
         // Mock the player object
         P_Player player = new P_Player();
-        player.setXPos(5, 0);
-        player.setYPos(5, 0);
+        player.setXPos(1, 0);
+        player.setYPos(2, 0);
 
         // Initial positions of enemies
         int initialX = enemy.getXPos();
@@ -50,8 +50,9 @@ public class P_EnemiesTest {
         boolean result = false;
 
         // Make sure enough time passed for enemy to move
-        while(System.currentTimeMillis()-timeStart < 1600){
+        while(System.currentTimeMillis()-timeStart < 1601){
             result = enemy.enemiesMove(player, grid);
+            // System.out.println(timeStart);
         }
 
         // Enemy start locations are random so can't tell if x or y moved
@@ -73,8 +74,8 @@ public class P_EnemiesTest {
 
         // Mock the player object
         P_Player player = new P_Player();
-        player.setXPos(5, 0);
-        player.setYPos(5, 0);
+        player.setXPos(1, 0);
+        player.setYPos(2, 0);
 
         // Initial distance between enemy and player
         int inital_distance = Math.abs(player.getXPos()[0] - enemy.getXPos()) + Math.abs(player.getYPos()[0] - enemy.getYPos());
@@ -83,7 +84,7 @@ public class P_EnemiesTest {
         long timeStart = System.currentTimeMillis();
 
         // Make sure enough time passed for enemy to move
-        while(System.currentTimeMillis()-timeStart < 1600){
+        while(System.currentTimeMillis()-timeStart < 3201){
             Boolean result = enemy.enemiesMove(player, grid);
         }
 

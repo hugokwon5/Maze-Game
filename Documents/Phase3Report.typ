@@ -9,7 +9,7 @@ Chris Gutwin, Sam Nygard
 #set text(size: 12pt)
 = Test Quality and Coverage
 #line(length: 60%,stroke: luma(22))
-
+We did not unit test the game loop class (P_Game) because it mostly consist of draw functions which can only be meaningfully evaluated visually. As for the classes we did test:  
 
 
 \
