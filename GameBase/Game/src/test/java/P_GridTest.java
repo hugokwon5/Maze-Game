@@ -5,6 +5,16 @@ import static org.junit.jupiter.api.Assertions.*;
 public class P_GridTest {
 
     @Test
+    public void testGridInitialization() {
+        P_Grid grid = new P_Grid(10);
+        assertNotNull(grid);
+        assertEquals(10, grid.getMapSize());
+        assertNotNull(grid.getGrid());
+        assertEquals(100, grid.getNumber_of_vertices());
+        // Add more assertions if needed
+    }
+
+    @Test
     void Test_Grid_Border() {
         int mapsize = 10;
         int number_of_perimeter_walls = 0;
