@@ -17,7 +17,6 @@ public class RewardClient {
 
     // Used to randomly generate rewards and punishments
     float bonusRewardChance = 0.1f;
-    float rewardChance = 0.95f;
     float punishmentChance = 0.4f;
 
     /**
@@ -57,7 +56,7 @@ public class RewardClient {
      * Generates objects and places them on the game board.
      */
     public void generateRewards() {
-        // 10 chances to spawn a reward.
+        // spawn 'number_of_rewards' reward random chance to be different types.
         for (int i = 0; i < number_of_rewards; i++) {
             
             int x = random.nextInt(mapSize-2)+1;
@@ -66,12 +65,6 @@ public class RewardClient {
                 x = random.nextInt(mapSize-2)+1;
                 y = random.nextInt(mapSize-3)+2;
             }
-            /*int x = 1;
-            int y = 1;
-            while(grid[x][y] == 'w'){
-                x = random.nextInt(mapSize);
-                y = random.nextInt(mapSize);
-            }*/
             String type = "";
             int scoreValue = 0;
             float percent = random.nextFloat();
@@ -86,8 +79,8 @@ public class RewardClient {
             else{
                 type = "Regular";
                 scoreValue = 10;
-            }
-            rewards.add(RewardFactory.createReward(type, scoreValue, x, y));
+            }rewards.add(RewardFactory.createReward(type, scoreValue, x, y));
+            
         }
     }
 

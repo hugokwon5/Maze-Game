@@ -35,7 +35,6 @@ public class P_Enemies {
 
     // Time reference variables for enemy movement.
     long time = System.currentTimeMillis();
-    long time2 = System.currentTimeMillis();
 
     /**
      * Controls the movement behavior of the enemies.
