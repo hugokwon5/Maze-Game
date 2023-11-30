@@ -57,4 +57,29 @@ class P_PlayerTest {
 
     }
 
+    @Test
+    void rewardWorking(){
+        P_Grid grid = new P_Grid(20);
+        P_Player player = new P_Player();
+        grid.setGrid(player.getXPos()[0]+1,player.getYPos()[0],'r');
+        player.keyRel =1;
+        player.movePlayer(true,'d',grid);
+        //Check if regular reward works
+        assertEquals(10, player.getScore());
+
+        //Check if super reward works
+        grid.setGrid(player.getXPos()[0]+1,player.getYPos()[0],'r');
+        player.keyRel =1;
+        player.movePlayer(true,'d',grid);
+        assertEquals(10+50, player.getScore());
+
+        //Check if punishment works
+        grid.setGrid(player.getXPos()[0]+1,player.getYPos()[0],'u');
+        player.keyRel =1;
+        player.movePlayer(true,'d',grid);
+        assertEquals(10+50-5, player.getScore());
+
+    }
+
+
 }
