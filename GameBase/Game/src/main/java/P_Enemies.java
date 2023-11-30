@@ -7,9 +7,9 @@ import java.util.Random;
  * They move within the game grid and interact with the player and the game grid elements.
  */
 public class P_Enemies {
-    public int health; // The health of the enemy.
-    public int xpos; // The x-coordinate of the enemy's position on the grid.
-    public int ypos; // The y-coordinate of the enemy's position on the grid.
+    private int health; // The health of the enemy.
+    private int xpos; // The x-coordinate of the enemy's position on the grid.
+    private int ypos; // The y-coordinate of the enemy's position on the grid.
     private Random rn = new Random(); // Random number generator for enemy movement.
 
     /**
@@ -44,36 +44,6 @@ public class P_Enemies {
      * @param grid2   The game grid where the enemy moves.
      */
     
-    /*void enemiesMove(P_Player player, P_Grid grid2){
-
-        if (System.currentTimeMillis()-time >= 800 )
-        {
-            // Moves the enemy towards the player on a valid cell
-            time = System.currentTimeMillis();
-            if (player.getXPos()[0] - xpos > 0 && grid2.getGrid()[xpos + 1][ypos] != 'w')
-                xpos += 1;
-            else if (player.getXPos()[0] - xpos < 0 && grid2.getGrid()[xpos - 1][ypos] != 'w')
-                xpos -= 1;
-            else if (player.getYPos()[0] - ypos > 0 && grid2.getGrid()[xpos][ypos + 1] != 'w')
-                ypos += 1;
-            else if (player.getYPos()[0] - ypos < 0 && grid2.getGrid()[xpos][ypos - 1] != 'w')   
-                ypos -= 1;
-        }
-        if (System.currentTimeMillis()-time2 >= 1200 )
-        {
-            // Randomly moves the enemy to avoid getting stuck
-            time2 = System.currentTimeMillis();
-            if (grid2.getGrid()[xpos + 1][ypos] != 'w' && rn.nextInt(9) > 4)
-                xpos += 1;
-            if (grid2.getGrid()[xpos - 1][ypos] != 'w' && rn.nextInt(9) < 4)
-                xpos -= 1;
-            if (grid2.getGrid()[xpos][ypos + 1] != 'w' && rn.nextInt(9) < 4)
-                ypos += 1;
-            if (grid2.getGrid()[xpos][ypos - 1] != 'w' && rn.nextInt(9) > 4)
-                ypos -= 1;
-        }
-    }*/
-    
 
 
     /**
@@ -81,13 +51,15 @@ public class P_Enemies {
      *
      * @param grid2  The game grid where the enemy is spawned.
      */
-    void spawn(P_Grid grid2){
+    private void spawn(P_Grid grid2){
         xpos = rn.nextInt(grid2.getMapSize()-6)+4;
         ypos = rn.nextInt(grid2.getMapSize()-6)+4;
         if (grid2.getGrid()[xpos][ypos] == 'w' || grid2.getGrid()[xpos][ypos] == 'm')
             spawn(grid2);
     }
-    boolean enemiesMove(P_Player player, P_Grid grid){
+
+    
+    public boolean enemiesMove(P_Player player, P_Grid grid){
 
         if (System.currentTimeMillis()-time >= 800 ){
             time = System.currentTimeMillis();
@@ -131,7 +103,7 @@ public class P_Enemies {
         
     }
 
-    int BFS(ArrayList<ArrayList<Integer>> graph, int number_of_verties, int source, int destination){
+    private int BFS(ArrayList<ArrayList<Integer>> graph, int number_of_verties, int source, int destination){
 
         int prev[] = new int[number_of_verties];
 
@@ -178,6 +150,18 @@ public class P_Enemies {
             find = prev[find];
         }
         return result;
+    }
+
+    public int getXPos() {
+        return xpos;
+    }
+
+    public int getYPos() {
+        return ypos;
+    }
+
+    public int getHealth() {
+        return health;
     }
 
 }

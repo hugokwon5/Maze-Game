@@ -24,6 +24,9 @@ public class P_Grid {
      * Initializes the grid, creates rewards, and sets up the map.
      */
     P_Grid(int size) {
+        if(size < 6) {
+            throw new IllegalArgumentException("Mapsize is too small!");
+        }
         rewardClient = RewardClient.getInstance(size); // Initialize the reward client.
         rewardClient.generateRewards(); // Generate rewards for the grid.
         mapsize = size;

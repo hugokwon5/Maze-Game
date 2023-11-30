@@ -48,8 +48,19 @@ public class P_GridTest {
     
     }
 
-    // @Test
-    // void Test_Path_Graph() {
-    //     int mapsize = 10;
-    // }
+    @Test
+    void Test_Small_Board() {
+        int mapsize = 7;
+        P_Grid grid = new P_Grid(mapsize);
+
+        assertEquals((mapsize*mapsize), grid.getNumber_of_vertices());
+    }
+
+    @Test
+    void Test_Too_Small_Mapsize() {
+
+        assertThrows(IllegalArgumentException.class, () -> {
+                     P_Grid grid = new P_Grid(5);
+        });
+    }
 }

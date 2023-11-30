@@ -145,7 +145,7 @@ public class P_Game extends PApplet {
                 gameOver = 1;
             // Loses the game if the player's caught by an enemy
             for (int i = 0; i < current_number_of_enemies; i++) {
-                if ((player.getXPos()[0] == enemies.get(i).xpos) && (player.getYPos()[0] == enemies.get(i).ypos))
+                if ((player.getXPos()[0] == enemies.get(i).getXPos()) && (player.getYPos()[0] == enemies.get(i).getYPos()))
                     gameOver = 1;
                 }
             // Exits the game
@@ -206,7 +206,7 @@ public class P_Game extends PApplet {
         for (int i = 0; i < current_number_of_enemies; i++) {
                     //fill(i*10, i*20, 180+i*20);
                     //rect(enemies.get(i).xpos * width / mapsize, enemies.get(i).ypos * width / mapsize, width / mapsize, width / mapsize);
-                image(enemyImage, enemies.get(i).xpos * width / mapsize, enemies.get(i).ypos * width / mapsize, width / mapsize, width / mapsize);
+                image(enemyImage, enemies.get(i).getXPos() * width / mapsize, enemies.get(i).getYPos() * width / mapsize, width / mapsize, width / mapsize);
                     boolean flag = enemies.get(i).enemiesMove(player, grid2);
                     if(!flag){
                         enemies.remove(i);
