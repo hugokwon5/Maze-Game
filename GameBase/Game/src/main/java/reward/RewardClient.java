@@ -130,7 +130,7 @@ public class RewardClient {
      * @param x The x-coordinate of the position.
      * @param y The y-coordinate of the position.
      */
-    private void removeRewardAt(int x, int y) {
+    protected void removeRewardAt(int x, int y) {
         Reward rewardAt = getRewardAt(x, y);
         rewards.remove(rewardAt);
     }
