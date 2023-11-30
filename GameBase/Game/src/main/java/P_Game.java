@@ -186,7 +186,7 @@ public class P_Game extends PApplet {
 
     private void drawPlayer(){
         for (int i = 1; i < player.getTrailLength(); i++) {
-                    fill(255 - i * 8, 126 - i * 8, 34);
+                    //fill(255 - i * 8, 126 - i * 8, 34);
                     //rect(player.getXPos()[i] * width / mapsize, player.getYPos()[i] * width / mapsize, width / mapsize, width / mapsize);
                     image(trailImage, player.getXPos()[i] * width / mapsize, player.getYPos()[i] * width / mapsize, width / mapsize, width / mapsize);
                 }
@@ -224,9 +224,10 @@ public class P_Game extends PApplet {
         text("SCORE: " + player.getScore(), 40, (float) (3.65 * (width / mapsize)));
         text("PRESS 1 TO START NEW LEVEL", 40, (float) (6.65 * (width / mapsize)));
         if (key == '1') {
+            rewardClient.setNumRewards(rewardClient.getNumRewards()+15);
             rewardClient.clear();
             grid2 = new P_Grid(mapsize);
-            initial_number_of_enemies++;
+            initial_number_of_enemies = initial_number_of_enemies +4;
             resetEnemies();
             time += getTimeElapsed(time_paused);
             levelOver = 0;
@@ -245,6 +246,7 @@ public class P_Game extends PApplet {
         text("PRESS 1 TO PLAY AGAIN", 40, (float) (6.65 * (width / mapsize)));
         text("PRESS 2 TO EXIT PROGRAM", 40, (float) (8.65 * (width / mapsize)));
         if (key == '1') {
+            rewardClient.setNumRewards(15);
             player.setScore(0);
             rewardClient.clear();
             grid2 = new P_Grid(mapsize);

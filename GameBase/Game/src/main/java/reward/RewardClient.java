@@ -11,6 +11,7 @@ public class RewardClient {
     private static RewardClient instance = null;
     private final int mapSize;
     private final List<Reward> rewards;
+    private int number_of_rewards = 15;
     //private char[][] grid;
     Random random;
 
@@ -57,10 +58,14 @@ public class RewardClient {
      */
     public void generateRewards() {
         // 10 chances to spawn a reward.
-        for (int i = 0; i < 15; i++) {
+        for (int i = 0; i < number_of_rewards; i++) {
             
-            int x = random.nextInt(mapSize-3)+1;
-            int y = random.nextInt(mapSize-4)+2;
+            int x = random.nextInt(mapSize-2)+1;
+            int y = random.nextInt(mapSize-3)+2;
+            while(x==1 && y == 2){
+                x = random.nextInt(mapSize-2)+1;
+                y = random.nextInt(mapSize-3)+2;
+            }
             /*int x = 1;
             int y = 1;
             while(grid[x][y] == 'w'){
@@ -139,5 +144,13 @@ public class RewardClient {
 
     public void clear(){
         rewards.clear();
+    }
+
+    public int getNumRewards(){
+        return number_of_rewards;
+    }
+
+    public void setNumRewards(int n){
+        number_of_rewards = n;
     }
 }
