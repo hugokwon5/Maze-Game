@@ -96,15 +96,25 @@ public class P_Player {
     }
 
     private void increasetrail(){
-        trailLength++;
-        int tempx[] = new int[trailLength];
-        int tempy[] = new int[trailLength];
-        System.arraycopy(xpos, 0, tempx, 0, xpos.length);
-        System.arraycopy(ypos, 0, tempy, 0, ypos.length);
-        tempx[trailLength-1] = -1;
-        tempy[trailLength-1] = -1;
-        xpos = tempx;
-        ypos = tempy;
+
+        // the player's x and y position are an array where all the
+        // indices other than 0 are the trail
+        trailLength++; // this array's size is determined by trailLength
+        //the old array does not have enough memory allocated to allow an increase
+        // in size so we have to make new arrays to replace them
+        int allocateX[] = new int[trailLength];
+        int allocateY[] = new int[trailLength];
+        System.arraycopy(xpos, 0, allocateX, 0, xpos.length);
+        System.arraycopy(ypos, 0, allocateY, 0, ypos.length);
+
+        //The last position of the enlarged array
+        //must be rendered to a coordinate off screen
+        //because the player still hasn't yet to give room to the trail
+        allocateX[trailLength-1] = -1;
+        allocateY[trailLength-1] = -1;
+        //Overwrite the position arrays
+        xpos = allocateX;
+        ypos = allocateY;
     }
 
     private void decreasetrail(){
