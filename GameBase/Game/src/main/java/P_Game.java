@@ -84,14 +84,18 @@ public class P_Game extends PApplet {
      * Loops the game until it is finished
      */
     public void draw() {
+
+        // Sets up the font for pause/gameover screens
         background(0);
         noStroke();
         PFont myFont;
         myFont = createFont("Arial Black", 32);
         textFont(myFont);
 
+        // Checks the input during the start menu screen
         if (gameStarted == 0) {
 
+            // Starts the game and the timer
             image(StartImage,0,0);
             if (key == '1') {
                 time = System.currentTimeMillis();
@@ -100,6 +104,7 @@ public class P_Game extends PApplet {
             if (key == '2')
                 exit();
         } else {
+            // Loads the map, player, and enemy and loads the game
             if (gamePaused == 0 && levelOver == 0 && gameOver == 0) {
                 
                 drawMap();
@@ -107,10 +112,6 @@ public class P_Game extends PApplet {
                 drawPlayer();
                 
                 drawEnemies();
-
-//                PImage photo;
-//                photo = loadImage("Phase1UML-1.png");
-//                image(photo, 0, 0);
             }
             // Called if the level is completed 
             if (levelOver == 1) {
@@ -130,7 +131,7 @@ public class P_Game extends PApplet {
                 grid2.setGrid(mapsize-2, mapsize-1, 'e');
             // else
             //     grid2.setGrid(mapsize-2, mapsize-1, 'e');
-            // Resumes from being paused
+            // Checks if the player paused the game and stops the timer
             if (key == 'p' && gamePaused == 0) {
                 gamePaused = 1;
                 time_paused = System.currentTimeMillis();
@@ -303,6 +304,7 @@ public class P_Game extends PApplet {
         return System.currentTimeMillis() - input;
     }
 
+    // Converts time in miliseconds to time in seconds 
     private double msToS(long input) {
         double temp = (double) System.currentTimeMillis() - input;
         return (temp/1000);
