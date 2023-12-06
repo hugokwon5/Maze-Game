@@ -33,15 +33,19 @@ Enemies were original manually placed from P_Game, but we found a recursive meth
 ],[#figure(image("Smell4.png",height: 15%), caption: "commit 73b277a")],
 
 [== Poorly structured code
-The original pause logic was implemented poorly. Previously, when 'p' was pressed by the user, the menu screen would appear but the game would continue running in the background due to the constant refreshing of the draw() function. By changing the pause menu to a boolean-like integer the problem was solved.
+The original pause logic was implemented poorly. Previously, when 'p' was pressed by the user, the menu screen would appear but the game would continue running in the background. By changing the pause menu to a boolean-like integer the problem was solved.
 ],[#figure(image("Smell5.png",height: 20%), caption: "commit 89b4a79")],
 
 
 [== Lack of documentation
-The draw() method in the P_Game class was long and confusing. While the slightly confusing nature of the method could not be changed because it is responsible for dealing with the logic of our game; creating better documentation for the method makes it more understandable.
+The draw() method in the P_Game class was long and confusing. While the slightly confusing nature of the method could not be changed because it was responsible for dealing with the logic of our game; writing better documentation for the method makes it more understandable.
 ],[#figure(image("Smell6.png",height: 20%), caption: "commit 73369f9")],
 
 [== Poorly structured code - Encapsulation
-The methods and variables in the P_Enemis class were not encapsulated correctly. There were many static methods and variables that were inappropriate set as public. To correct this, we added more setter and getter functions. We also changed the local methods to private. As a result, there was less testing to do and our code was better abstracted.
-],[#figure(image("Smell7.png",height: 20%), caption: "commit 73369f9")]
+The methods and variables in the P_Enemis class were not encapsulated correctly. There were many static methods and variables that were inappropriately set as public. To correct this, we added more setter and getter functions. We also changed the local methods to private. As a result, there was less testing to do and our code was better abstracted.
+],[#figure(image("Smell7.png",height: 20%), caption: "commit 14a9506")],
+
+[== Confusing variable names
+There were a group of 4 integer variables in the P_Game class that were used to control the logic of the game. The integer type of these variables were confusing. During code review we appropriately corrected them to booleans.
+],[#figure(image("Smell8.png",height: 20%), caption: "commit cc0da0e")]
 )
