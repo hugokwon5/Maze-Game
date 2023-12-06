@@ -16,10 +16,10 @@ public class P_Game extends PApplet {
     P_Player player = new P_Player();
 
     int released = 1; // Used as a boolean to control key releases
-    int gameStarted = 0; // Used as a boolean variable to determine whether the game has started
-    int gamePaused = 0; // Used as a boolean to determine if the game is paused
-    int levelOver = 0; // Used as a boolean to see if the level is completed
-    int gameOver = 0; // Used as a boolean to see if the game is over
+    boolean gameStarted = false; // Used as a boolean variable to determine whether the game has started
+    boolean gamePaused = false; // Used as a boolean to determine if the game is paused
+    boolean levelOver = false; // Used as a boolean to see if the level is completed
+    boolean gameOver = false; // Used as a boolean to see if the game is over
     Random rn = new Random();
     int enemy_HP = 4;
     int initial_number_of_enemies = 4;
@@ -93,19 +93,19 @@ public class P_Game extends PApplet {
         textFont(myFont);
 
         // Checks the input during the start menu screen
-        if (gameStarted == 0) {
+        if (gameStarted == false) {
 
             // Starts the game and the timer
             image(StartImage,0,0);
             if (key == '1') {
                 time = System.currentTimeMillis();
-                gameStarted++;
+                gameStarted = true;
             }
             if (key == '2')
                 exit();
         } else {
             // Loads the map, player, and enemy and loads the game
-            if (gamePaused == 0 && levelOver == 0 && gameOver == 0) {
+            if (gamePaused == false && levelOver == false && gameOver == false) {
                 
                 drawMap();
 
@@ -114,15 +114,15 @@ public class P_Game extends PApplet {
                 drawEnemies();
             }
             // Called if the level is completed 
-            if (levelOver == 1) {
+            if (levelOver == true) {
                 drawLevelOver();
             }
             // Called if the player loses the game
-            if (gameOver == 1) {
+            if (gameOver == true) {
                 drawGameOver();
             }
             // Called if the player pauses the game
-            if (gamePaused == 1) {
+            if (gamePaused == true) {
                 drawPaused();
                 // System.out.println(time_paused);
             }
@@ -132,22 +132,22 @@ public class P_Game extends PApplet {
             // else
             //     grid2.setGrid(mapsize-2, mapsize-1, 'e');
             // Checks if the player paused the game and stops the timer
-            if (key == 'p' && gamePaused == 0) {
-                gamePaused = 1;
+            if (key == 'p' && gamePaused == false) {
+                gamePaused = true;
                 time_paused = System.currentTimeMillis();
             }
             // Ends the level if the player reaches the exit
-            if (grid2.getGrid()[player.getXPos()[0]][player.getYPos()[0]] == 'e' && levelOver == 0) {
-                levelOver = 1;
+            if (grid2.getGrid()[player.getXPos()[0]][player.getYPos()[0]] == 'e' && levelOver == false) {
+                levelOver = true;
                 time_paused = System.currentTimeMillis();
             }
             // Loses the game if the player's score is less than zero
             if (player.getScore() < 0) 
-                gameOver = 1;
+                gameOver = true;
             // Loses the game if the player's caught by an enemy
             for (int i = 0; i < current_number_of_enemies; i++) {
                 if ((player.getXPos()[0] == enemies.get(i).getXPos()) && (player.getYPos()[0] == enemies.get(i).getYPos()))
-                    gameOver = 1;
+                    gameOver = true;
                 }
             // Exits the game
             if (key == '2')
@@ -231,7 +231,7 @@ public class P_Game extends PApplet {
             initial_number_of_enemies = initial_number_of_enemies +4;
             resetEnemies();
             time += getTimeElapsed(time_paused);
-            levelOver = 0;
+            levelOver = false;
         }
         text("PRESS 2 TO EXIT PROGRAM", 40, (float) (8.65 * (width / mapsize)));
         if (key == '2')
@@ -256,7 +256,7 @@ public class P_Game extends PApplet {
             resetEnemies();
             
             time = System.currentTimeMillis();
-            gameOver = 0;
+            gameOver = false;
         }
         if (key == '2') {
             exit();
@@ -276,7 +276,7 @@ public class P_Game extends PApplet {
 //        text("2 --> TO EXIT PROGRAM", 80, (float) (12.65 * (width / mapsize)));
         image(PauseImage,0,0);
         if (key == 'r') {
-            gamePaused = 0;
+            gamePaused = false;
             time += getTimeElapsed(time_paused);
         }
     }
