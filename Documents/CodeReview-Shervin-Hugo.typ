@@ -18,8 +18,8 @@ so that it'll be easier for others to know how to change it. Also tempx was chan
 [#figure(image("Smell1.png",height: 20%), caption: "commit 38cf1d4")],
 
 [== High coupling
-Before adding textures, we would have to change property of rectangle() and then render
-which would object rendering depend on the order in which properties were changed. With the image function, we could render on that tile whenever we wanted.
+Before adding textures, we would have to change properties of rectangle() and then render
+which would make object rendering depend on the order in which properties were changed. With the image function, we could render on that tile whenever we wanted.
 ],[#figure(image("Smell2.png",height: 20%), caption: "commit 99cde47")],
 
 
@@ -42,7 +42,7 @@ The draw() method in the P_Game class was long and confusing. While the slightly
 ],[#figure(image("Smell6.png",height: 20%), caption: "commit 73369f9")],
 
 [== Poorly structured code - Encapsulation
-The methods and variables in the P_Enemis class were not encapsulated correctly. There were many static methods and variables that were inappropriately set as public. To correct this, we added more setter and getter functions. We also changed the local methods to private. As a result, there was less testing to do and our code was better abstracted.
+The methods and variables in the P_Enemies class were not encapsulated correctly. There were many static methods and variables that were inappropriately set as public. To correct this, we added more setter and getter functions. We also changed the local methods to private. As a result, there was less testing to do and our code was better abstracted.
 ],[#figure(image("Smell7.png",height: 20%), caption: "commit 14a9506")],
 
 [== Confusing variable names
