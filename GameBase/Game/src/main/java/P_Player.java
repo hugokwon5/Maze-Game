@@ -13,6 +13,7 @@ public class P_Player {
     private int score = 0; // Player's score in the game.
     private int rewards = 0; // Count of rewards collected by the player.
     private boolean explosion = false;
+
     /**
      * Default constructor for P_Player class.
      * Initializes player's initial position and other attributes.
@@ -20,7 +21,7 @@ public class P_Player {
     P_Player() {
         xpos = new int[]{1, -1}; // Default x-coordinates for player positions.
         ypos = new int[]{2, -1}; // Default y-coordinates for player positions.
-       
+
     }
 
     /**
@@ -50,35 +51,41 @@ public class P_Player {
             }
 
             /*
-            * Adds rewards to the score of the player accordingly
-            * Sets the reward character to a path after it is collected
-            */ 
+             * Adds rewards to the score of the player accordingly
+             * Sets the reward character to a path after it is collected
+             */
             interact_with_reward(grid2);
         }
     }
 
+    private void updateRewardCell(P_Grid grid2) {
+        RewardClient rewardClient = RewardClient.getInstance(grid2.getMapSize());
+        score += rewardClient.collectReward(new Position(xpos[0], ypos[0]));
+        // Reset the cell to a path cell.
+        grid2.setGrid(xpos[0], ypos[0], 'p');
+    }
+
     /**
-    * Adds rewards to the score of the player accordingly
-    * Sets the reward character to a path after it is collected
-    */ 
-    private void interact_with_reward(P_Grid grid2){
+     * Adds rewards to the score of the player accordingly
+     * Sets the reward character to a path after it is collected
+     */
+    private void interact_with_reward(P_Grid grid2) {
         char cellType = grid2.getGrid()[xpos[0]][ypos[0]];
-            if (cellType == 'b' || cellType == 'r' || cellType == 'u') {
-                if(cellType == 'r'){
-                    rewards++;
-                    increasetrail();
-                }
-                if(cellType == 'u'){
-                    decreasetrail();
-                }
-                if(cellType == 'b'){
-                    explosion = true;
-                }
-                RewardClient rewardClient = RewardClient.getInstance(grid2.getMapSize());
-                score += rewardClient.collectReward(new Position(xpos[0], ypos[0]));
-                // Reset the cell to a path cell.
-                grid2.setGrid(xpos[0], ypos[0], 'p');
-            }
+        switch (cellType) {
+            case 'b':
+                explosion = true;
+                updateRewardCell(grid2);
+                break;
+            case 'u':
+                decreasetrail();
+                updateRewardCell(grid2);
+                break;
+            case 'r':
+                rewards++;
+                increasetrail();
+                updateRewardCell(grid2);
+                break;
+        }
     }
 
 
@@ -90,13 +97,13 @@ public class P_Player {
         int tempy[] = new int[trailLength];
         System.arraycopy(xpos, 0, tempx, 0, xpos.length);
         System.arraycopy(ypos, 0, tempy, 0, ypos.length);
-        for (int i = 0; i < trailLength-1; i++) {
+        for (int i = 0; i < trailLength - 1; i++) {
             xpos[i + 1] = tempx[i];
             ypos[i + 1] = tempy[i];
         }
     }
 
-    private void increasetrail(){
+    private void increasetrail() {
 
         // the player's x and y position are an array where all the
         // indices other than 0 are the trail
@@ -111,15 +118,15 @@ public class P_Player {
         //The last position of the enlarged array
         //must be rendered to a coordinate off screen
         //because the player still hasn't yet to give room to the trail
-        allocateX[trailLength-1] = -1;
-        allocateY[trailLength-1] = -1;
+        allocateX[trailLength - 1] = -1;
+        allocateY[trailLength - 1] = -1;
         //Overwrite the position arrays
         xpos = allocateX;
         ypos = allocateY;
     }
 
-    private void decreasetrail(){
-        if(trailLength > 2){
+    private void decreasetrail() {
+        if (trailLength > 2) {
             trailLength--;
         }
         int tempx[] = new int[trailLength];
@@ -129,7 +136,6 @@ public class P_Player {
         xpos = tempx;
         ypos = tempy;
     }
-
 
 
     /**
@@ -206,7 +212,7 @@ public class P_Player {
         return trailLength;
     }
 
-    boolean getExplosion(){
+    boolean getExplosion() {
         return explosion;
     }
 }
