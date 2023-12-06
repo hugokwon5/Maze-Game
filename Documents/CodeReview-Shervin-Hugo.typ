@@ -5,15 +5,19 @@ Hugo Kwon, Shervin Khamooshian
 #set text(size: 14pt,fill: luma(2))
 #line(length: 100%,stroke: luma(22))
 
-#set text(size: 10pt)
+#set text(size: 12pt)
 = Smells
 #line(length: 60%,stroke: luma(22))
 
 
-#table(columns: (auto,auto),[== Lack of documentation
+#table(columns: (auto,auto), stroke: none,[== Lack of documentation
 In its previous state, it was hard to understand what each line other than trailLength++'s purpose
-in increasing the trail length. To correct the smell, we added comments explaining why its structured as such
+in increasing the trail length was. To correct the smell, we added comments explaining why its structured as such
 so that it'll be easier for others to know how to change it. Also tempx was changed to allocatex since temp is more associated with swapping.],
-[#image("Smell1.png")]
+[#figure(image("Smell1.png"), caption: "commit 38cf1d4")],
+[== High coupling
+Before adding textures, we would have to change property of rectangle() and then render
+which would object rendering depend on the order in which properties were changed. With the image function, we could render on that tile whenever we wanted.
+],[#image("Smell2.png")]
 )
 
