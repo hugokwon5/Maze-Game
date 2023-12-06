@@ -54,9 +54,7 @@ class RewardClientTest {
         List<Reward> rewards = driver.getRewards();
         Reward rewardToCollect = rewards.get(0);
 
-        int x = rewardToCollect.getX();
-        int y = rewardToCollect.getY();
-        int score = driver.collectReward(x, y);
+        int score = driver.collectReward(rewardToCollect.position);
 
         assertEquals(rewardToCollect.getScoreValue(), score);
     }
@@ -66,9 +64,8 @@ class RewardClientTest {
      */
     @Test
     public void testCollectRewardInvalidCoordinates() {
-        int invalidX = -1;
-        int invalidY = 5;
-        int score = driver.collectReward(invalidX, invalidY);
+        Position invalidPosition = new Position(-1, 5);
+        int score = driver.collectReward(invalidPosition);
 
         assertEquals(0, score);
     }
@@ -78,15 +75,14 @@ class RewardClientTest {
      */
     @Test
     public void testRemoveReward() {
-        Reward reward = RewardFactory.createReward("Regular", 10, 4, 4);
+        Position position = new Position(4, 4);
+        Reward reward = RewardFactory.createReward("Regular", 10, position);
 
         driver.getRewards().add(reward);
 
-        int x = 4;
-        int y = 4;
-        driver.removeRewardAt(x, y);
+        driver.removeRewardAt(position);
 
-        assertNull(driver.getRewardAt(x, y));
+        assertNull(driver.getRewardAt(position));
     }
 
     /**
@@ -107,15 +103,14 @@ class RewardClientTest {
     public void testMultipleRewardsAtSamePosition() {
         RewardClient client = RewardClient.getInstance(10);
 
-        Reward reward1 = RewardFactory.createReward("Regular", 10, 5, 5);
-        Reward reward2 = RewardFactory.createReward("Bonus", 50, 5, 5);
+        Position position = new Position(5,5);
+        Reward reward1 = RewardFactory.createReward("Regular", 10, position);
+        Reward reward2 = RewardFactory.createReward("Bonus", 50, position);
 
         client.getRewards().add(reward1);
         client.getRewards().add(reward2);
 
-        int x = 5;
-        int y = 5;
-        int score = client.collectReward(x, y);
+        int score = client.collectReward(position);
 
         // Only the first reward added should be on the board, so the collection should be its score value.
         assertEquals(10, score);
@@ -130,10 +125,9 @@ class RewardClientTest {
 
         // Collect rewards until the board is empty
         while (!driver.getRewards().isEmpty()) {
-            int rewardX = driver.getRewards().get(0).getX();
-            int rewardY = driver.getRewards().get(0).getY();
+            Position position = driver.getRewards().get(0).position;
 
-            driver.collectReward(rewardX, rewardY);
+            driver.collectReward(position);
         }
 
         assertEquals(0, driver.getRewards().size());

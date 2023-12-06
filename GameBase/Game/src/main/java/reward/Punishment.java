@@ -9,11 +9,10 @@ public class Punishment extends Reward {
      * Constructor for the Punishment class.
      *
      * @param scoreValue The negative score value imposed by the punishment.
-     * @param x          The x-coordinate of the punishment's position.
-     * @param y          The y-coordinate of the punishment's position.
+     * @param position   The position of the punishment.
      */
-    public Punishment(int scoreValue, int x, int y) {
-        super(scoreValue, x, y);
+    public Punishment(int scoreValue, Position position) {
+        super(scoreValue, position);
     }
   
  

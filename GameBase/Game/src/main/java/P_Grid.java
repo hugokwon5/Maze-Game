@@ -1,8 +1,4 @@
-import reward.BonusReward;
-import reward.GeneralReward;
-import reward.Punishment;
-import reward.Reward;
-import reward.RewardClient;
+import reward.*;
 
 import java.util.ArrayList;
 import java.util.Random;
@@ -24,13 +20,13 @@ public class P_Grid {
      * Initializes the grid, creates rewards, and sets up the map.
      */
     P_Grid(int size) {
-        if(size < 6) {
+        if (size < 6) {
             throw new IllegalArgumentException("Mapsize is too small!");
         }
         rewardClient = RewardClient.getInstance(size); // Initialize the reward client.
         rewardClient.generateRewards(); // Generate rewards for the grid.
         mapsize = size;
-        number_of_vertices = size*size;
+        number_of_vertices = size * size;
         grid = makeGrid(); // Create the game grid.
     }
 
@@ -58,7 +54,7 @@ public class P_Grid {
     /**
      * Set up boarder of grid
      */
-    private void SetUpBoarder(){
+    private void SetUpBoarder() {
         for (int i = 0; i < mapsize; i++) {
             for (int j = 0; j < mapsize; j++) {
                 if ((i == 0)
@@ -75,7 +71,7 @@ public class P_Grid {
         }
     }
 
-    private void SetUpWalls(){
+    private void SetUpWalls() {
         for (int i = 1; i < mapsize - 2; i++) {
             for (int j = 2; j < mapsize - 1; j++) {
                 if (!(i == 1 && j == 2)) { //MAKE INITIAL POSITION CLEAR
@@ -93,6 +89,7 @@ public class P_Grid {
             }
         }
     }
+
     /**
      * Creates a graph structure for path navigation in the grid.
      */
@@ -109,7 +106,7 @@ public class P_Grid {
             for (int i = 0; i < mapsize; i++) {
                 //System.out.println("i = " + i + " j = " + j + grid[i][j]);
                 if (grid[i][j] == 'p') {  // if it is a path check if it is adjacent
-                    
+
                     if (grid[i + 1][j] == 'p') { // if there is a path to the right
                         graph.get(count).add(count + 1);
                         //printGraph();
@@ -139,15 +136,15 @@ public class P_Grid {
         for (int i = 0; i < mapsize; i++) {
             for (int j = 0; j < mapsize; j++) {
                 if (grid[i][j] == 'p') {
-                    Reward reward = rewardClient.getRewardAt(i, j);
+                    Reward reward = rewardClient.getRewardAt(new Position(i, j));
                     if (reward != null) {
-                        if(reward instanceof BonusReward){
+                        if (reward instanceof BonusReward) {
                             grid[i][j] = 'b';
                         }
-                        if(reward instanceof Punishment){
+                        if (reward instanceof Punishment) {
                             grid[i][j] = 'u';
                         }
-                        if (reward instanceof GeneralReward){
+                        if (reward instanceof GeneralReward) {
                             grid[i][j] = 'r';
                             number_of_rewards++;
                         }
@@ -195,11 +192,11 @@ public class P_Grid {
         grid[xpos][ypos] = value;
     }
 
-    ArrayList<ArrayList<Integer>> getGraph(){
+    ArrayList<ArrayList<Integer>> getGraph() {
         return graph;
     }
 
-    int getNumber_of_vertices(){
+    int getNumber_of_vertices() {
         return number_of_vertices;
     }
 }

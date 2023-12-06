@@ -1,3 +1,4 @@
+import reward.Position;
 import reward.RewardClient;
 
 /**
@@ -48,7 +49,7 @@ public class P_Player {
                 ypos[0] -= 1;
             }
 
-            /**
+            /*
             * Adds rewards to the score of the player accordingly
             * Sets the reward character to a path after it is collected
             */ 
@@ -74,7 +75,7 @@ public class P_Player {
                     explosion = true;
                 }
                 RewardClient rewardClient = RewardClient.getInstance(grid2.getMapSize());
-                score += rewardClient.collectReward(xpos[0], ypos[0]);
+                score += rewardClient.collectReward(new Position(xpos[0], ypos[0]));
                 // Reset the cell to a path cell.
                 grid2.setGrid(xpos[0], ypos[0], 'p');
             }

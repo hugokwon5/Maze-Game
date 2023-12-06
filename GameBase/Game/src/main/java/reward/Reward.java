@@ -1,28 +1,22 @@
 package reward;
 
-import java.util.Random;
-
 /**
  * The abstract Reward class represents the various types of rewards in the game.
  */
 public abstract class Reward {
     protected int scoreValue; // The score value of the reward.
     protected boolean isCollected; // Tracks if the reward has been collected.
-    protected int x, y; // The x and y coordinates of the reward.
-    protected Random random = new Random(); // Random number generator for reward actions.
-
+    protected Position position;
     /**
      * Constructor for the Reward class.
      *
      * @param scoreValue The value the reward adds to the player's score.
-     * @param x          The x-coordinate of the reward's position.
-     * @param y          The y-coordinate of the reward's position.
+     * @param position   The position of the punishment.
      */
-    public Reward(int scoreValue, int x, int y) {
+    public Reward(int scoreValue, Position position) {
         this.scoreValue = scoreValue;
         this.isCollected = false;
-        this.x = x;
-        this.y = y;
+        this.position = new Position(position.x(), position.y());
     }
 
     /**
@@ -31,7 +25,7 @@ public abstract class Reward {
      * @return The x-coordinate.
      */
     public int getX() {
-        return x;
+        return position.x();
     }
 
     /**
@@ -40,7 +34,7 @@ public abstract class Reward {
      * @return The y-coordinate.
      */
     public int getY() {
-        return y;
+        return position.y();
     }
 
     /**

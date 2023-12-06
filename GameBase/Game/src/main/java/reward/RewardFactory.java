@@ -9,19 +9,18 @@ public class RewardFactory {
      *
      * @param type       The type of the reward to create (Regular, Bonus, or Punishment).
      * @param scoreValue The score value associated with the reward.
-     * @param x          The x-coordinate for the reward's position.
-     * @param y          The y-coordinate for the reward's position.
+     * @param position   The position of the punishment.
      * @return The created reward object based on the given type.
      * @throws IllegalArgumentException if an unknown reward type is provided.
      */
-  public static Reward createReward(String type, int scoreValue, int x, int y) {
+  public static Reward createReward(String type, int scoreValue, Position position) {
     switch (type) {
       case "Regular":
-        return new GeneralReward(scoreValue, x, y);
+        return new GeneralReward(scoreValue, position);
       case "Bonus":
-        return new BonusReward(scoreValue, x, y);
+        return new BonusReward(scoreValue, position);
       case "Punishment":
-        return new Punishment(scoreValue, x, y);
+        return new Punishment(scoreValue, position);
       default:
         throw new IllegalArgumentException("Unknown reward type: " + type);
     }

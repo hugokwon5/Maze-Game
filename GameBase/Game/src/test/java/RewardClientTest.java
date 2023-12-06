@@ -56,44 +56,44 @@ public class RewardClientTest {
 
     @Test
     public void NormalCollectTest(){
-        RC.getRewards().add(RewardFactory.createReward("Bonus", 50, 5, 5));
-        assertEquals(50,RC.collectReward(5, 5));
+        RC.getRewards().add(RewardFactory.createReward("Bonus", 50, new Position(5, 5)));
+        assertEquals(50,RC.collectReward(new Position(5, 5)));
     }
 
     @Test
     public void BigXCollectTest(){
-        RC.getRewards().add(RewardFactory.createReward("Bonus", 50, 21, 5));
-        assertEquals(0,RC.collectReward(5, 5));
+        RC.getRewards().add(RewardFactory.createReward("Bonus", 50, new Position(21, 5)));
+        assertEquals(0,RC.collectReward(new Position(5, 5)));
     }
 
     @Test
     public void BigYCollectTest(){
-        RC.getRewards().add(RewardFactory.createReward("Punishment", 50, 5, 21));
-        assertEquals(0,RC.collectReward(5, 5));
+        RC.getRewards().add(RewardFactory.createReward("Punishment", 50, new Position(5, 21)));
+        assertEquals(0,RC.collectReward(new Position(5, 5)));
     }
 
     @Test
     public void smallXCollectTest(){
-        RC.getRewards().add(RewardFactory.createReward("Regular", 50, -21, 5));
-        assertEquals(0,RC.collectReward(5, 5));
+        RC.getRewards().add(RewardFactory.createReward("Regular", 50, new Position(-21, 5)));
+        assertEquals(0,RC.collectReward(new Position(5, 5)));
     }
 
     @Test
     public void smallYCollectTest(){
-        RC.getRewards().add(RewardFactory.createReward("Bonus", 50, 5, -5));
-        assertEquals(0,RC.collectReward(5, 5));
+        RC.getRewards().add(RewardFactory.createReward("Bonus", 50, new Position(5, -5)));
+        assertEquals(0,RC.collectReward(new Position(5, 5)));
     }
 
     @Test
     public void InvalidLocationCollectTest(){
-        RC.getRewards().add(RewardFactory.createReward("Bonus", 50, 21, 5));
-        assertEquals(0,RC.collectReward(4, 4));
+        RC.getRewards().add(RewardFactory.createReward("Bonus", 50, new Position(21, 5)));
+        assertEquals(0,RC.collectReward(new Position(4, 4)));
     }
 
     @Test
     public void RemoveTest(){
-        RC.getRewards().add(RewardFactory.createReward("Bonus", 50, 5, 5));
-        RC.collectReward(5, 5);
+        RC.getRewards().add(RewardFactory.createReward("Bonus", 50, new Position(5, 5)));
+        RC.collectReward(new Position(5, 5));
         List<Reward> correct = new ArrayList<>();
         assertEquals(correct, RC.getRewards());
     }
