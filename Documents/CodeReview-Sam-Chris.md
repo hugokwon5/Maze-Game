@@ -18,6 +18,7 @@ Methods from `BonusReward.java`, `GeneralReward.java`, and `Punishment.java` wer
 
 
 ## Unnecessary If Statements for Cell Type Checking
+### Fix Commit Reference: 8793e3e
 
 Within `P_Player.java`, the `interact_with_reward()` method checks if the cell is of certain types, then refines that into each of the types. A cell can't be more than one type for the rewards, and all the if statements are run regardless.
 
