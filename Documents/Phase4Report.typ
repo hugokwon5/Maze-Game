@@ -17,14 +17,26 @@ Chris Gutwin, Sam Nygard
 
 
 == Start
+#set align(center)
+[#figure(image("",height: 20%), caption: "When opening the executable you are greeted to a start menu ")]
 
+[#figure(image("",height: 20%), caption: "Game starts immediately after pressing 1")]
 
+[#figure(image("",height: 20%), caption: "Pressing P pauses game and shows controls")]
 
 
 
 == Goal
+[#figure(image("",height: 20%), caption: "The goal of each level is to maximize your score and collect all the coal (see figure 2) until the next level exit appears")]
 
 
 
 
 == Features
+[#figure(image("",height: 20%), caption: "If an enemy touches the player it instantly ends the game")]
+
+
+[#figure(image("",height: 20%), caption: "Puddles decrease score, if score goes below the game ends")]
+
+
+[#figure(image("",height: 20%), caption: "Collecting coal increases the fire trail length of the player which can damage enemies")]
