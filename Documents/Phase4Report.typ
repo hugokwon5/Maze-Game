@@ -10,6 +10,27 @@ Chris Gutwin, Sam Nygard
 = The Game
 #line(length: 60%,stroke: luma(22))
 
+#set text(size: 10pt)
+== Game Overview
+
+#line(length: 100%,stroke: luma(22))
+Our game, Anti-fireman fireman is a pac-man-like, scored-based maze game developed using the processing library. The game's objective is to collect as many points as possible while avoiding the enemies that chase the player. The player controls the fireman, a small ball of fire as they traverse randomly generated mazes while collecting points. Each maze contains a unique layout of obstacles, rewards, punishments, and enemies that chase the player. The game ends if the player’s score falls below zero, or if the player touches the enemy. After losing, the player is shown their score and gets to choose if they want to play again. 
+
+#set text(size: 10pt)
+== Changes in Design
+
+#line(length: 100%,stroke: luma(22))
+While the overall game design has not changed from our original plan in phase 1, the software design greatly differs from our initial idea. The UML diagram designed in Phase 1 was created with the abstract factory design method in mind. This plan was somewhat implemented for the halfway deadline of Phase 2 using the JFrame library. However, after switching to the processing library for loading the textures of our game, we implemented a much simpler software design based on a grid of characters for our map.
+
+Although the overall implementation of our game does not follow the design patterns discussed in class, this can be justified by the efficiency of our code. In total, our game was implemented in less than 2000 lines of code. To abstract our simple yet effective program would have added unnecessary complexity to the software design of our game. The one exception to this notion is the rewards package. Because the behavior of the general rewards, bonus rewards, and punishments were almost identical, it made sense to use the factory method to implement those elements of the game.
+
+#set text(size: 10pt)
+== Lessons Learned
+
+#line(length: 100%,stroke: luma(22))
+Throughout this term-long project, we’ve learned many valuable skills applicable to future software engineering jobs. Some of the important lessons are time management, cooperation, using design patterns effectively, code review, and testing. 
+
+#pagebreak()
 
 \
 = Tutorial
